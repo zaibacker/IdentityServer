@@ -1,0 +1,54 @@
+﻿@model TMSIdentityServer.Web.ViewModels.Client.ResourceOwnerClientViewModel
+@addTagHelper *, Joonasw.AspNetCore.SecurityHeaders
+
+<div>
+    <div class="row page-header">
+        <div class="col-sm-10">
+            <h2>
+                Add a new Resource Owner client
+            </h2>
+        </div>
+    </div>
+
+    <form asp-controller="Client" asp-action="CreateResourceOwnerClient" method="post" class="form-horizontal">
+        <h4>Create a new Resource Owner Client</h4>
+        <br />
+        <div class="form-group">
+            <label asp-for="ClientId" class="col-md-2 control-label"></label>
+            <div class="col-md-10">
+                <input asp-for="ClientId" class="form-control" />
+                <span asp-validation-for="ClientId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label asp-for="ClientName" class="col-md-2 control-label"></label>
+            <div class="col-md-10">
+                <input asp-for="ClientName" class="form-control" />
+                <span asp-validation-for="ClientName" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-md-2 control-label">Api List</label>
+            <div class="col-md-10">
+                @* ReSharper disable once UnknownCssClass *@
+                @Html.DropDownList("ScopeList", @Model.ListOfAvailableScopes, new { multiple = "true", id = "select-roc-create-scope", @class = "select-roc-create-scope form-control" })
+                <input id="ScopeList" asp-for="ClientScope" hidden="hidden" />
+                <span asp-validation-for="ClientScope" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <button type="submit" class="btn btn-default">Create</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section scripts {
+    <environment include="Development">
+        <script asp-add-nonce="true" src="~/js/clientJs/create/rocCreate.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script asp-add-nonce="true" src="~/js/clientJs/create/rocCreate.min.js"></script>
+    </environment>
+}

@@ -1,0 +1,62 @@
+﻿@inject Microsoft.ApplicationInsights.AspNetCore.JavaScriptSnippet JavaScriptSnippet
+@addTagHelper *, Joonasw.AspNetCore.SecurityHeaders
+
+@{
+    var redirectUrl = ViewBag.redirect != null ? ViewBag.redirect : "/";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket Users Server</title>
+    <environment include="Development">
+        <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.css">
+        <link rel="stylesheet" href="~/lib/Select2/Css/select2.css" />
+        <link rel="stylesheet" href="~/css/site.css" />
+        <link rel="stylesheet" href="~/lib/daterangepicker/css/daterangepicker.css" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css">
+        <link rel="stylesheet" href="~/lib/Select2/Css/select2.min.css" />
+        <link rel="stylesheet" href="~/css/bundle.min.css" />
+    </environment>
+    @if (ViewContext.RouteData.Values["controller"].ToString() != "Home"
+    && ViewContext.RouteData.Values["controller"].ToString() != "Account")
+    {
+        @Html.Raw(JavaScriptSnippet.FullScript)
+    }
+</head>
+
+<body class="backGroundedRegisterBody">
+    <div class="container backGroundedContainer">
+        <div class="d-flex">
+            <div class="mr-auto">
+                <a asp-action="LayoutRedirect" asp-controller="Home" asp-route-url="@redirectUrl">
+                    <img src="~/logo.png" height="70" class="headerImage logo-padding" />
+                </a>
+            </div>
+        </div>
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+    <environment include="Development">
+        <script asp-add-nonce="true" type="text/javascript" src="~/lib/jquery/jquery.js"></script>
+        <script asp-add-nonce="true" type="text/javascript" src="~/lib/bootstrap/js/bootstrap.js"></script>
+        <script asp-add-nonce="true" type="text/javascript" src="~/lib/Select2/select2.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script asp-add-nonce="true" type="text/javascript" src="~/lib/jquery/jquery.min.js"></script>
+        <script asp-add-nonce="true" type="text/javascript" src="~/js/blockDevTools/blockModification.min.js"></script>
+        <script asp-add-nonce="true" type="text/javascript" src="~/lib/bootstrap/js/bootstrap.min.js"></script>
+        <script asp-add-nonce="true" type="text/javascript" src="~/lib/Select2/select2.min.js"></script>
+    </environment>
+    <script asp-add-nonce="true" type="text/javascript" src="~/lib/moment/moment.min.js"></script>
+    <script asp-add-nonce="true" type="text/javascript" src="~/lib/daterangepicker/js/daterangepicker.min.js"></script>
+
+    @RenderSection("scripts", required: false)
+</body>
+
+</html>

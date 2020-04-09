@@ -1,0 +1,40 @@
+﻿@model TMSIdentityServer.Web.ViewModels.Api.ApiViewModel
+
+<div>
+    <div class="row page-header">
+        <div class="col-sm-10">
+            <h2>
+                Add a new Api
+            </h2>
+        </div>
+    </div>
+    
+    @if(@Model.Error != null)
+    {
+        <label asp-for="Error" class="text-danger"></label>
+    }
+
+    <form asp-controller="Api" asp-action="Create" method="post" class="form-horizontal">
+        <h4>Create a new Role</h4>
+        <br />
+        <div class="form-group">
+            <label asp-for="ApiName" class="col-md-2 control-label"></label>
+            <div class="col-md-10">
+                <input asp-for="ApiName" class="form-control" />
+                <span asp-validation-for="ApiName" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label asp-for="ApiDisplayName" class="col-md-2 control-label"></label>
+            <div class="col-md-10">
+                <input asp-for="ApiDisplayName" class="form-control" />
+                <span asp-validation-for="ApiDisplayName" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <button type="submit" class="btn btn-default">Create</button>
+            </div>
+        </div>
+    </form>
+</div>

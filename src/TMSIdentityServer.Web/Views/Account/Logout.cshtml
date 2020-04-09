@@ -1,0 +1,30 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+
+@inject IViewLocalizer Localizer
+
+@model TMSIdentityServer.Shared.Models.Account.LogoutModel
+
+@{
+    ViewBag.redirect = Model.ReturnUrl;
+}
+
+
+<div>
+    <div class="page-header">
+        <h1>@Localizer["Title"]</h1>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-6">
+            <p>@Localizer["ConfirmLogOutMsg"]</p>
+            <form asp-action="Logout" asp-antiforgery="true">
+                <input type="hidden" name="logoutId" value="@Model.LogoutId" />
+                <fieldset>
+                    <div class="form-group">
+                        <button class="btn btn-primary">はい</button>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</div>

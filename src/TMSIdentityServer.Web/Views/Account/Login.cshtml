@@ -1,0 +1,52 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+
+@inject IViewLocalizer Localizer
+
+@model TMSIdentityServer.Shared.Models.Account.LoginModel
+@{
+    Layout = "_LayoutCustomers";
+    ViewBag.redirect = Model.BaseReturnUrl;
+    await Html.RenderPartialAsync("_ValidationSummary");
+}
+<div class="col-10 marginAuto">
+
+    <h2 class="text-center">@Localizer["Title"]</h2>
+    <hr />
+    <div class="text-center">
+        <label class="label-login text-muted">チケットの購入には会員登録／ログインが必要です。</label><br />
+        <label class="label-login text-muted">初めての方は、「アカウントの新規作成」から会員登録してください。</label><br />
+    </div>
+    <br />
+
+    <form asp-route="Login" asp-antiforgery="true">
+        <input type="hidden" asp-for="ReturnUrl" />
+
+        <div class="text-center">
+            <label asp-for="Username" class="label-username"></label>
+            <input class="input-TextBox" placeholder="Username" asp-for="Username" autofocus>
+            <span asp-validation-for="Username" class="text-danger"></span>
+        </div>
+        <br />
+        <div class="text-center">
+            <label asp-for="Password" class="label-password"></label>
+            <input type="password" class="input-TextBox" placeholder="Password" asp-for="Password">
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div class="text-center">
+            <label class="label-username"></label>
+            <a class="small" asp-action="ForgotPassword" asp-route-returnurl="@Model.ReturnUrl">@Localizer["ForgotPasswordBtn"]</a>
+        </div>
+        <br />
+        <div class="form-group text-center">
+            <button class="btn btn-primary" name="button" value="login">@Localizer["Title"]</button>
+        </div>
+        <div class="text-center">
+            <label class="small label-after-login text-muted">@Localizer["AfterLoginMsg"]</label>
+        </div>
+    </form>
+    <div class="text-center">
+        <p class="py-3">
+            <a asp-action="Register" class="btn btn-primary" asp-route-returnurl="@Model.ReturnUrl">@Localizer["NewAccountBtn"]</a>
+        </p>
+    </div>
+</div>

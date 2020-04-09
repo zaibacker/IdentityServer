@@ -1,0 +1,50 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+
+@inject IViewLocalizer Localizer
+@addTagHelper *, Joonasw.AspNetCore.SecurityHeaders
+
+@model TMSIdentityServer.Shared.Models.Account.LoggedOutModel
+
+@{
+    // set this so the layout rendering sees an anonymous user
+    ViewData["signed-out"] = true;
+}
+
+@{
+    ViewBag.redirect = Model.PostLogoutRedirectUri;
+}
+
+<div class="page-header logged-out">
+    <h1>
+        @Localizer["LoggedOutTitle"]
+    </h1>
+
+    @if (Model.PostLogoutRedirectUri != null)
+    {
+        <meta http-equiv="refresh" content="3;URL='@Model.PostLogoutRedirectUri'" />
+        <label>@Localizer["Redirect3SecMsg"]</label>
+        <div>
+            <a href="@Model.PostLogoutRedirectUri">
+                @Localizer["ClickToRedirectMsg"]
+            </a>
+        </div>
+    }
+
+    @if (Model.SignOutIframeUrl != null)
+    {
+        <iframe width="0" height="0" src="@Model.SignOutIframeUrl"></iframe>
+    }
+</div>
+
+@section scripts
+{
+    @if (Model.AutomaticRedirectAfterSignOut)
+    {
+        <environment include="Development">
+            <script asp-add-nonce="true" src="~/js/signout-redirect.js"></script>
+        </environment>
+        <environment exclude="Development">
+            <script asp-add-nonce="true" src="~/js/signout-redirect.min.js"></script>
+        </environment>
+    }
+}

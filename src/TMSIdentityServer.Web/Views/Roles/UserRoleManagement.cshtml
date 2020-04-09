@@ -1,0 +1,57 @@
+﻿@model TMSIdentityServer.Web.ViewModels.Roles.UserRoleManagementModelView
+
+<div>
+    <div class="row page-header">
+        <div class="col-sm-10">
+            <h2>
+                UserRoleManagement
+            </h2>
+        </div>
+    </div>
+    <form asp-controller="Roles" asp-action="SearchUserManagement" method="get" class="form-horizontal">
+    <div>
+        <div class="col-sm-10">
+            <input asp-for="SearchValue" class="form-control" />
+        </div>
+        <div>
+            <button type="submit" class="btn btn-default">search</button>
+        </div>
+    </div>
+    </form>
+
+        <br />
+        @if (@Model.Pages.HasPrevious)
+        {
+            for (var i = 1; i < @Model.Pages.CurrentPage; i++)
+            {
+                <a href="@Url.Action("Manage","Roles", new{ pageNumber = @i, searchValue = @Model.SearchValue })" class="btn btn-default">@i</a>
+            }
+        }
+        <button class="btn btn-primary">@Model.Pages.CurrentPage</button>
+        @if (@Model.Pages.HasNext)
+        {
+            for (var i = @Model.Pages.CurrentPage + 1; i <= @Model.Pages.TotalPages; i++)
+            {
+                <a href="@Url.Action("Manage","Roles", new{ pageNumber = @i, searchValue = @Model.SearchValue  })" class="btn btn-default">@i</a>
+            }
+        }
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th class="text-center">Users List</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model.Pages.Users)
+                {
+                    <tr>
+                        <td>
+                            <a href="@Url.Action("UserRoles","Roles", new{ userId = user.Id, pageNumber = @Model.Pages.CurrentPage })">
+                                @user.UserName
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+</div>

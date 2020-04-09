@@ -1,0 +1,32 @@
+﻿<div>
+    <div class="row page-header">
+        <div class="col-sm-10">
+            <h1>
+                Welcome to the Admin Management Platform
+            </h1>
+        </div>
+    </div>
+
+    <div class="row">
+        @if (!User.Identity.IsAuthenticated)
+        {
+            <div class="col-sm-8">
+                <p>
+                    Admin Login:
+                    <a asp-action="Login" asp-controller="Account">Login</a>
+                </p>
+            </div>
+        }
+
+        <environment names="Development, Staging, UAT">
+            <div class="col-sm-8">
+                <p>
+                    @* ReSharper disable Html.PathError *@
+                    <a href="./swagger/index.html">swagger link</a>
+                </p>
+            </div>
+        </environment>
+        <div class="col-sm-8">
+        </div>
+    </div>
+</div>

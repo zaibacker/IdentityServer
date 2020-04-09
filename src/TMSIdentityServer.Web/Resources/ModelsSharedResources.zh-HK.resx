@@ -1,0 +1,216 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="{0}の入力形式が正しくありません。〇〇@△△の形式で入力してください。" xml:space="preserve">
+    <value>電子郵件地址格式錯誤。正確格式為〇〇@△△</value>
+  </data>
+  <data name="{0}の文字数は{1}以下に設定してください。" xml:space="preserve">
+    <value>請設定一個{1}字符長度以下的{0}。</value>
+  </data>
+  <data name="{0}の文字数は{2}以上で{1}以下に設定してください。" xml:space="preserve">
+    <value>請設定一個{2}及{1}字符長度之間的{0}。</value>
+  </data>
+  <data name="このメールアドレスは既に使用されています。" xml:space="preserve">
+    <value>此電子郵件已經被登記。</value>
+  </data>
+  <data name="このユーザー名は既に使用されています。" xml:space="preserve">
+    <value>此會員名稱已經被登記。</value>
+  </data>
+  <data name="この項目は必須です" xml:space="preserve">
+    <value>此為必須輸入項目。</value>
+  </data>
+  <data name="より複雑なパスワードを入力してください。" xml:space="preserve">
+    <value>請設定一個更複雜的密碼。</value>
+  </data>
+  <data name="チェックをお願いします。" xml:space="preserve">
+    <value>請勾選這裡。</value>
+  </data>
+  <data name="パスワード" xml:space="preserve">
+    <value>密碼</value>
+  </data>
+  <data name="パスワードの再入力" xml:space="preserve">
+    <value>重新輸入密碼</value>
+  </data>
+  <data name="パスワードは入力必須項目です。" xml:space="preserve">
+    <value>必須輸入密碼</value>
+  </data>
+  <data name="パスワード保存" xml:space="preserve">
+    <value>記住密碼</value>
+  </data>
+  <data name="メールアドレス" xml:space="preserve">
+    <value>電子郵件地址</value>
+  </data>
+  <data name="メールアドレス:" xml:space="preserve">
+    <value>電子郵件地址:</value>
+  </data>
+  <data name="メールアドレスを入力してください。" xml:space="preserve">
+    <value>請輸入電子郵件地址</value>
+  </data>
+  <data name="ユーザー名" xml:space="preserve">
+    <value>會員名稱</value>
+  </data>
+  <data name="ユーザー名:" xml:space="preserve">
+    <value>會員名稱:</value>
+  </data>
+  <data name="ユーザー名が確認できません。再入力してください。" xml:space="preserve">
+    <value>會員名稱未能通過驗證，請重新輸入。</value>
+  </data>
+  <data name="ユーザー名に使用できるのは文字と数字です。" xml:space="preserve">
+    <value>會員名稱只接受英文字母或數字。</value>
+  </data>
+  <data name="ユーザ名は入力必須項目です。" xml:space="preserve">
+    <value>必須輸入會員名稱</value>
+  </data>
+  <data name="会員規約への同意" xml:space="preserve">
+    <value>同意會員註冊條款</value>
+  </data>
+  <data name="会員規約への同意にチェックをお願いします。" xml:space="preserve">
+    <value>如果同意會員註冊條款，請勾選同意會員註冊條款</value>
+  </data>
+  <data name="入力されたパスワードが一致しません。" xml:space="preserve">
+    <value>已輸入的密碼不一致</value>
+  </data>
+  <data name="名" xml:space="preserve">
+    <value>名字</value>
+  </data>
+  <data name="姓" xml:space="preserve">
+    <value>姓氏</value>
+  </data>
+  <data name="市区町村" xml:space="preserve">
+    <value>市政府</value>
+  </data>
+  <data name="新しいパスワード" xml:space="preserve">
+    <value>新密碼</value>
+  </data>
+  <data name="新しいパスワードの再入力" xml:space="preserve">
+    <value>重新輸入新密碼</value>
+  </data>
+  <data name="登録されたメールアドレスと一致しません。再入力してください。" xml:space="preserve">
+    <value>與已註冊的電子郵件地址不符。 請重新輸入。</value>
+  </data>
+  <data name="都道府県" xml:space="preserve">
+    <value>都道府県</value>
+  </data>
+  <data name="電話番号" xml:space="preserve">
+    <value>電話號碼</value>
+  </data>
+  <data name="電話番号の形式で入力してください。" xml:space="preserve">
+    <value>請輸入正確格式的電話號碼。</value>
+  </data>
+</root>

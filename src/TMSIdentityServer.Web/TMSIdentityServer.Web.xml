@@ -1,0 +1,343 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TMSIdentityServer.Web</name>
+    </assembly>
+    <members>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.ApiController.GetApiList">
+            <summary>
+            Get list of available apis(Scopes)
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.ApiController.GetApiByName(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Get api info By Name
+            </summary>
+            <param name="apiName"></param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.ApiController.CreateNewApi(TMSIdentityServer.Shared.Models.WebApi.RequestObject.CreateApiRequest,System.Threading.CancellationToken)">
+            <summary>
+            Add a new api(Scope) to identity server (user claims aren't used for now, need to wait further update)
+            </summary>
+            <param name="apiToCreate">By default ApiDisplayName will be the same as ApiName if not specified</param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.ApiController.DeleteApi(TMSIdentityServer.Shared.Models.WebApi.RequestObject.DeleteApiRequest,System.Threading.CancellationToken)">
+            <summary>
+            Delete an existing api(Scope) from identity server
+            </summary>
+            <param name="apiToDelete"></param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.ClientController.GetClientList(System.Threading.CancellationToken)">
+            <summary>
+            Get list of available clients
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.ClientController.GetClientDetailsByClientId(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Get Client details by Client Id
+            </summary>
+            <param name="clientId"></param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.ClientController.UpdateHybridClient(System.String,TMSIdentityServer.Shared.Models.WebApi.RequestObject.UpdateHybridClientRequest,System.Threading.CancellationToken)">
+            <summary>
+            Update an Hybrid Client
+            </summary>
+            <param name="clientId"></param>
+            <param name="updateHybridClientRequest"></param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.ClientController.UpdateAuthorizationCodeClient(System.String,TMSIdentityServer.Shared.Models.WebApi.RequestObject.UpdateAuthorizationCodeClientRequest,System.Threading.CancellationToken)">
+            <summary>
+            Update an Authorization code Client
+            </summary>
+            <param name="clientId"></param>
+            <param name="updateAuthCodeClientRequest"></param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.ClientController.UpdateResourceOwnerClient(System.String,TMSIdentityServer.Shared.Models.WebApi.RequestObject.UpdateResourceOwnerClientRequest,System.Threading.CancellationToken)">
+            <summary>
+            Update a Resource Owner Client
+            </summary>
+            <param name="clientId"></param>
+            <param name="updateResourceOwnerClientRequest"></param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.ClientController.GenerateNewClientSecretAndReplace(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Generate a new ClientSecret for a specific client and replace the old one
+            </summary>
+            <param name="clientId"></param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.ClientController.CreateHybridClient(TMSIdentityServer.Shared.Models.WebApi.RequestObject.CreateHybridClientRequest,System.Threading.CancellationToken)">
+            <summary>
+            Create an Hybrid Client
+            </summary>
+            <param name="createHybridClientRequest">If client Name is not passed</param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.ClientController.CreateAuthorizationCodeClient(TMSIdentityServer.Shared.Models.WebApi.RequestObject.CreateAuthorizationCodeClientRequest,System.Threading.CancellationToken)">
+            <summary>
+            Create an Authorization Code Client 
+            </summary>
+            <param name="createAuthCodeClientRequest">If client Name is not passed</param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.ClientController.CreateResourceOwnerClient(TMSIdentityServer.Shared.Models.WebApi.RequestObject.CreateResourceOwnerClientRequest,System.Threading.CancellationToken)">
+            <summary>
+            Create a Resource Owner Client 
+            </summary>
+            <param name="createResourceOwnerClientRequest">If client Name is not passed</param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.RolesController.GetRoleList(System.Threading.CancellationToken)">
+            <summary>
+            Get list of available roles
+            </summary>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.RolesController.GetRoleByName(System.String)">
+            <summary>
+            Get Role By Name
+            </summary>
+            <param name="roleName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.RolesController.CreateNewRole(TMSIdentityServer.Shared.Models.WebApi.RequestObject.CreateRoleRequest)">
+            <summary>
+            Add a new role to identity server
+            </summary>
+            <param name="roleToCreate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.RolesController.DeleteRole(TMSIdentityServer.Shared.Models.WebApi.RequestObject.DeleteRoleRequest,System.Threading.CancellationToken)">
+            <summary>
+            Delete an existing role from identity server
+            </summary>
+            <param name="roleToDelete"></param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UserInfosController.GetUserInfosAsync(System.String)">
+            <summary>
+            Get user info by userId
+            </summary>
+            <param name="userId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UsersController.SearchUsers(System.Collections.Generic.IReadOnlyList{System.String},System.Threading.CancellationToken,System.Int32)">
+            <summary>
+            Search user on userName, id, phoneNumber, Email
+            </summary>
+            <param name="searchValue"></param>
+            <param name="ct"></param>
+            <param name="pageNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UsersController.GetAllUsers(System.Threading.CancellationToken,System.Int32)">
+            <summary>
+            Get all Users
+            </summary>
+            <param name="ct"></param>
+            <param name="pageNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UserUpdateController.CleanUserInfos(System.String)">
+            <summary>
+            Remove all user info in Db except userId
+            </summary>
+            <param name="userId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UserUpdateController.AdminDisableUser(System.String)">
+            <summary>
+            Disable a user
+            </summary>
+            <param name="userId">User to disable</param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UserUpdateController.AdminEnableUser(System.String)">
+            <summary>
+            Enable a user
+            </summary>
+            <param name="userId">User to Enable/Re-enable</param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UserUpdateController.AdminAddUserToRoles(System.String,TMSIdentityServer.Shared.Models.WebApi.RequestObject.AddUserToRolesRequest)">
+            <summary>
+            add user to roles
+            </summary>
+            <param name="userId">User to change the roles</param>
+            <param name="roleToAddToRequest">Roles to add the user to</param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UserUpdateController.AdminRemoveUserFromRoles(System.String,TMSIdentityServer.Shared.Models.WebApi.RequestObject.RemoveUserFromRolesRequest)">
+            <summary>
+            remove user from roles
+            </summary>
+            <param name="userId">User to change the roles</param>
+            <param name="rolesToRemoveUserFrom">Roles to remove the user from</param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UserUpdateController.AdminChangeUserDetails(System.String,TMSIdentityServer.Shared.Models.WebApi.RequestObject.UpdateUserInfosRequest)">
+            <summary>
+            Update User info from Admin Portal
+            </summary>
+            <param name="userId"></param>
+            <param name="userInfoRequest"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UserUpdateController.AdminChangeUserEmail(System.String,TMSIdentityServer.Shared.Models.WebApi.RequestObject.ChangeUserEmailRequest)">
+            <summary>
+            Changer User Email / login name
+            </summary>
+            <param name="userId"></param>
+            <param name="userInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UserUpdateController.AdminResetPasswordAsync(System.String)">
+            <summary>
+            Send a password reset email using the bearer user id
+            </summary>
+            <param name="userId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Public.UserController.ResetPasswordAsync">
+            <summary>
+            Send a password reset email using the bearer user id
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Public.UserController.GetEmailListByUserIdListAsync(TMSIdentityServer.Shared.Models.WebApi.RequestObject.GetUserEmailListRequest)">
+            <summary>
+            Get list of user email but user Id (for ticketing api only)
+            </summary>
+            <param name="getUserList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Public.UserController.SendConfirmUserEmailAsync">
+            <summary>
+            Send confirmation email to user using the userId contained in the bearer token
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Public.UserController.ChangeUserEmail(TMSIdentityServer.Shared.Models.WebApi.RequestObject.ChangeUserEmailRequest)">
+            <summary>
+            Changer User Email / login name
+            </summary>
+            <param name="userInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Public.UserController.ChangeUserDetails(TMSIdentityServer.Shared.Models.WebApi.RequestObject.UpdateUserInfosRequest)">
+            <summary>
+            Update User info
+            </summary>
+            <param name="userInfoRequest"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Public.UserController.BrewCoffee">
+            <summary>
+            test if you can brew coffee with a tea pot
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.Account.AccountController.Login(System.String)">
+            <summary>
+            Show login page
+            </summary>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.Account.AccountController.Login(TMSIdentityServer.Shared.Models.Account.LoginInputModel,System.String)">
+            <summary>
+            Handle post back from username/password login
+            </summary>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.Account.AccountController.Register(System.String)">
+            <summary>
+             display the register view
+            </summary>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.Account.AccountController.Register(TMSIdentityServer.Web.ViewModels.Account.RegisterViewModel,System.String)">
+            <summary>
+            Registering a new user
+            </summary>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.Account.AccountController.Logout(System.String)">
+            <summary>
+            Show logout page
+            </summary>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.Account.AccountController.Logout(TMSIdentityServer.Shared.Models.Account.LogoutInputModel)">
+            <summary>
+            Handle logout page post-back
+            </summary>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.External.ExternalController.Challenge(System.String,System.String)">
+            <summary>
+            initiate roundtrip to external authentication provider
+            </summary>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.External.ExternalController.Callback">
+            <summary>
+            Post processing of external authentication
+            </summary>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.External.ExternalController.RegisterAdditionalInfos(TMSIdentityServer.Shared.Models.Entities.ApplicationUser,System.Collections.Generic.IList{System.Security.Claims.Claim},System.String,System.String,System.String)">
+            <summary>
+             display the register view
+            </summary>
+        </member>
+        <member name="T:TMSIdentityServer.Web.Controller.Grants.GrantsController">
+            <summary>
+            This controller allows a user to revoke grants given to clients
+            </summary>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.Grants.GrantsController.Index">
+            <summary>
+            Show list of grants
+            </summary>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.Grants.GrantsController.Revoke(System.String)">
+            <summary>
+            Handle post-back to revoke a client
+            </summary>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.Home.HomeController.ErrorWithCustomMessage(System.String,System.String)">
+            <summary>
+            Shows the error page with a custom message inside
+            </summary>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.Home.HomeController.Error(System.String)">
+            <summary>
+            Shows the error page
+            </summary>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.SpecificUser.SpecificUserController.CreateSpecificUser(System.Threading.CancellationToken)">
+            <summary>
+             display the register view
+            </summary>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Controller.SpecificUser.SpecificUserController.CreateSpecificUser(TMSIdentityServer.Web.ViewModels.SpecificUser.SpecificUserViewModel,System.Threading.CancellationToken)">
+            <summary>
+            Registering a new specific user
+            </summary>
+        </member>
+    </members>
+</doc>

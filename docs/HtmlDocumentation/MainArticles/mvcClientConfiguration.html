@@ -1,0 +1,538 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Asp.Net MVC Client Configuration &mdash; Identity Server Documentation 1.0.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../_static/jquery.js"></script>
+        <script type="text/javascript" src="../_static/underscore.js"></script>
+        <script type="text/javascript" src="../_static/doctools.js"></script>
+        <script type="text/javascript" src="../_static/language_data.js"></script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Angular Client Configuration" href="angularClientConfiguration.html" />
+    <link rel="prev" title="ASPNET CORE Api Configuration" href="apiConfiguration.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../_static/Main_logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                1.0.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Identity server implementation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="QuickStart.html">QuickStart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apiConfiguration.html">ASPNET CORE Api Configuration</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Asp.Net MVC Client Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#install-identityserver-nuget">Install IdentityServer NuGet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuring-identityserver-for-your-aspnet-core-c-client">Configuring IdentityServer for your AspNet CORE C# Client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-to-call-an-api-using-your-bearer-token">How to call an API using your bearer Token</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#send-custom-parameter-to-identity-server-on-redirection">Send custom parameter to identity server on redirection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-to-refresh-your-bearer-token">How to refresh your bearer token</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#extra-feature">Extra Feature</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#usage-example">Usage Example</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="angularClientConfiguration.html">Angular Client Configuration</a></li>
+</ul>
+<p class="caption"><span class="caption-text">Admin Client Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../AdminArticles/QuickStart.html">QuickStart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AdminArticles/HybridClient.html">Hybrid Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AdminArticles/AuthorizationCodeClient.html">Authorization Code Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AdminArticles/RessourceOwnerClient.html">Resource Owner Client</a></li>
+</ul>
+<p class="caption"><span class="caption-text">Admin Api endpoints</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ApiEndpoints/Admin/Api/Index.html">Admin Scope EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ApiEndpoints/Admin/Client/Index.html">Admin Client EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ApiEndpoints/Admin/Roles/Index.html">Admin Roles EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ApiEndpoints/Admin/UserInfos/Index.html">Admin User Infos EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ApiEndpoints/Admin/Users/Index.html">Admin Users EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ApiEndpoints/Admin/UserUpdate/Index.html">Admin Update User EndPoints</a></li>
+</ul>
+<p class="caption"><span class="caption-text">user Api endpoints</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ApiEndpoints/User/User/Index.html">Public User EndPoints</a></li>
+</ul>
+<p class="caption"><span class="caption-text">Additional resources</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Additional/IdentityServerQuickStart.html">Identity Server 4 Official Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Additional/OpenIdInfos.html">OpenId Connect Related Informations</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Identity Server Documentation</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html">Docs</a> &raquo;</li>
+        
+      <li>Asp.Net MVC Client Configuration</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="../_sources/MainArticles/mvcClientConfiguration.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="asp-net-mvc-client-configuration">
+<h1>Asp.Net MVC Client Configuration<a class="headerlink" href="#asp-net-mvc-client-configuration" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="install-identityserver-nuget">
+<h2>Install IdentityServer NuGet<a class="headerlink" href="#install-identityserver-nuget" title="Permalink to this headline">¶</a></h2>
+<div class="figure align-right" style="width: 200px">
+<img alt="../_images/IdentityModel_nugget.png" src="../_images/IdentityModel_nugget.png" />
+</div>
+<p>First you will need to search and install those NuGet:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">IdentityModel</span><span class="p">;</span>
+<span class="n">Microsoft</span><span class="o">.</span><span class="n">AspNetCore</span><span class="o">.</span><span class="n">Authentication</span><span class="o">.</span><span class="n">JwtBearer</span> <span class="p">(</span><span class="n">AspNetCore</span> <span class="mf">3.</span><span class="n">x</span> <span class="n">only</span><span class="p">);</span>
+<span class="n">Microsoft</span><span class="o">.</span><span class="n">AspNetCore</span><span class="o">.</span><span class="n">Authentication</span><span class="o">.</span><span class="n">OpenIdConnect</span> <span class="p">(</span><span class="n">AspNetCore</span> <span class="mf">3.</span><span class="n">x</span> <span class="n">only</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="configuring-identityserver-for-your-aspnet-core-c-client">
+<h2>Configuring IdentityServer for your AspNet CORE C# Client<a class="headerlink" href="#configuring-identityserver-for-your-aspnet-core-c-client" title="Permalink to this headline">¶</a></h2>
+<p>Now you will need to include some code in your Startup.cs</p>
+<p>in the ConfigureServices method add this code:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">JwtSecurityTokenHandler</span><span class="o">.</span><span class="n">DefaultInboundClaimTypeMap</span><span class="o">.</span><span class="n">Clear</span><span class="p">();</span>
+
+<span class="n">services</span><span class="o">.</span><span class="n">AddAuthentication</span><span class="p">(</span><span class="n">options</span> <span class="o">=&gt;</span>
+<span class="p">{</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">DefaultScheme</span> <span class="o">=</span> <span class="s2">&quot;DesiredCookiesName&quot;</span><span class="p">;</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">DefaultChallengeScheme</span> <span class="o">=</span> <span class="s2">&quot;oidc&quot;</span><span class="p">;</span>
+<span class="p">})</span>
+<span class="o">.</span><span class="n">AddCookie</span><span class="p">(</span><span class="s2">&quot;DesiredCookiesName&quot;</span><span class="p">,</span> <span class="n">options</span> <span class="o">=&gt;</span>
+<span class="p">{</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">Cookie</span><span class="o">.</span><span class="n">Name</span> <span class="o">=</span> <span class="s2">&quot;DesiredCookiesName&quot;</span><span class="p">;</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">Cookie</span><span class="o">.</span><span class="n">SameSite</span> <span class="o">=</span> <span class="n">SameSiteMode</span><span class="o">.</span><span class="kc">None</span><span class="p">;</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">Cookie</span><span class="o">.</span><span class="n">SecurePolicy</span> <span class="o">=</span> <span class="n">CookieSecurePolicy</span><span class="o">.</span><span class="n">Always</span><span class="p">;</span>
+        <span class="o">//</span> <span class="n">This</span> <span class="n">page</span> <span class="n">will</span> <span class="n">be</span> <span class="n">displayed</span> <span class="ow">in</span> <span class="n">case</span> <span class="n">an</span> <span class="n">unauthorized</span> <span class="n">exception</span> <span class="n">happen</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">AccessDeniedPath</span> <span class="o">=</span> <span class="n">Configuration</span><span class="p">[</span><span class="s2">&quot;YourAccessDeniedPageUrl&quot;</span><span class="p">];</span>
+<span class="p">})</span>
+<span class="o">.</span><span class="n">AddOpenIdConnect</span><span class="p">(</span><span class="s2">&quot;oidc&quot;</span><span class="p">,</span> <span class="n">options</span> <span class="o">=&gt;</span>
+<span class="p">{</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">SignInScheme</span> <span class="o">=</span> <span class="s2">&quot;DesiredCookiesName&quot;</span><span class="p">;</span>
+
+         <span class="o">//</span> <span class="n">The</span> <span class="n">IdentityServer</span> <span class="n">Endpoint</span> <span class="n">provided</span> <span class="n">by</span> <span class="n">your</span> <span class="n">IdentityServer</span> <span class="n">Administrator</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">Authority</span> <span class="o">=</span> <span class="n">Configuration</span><span class="p">[</span><span class="s2">&quot;YourIdentityServerUrl&quot;</span><span class="p">];</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">RequireHttpsMetadata</span> <span class="o">=</span> <span class="n">false</span><span class="p">;</span>
+
+        <span class="o">//</span><span class="n">Basic</span> <span class="n">client</span> <span class="n">infos</span> <span class="k">as</span> <span class="n">they</span> <span class="n">are</span> <span class="n">registered</span> <span class="n">into</span> <span class="n">the</span> <span class="n">IdentityServer</span> <span class="n">Api</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">ClientId</span> <span class="o">=</span> <span class="n">Configuration</span><span class="p">[</span><span class="s2">&quot;YourClientId&quot;</span><span class="p">];</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">ClientSecret</span> <span class="o">=</span> <span class="n">Configuration</span><span class="p">[</span><span class="s2">&quot;YourClientSecret&quot;</span><span class="p">];</span>
+
+        <span class="n">options</span><span class="o">.</span><span class="n">ResponseType</span> <span class="o">=</span> <span class="s2">&quot;code id_token&quot;</span><span class="p">;</span>
+
+        <span class="n">options</span><span class="o">.</span><span class="n">SaveTokens</span> <span class="o">=</span> <span class="n">true</span><span class="p">;</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">GetClaimsFromUserInfoEndpoint</span> <span class="o">=</span> <span class="n">true</span><span class="p">;</span>
+
+        <span class="o">//</span><span class="n">Add</span> <span class="n">scopes</span> <span class="n">to</span> <span class="n">your</span> <span class="n">client</span> <span class="p">(</span><span class="nb">all</span> <span class="n">the</span> <span class="n">apis</span> <span class="n">you</span> <span class="n">want</span> <span class="n">to</span> <span class="n">access</span><span class="p">)</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">Scope</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="s2">&quot;Api1&quot;</span><span class="p">);</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">Scope</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="s2">&quot;Api2&quot;</span><span class="p">);</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">Scope</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="s2">&quot;Api3&quot;</span><span class="p">);</span>
+
+        <span class="o">//</span><span class="n">Add</span> <span class="n">a</span> <span class="n">Specific</span> <span class="n">claims</span> <span class="k">for</span> <span class="n">the</span> <span class="n">role</span> <span class="n">based</span> <span class="n">authentication</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">ClaimActions</span><span class="o">.</span><span class="n">MapJsonKey</span><span class="p">(</span><span class="s2">&quot;role&quot;</span><span class="p">,</span> <span class="s2">&quot;role&quot;</span><span class="p">,</span> <span class="s2">&quot;role&quot;</span><span class="p">);</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">TokenValidationParameters</span><span class="o">.</span><span class="n">RoleClaimType</span> <span class="o">=</span> <span class="s2">&quot;role&quot;</span><span class="p">;</span>
+
+        <span class="n">options</span><span class="o">.</span><span class="n">Events</span><span class="o">.</span><span class="n">OnRedirectToIdentityProvider</span> <span class="o">=</span> <span class="n">context</span> <span class="o">=&gt;</span>
+                <span class="p">{</span>
+                        <span class="o">//</span><span class="n">Only</span> <span class="n">useful</span> <span class="k">if</span> <span class="n">you</span> <span class="n">have</span> <span class="n">multiple</span> <span class="n">cultures</span>
+                        <span class="n">context</span><span class="o">.</span><span class="n">ProtocolMessage</span><span class="o">.</span><span class="n">UiLocales</span> <span class="o">=</span> <span class="n">Thread</span><span class="o">.</span><span class="n">CurrentThread</span><span class="o">.</span><span class="n">CurrentCulture</span><span class="o">.</span><span class="n">Name</span><span class="p">;</span>
+                        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">CompletedTask</span><span class="p">;</span>
+                <span class="p">};</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p>if you do not want the SSO feature add this in your AddOpenIdConnect method:</p>
+<div class="code C# last highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">options</span><span class="o">.</span><span class="n">Events</span><span class="o">.</span><span class="n">OnRedirectToIdentityProvider</span> <span class="o">=</span> <span class="n">context</span> <span class="o">=&gt;</span>
+<span class="p">{</span>
+        <span class="o">//</span><span class="n">Only</span> <span class="n">useful</span> <span class="k">if</span> <span class="n">you</span> <span class="n">have</span> <span class="n">multiple</span> <span class="n">cultures</span>
+        <span class="n">context</span><span class="o">.</span><span class="n">ProtocolMessage</span><span class="o">.</span><span class="n">UiLocales</span> <span class="o">=</span> <span class="n">Thread</span><span class="o">.</span><span class="n">CurrentThread</span><span class="o">.</span><span class="n">CurrentCulture</span><span class="o">.</span><span class="n">Name</span><span class="p">;</span>
+
+        <span class="n">context</span><span class="o">.</span><span class="n">ProtocolMessage</span><span class="o">.</span><span class="n">Prompt</span> <span class="o">=</span> <span class="s2">&quot;login&quot;</span><span class="p">;</span>
+
+        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">CompletedTask</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</div>
+<p>Then in your <strong>Configure</strong> method add this piece of code:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">app</span><span class="o">.</span><span class="n">UseAuthentication</span><span class="p">();</span>
+<span class="o">//</span><span class="n">This</span> <span class="n">should</span> <span class="n">always</span> <span class="n">be</span> <span class="n">AFTER</span> <span class="n">app</span><span class="o">.</span><span class="n">UseRouting</span><span class="p">()</span> <span class="ow">and</span> <span class="n">app</span><span class="o">.</span><span class="n">UseCors</span><span class="p">()</span> <span class="ow">and</span> <span class="n">BEFORE</span> <span class="n">app</span><span class="o">.</span><span class="n">UseEndpoints</span>
+<span class="n">app</span><span class="o">.</span><span class="n">UseAuthorization</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>Now your Client is able to call IdentityServer to enable the users to LogIn/LogOut and retrieve the user informations from IdentityServer and also able to get a specific Bearer Token provided by IdentityServer in order to being able to call the Apis registered in the Scopes.</p>
+<p>To trigger the login Redirection your need to add the <strong>Authorize</strong> decoration on the controller/method you wanna protect:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">Authorize</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>After login, you can request for a Bearer Token, this Token is need to communicate with any Apis protected by our IdentityServer:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">HttpContext</span><span class="o">.</span><span class="n">GetTokenAsync</span><span class="p">(</span><span class="s2">&quot;access_token&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">If you are not logged in, the Bearer Token will be null, so please be careful with this.</p>
+</div>
+<p>To trigger the logout process include this method in your project and call it on logout:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">public</span> <span class="n">void</span> <span class="n">Logout</span><span class="p">()</span>
+<span class="p">{</span>
+        <span class="k">return</span> <span class="n">SignOut</span><span class="p">(</span><span class="s2">&quot;DesiredCookiesName&quot;</span><span class="p">,</span> <span class="s2">&quot;oidc&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="how-to-call-an-api-using-your-bearer-token">
+<h2>How to call an API using your bearer Token<a class="headerlink" href="#how-to-call-an-api-using-your-bearer-token" title="Permalink to this headline">¶</a></h2>
+<p>Once you got a Bearer Token, you will be able to call the Apis registered under our IdentityServer.</p>
+<p>To do so, you will need to add it in your HttpClient Request Headers like showed bellow:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">client</span><span class="o">.</span><span class="n">DefaultRequestHeaders</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="s2">&quot;Authorization&quot;</span><span class="p">,</span> <span class="s2">&quot;Bearer &quot;</span> <span class="o">+</span> <span class="n">bearerToken</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition attention">
+<p class="first admonition-title">Attention</p>
+<p class="last">Don’t forget to add “Bearer ” in front of your token.</p>
+</div>
+<div class="admonition attention">
+<p class="first admonition-title">Attention</p>
+<p class="last">The Api will return UnAuthorized (401) if you do not have access to the scope.</p>
+</div>
+</div>
+<div class="section" id="send-custom-parameter-to-identity-server-on-redirection">
+<h2>Send custom parameter to identity server on redirection<a class="headerlink" href="#send-custom-parameter-to-identity-server-on-redirection" title="Permalink to this headline">¶</a></h2>
+<p>Sometimes you want to send some custom parameters to your login page.</p>
+<p>To do so when you configure your AddOpenIdConnect on the client side in the OnRedirectToIdentityProvider add this:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">context</span><span class="o">.</span><span class="n">ProtocolMessage</span><span class="o">.</span><span class="n">Parameters</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="o">&lt;</span><span class="n">your</span> <span class="n">parameter</span> <span class="n">name</span><span class="o">&gt;</span><span class="p">,</span> <span class="o">&lt;</span><span class="n">your</span> <span class="n">parameter</span> <span class="n">value</span><span class="o">&gt;</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p>the full piece of code should look like this:</p>
+<div class="code C# last highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">options</span><span class="o">.</span><span class="n">Events</span><span class="o">.</span><span class="n">OnRedirectToIdentityProvider</span> <span class="o">=</span> <span class="n">context</span> <span class="o">=&gt;</span>
+<span class="p">{</span>
+        <span class="o">//</span><span class="n">Only</span> <span class="n">useful</span> <span class="k">if</span> <span class="n">you</span> <span class="n">have</span> <span class="n">multiple</span> <span class="n">cultures</span>
+        <span class="n">context</span><span class="o">.</span><span class="n">ProtocolMessage</span><span class="o">.</span><span class="n">UiLocales</span> <span class="o">=</span> <span class="n">Thread</span><span class="o">.</span><span class="n">CurrentThread</span><span class="o">.</span><span class="n">CurrentCulture</span><span class="o">.</span><span class="n">Name</span><span class="p">;</span>
+
+        <span class="n">context</span><span class="o">.</span><span class="n">ProtocolMessage</span><span class="o">.</span><span class="n">Parameters</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="o">&lt;</span><span class="n">your</span> <span class="n">parameter</span> <span class="n">name</span><span class="o">&gt;</span><span class="p">,</span> <span class="o">&lt;</span><span class="n">your</span> <span class="n">parameter</span> <span class="n">value</span><span class="o">&gt;</span><span class="p">);</span>
+
+        <span class="k">return</span> <span class="n">Task</span><span class="o">.</span><span class="n">CompletedTask</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This will be call every time you redirect or ask for a token, at this point you have access to your HttpContext too. You can get it by using context.HttpContext, at this point your context will be the same as everywhere else so you can fetch any value you want.</p>
+</div>
+<p>Now on your identity server side you will need to modify the login endpoint code to get this value.</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span>var context = await _interaction.GetAuthorizationContextAsync(returnUrl);
+
+var parameterValue = context?.Parameters[&lt;your parameter name&gt;]
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">If you do not have access to the identity server code ask the person in change to do the change you need.</p>
+</div>
+</div>
+<div class="section" id="how-to-refresh-your-bearer-token">
+<h2>How to refresh your bearer token<a class="headerlink" href="#how-to-refresh-your-bearer-token" title="Permalink to this headline">¶</a></h2>
+<p>Sometimes you will want to refresh your bearer token and replace the old one by the new one</p>
+<p>Here is an example of how to do that:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span>public async Task&lt;bool&gt; RefreshUserToken()
+{
+    using var client = new HttpClient();
+
+                var disco = await client.GetDiscoveryDocumentAsync(new DiscoveryDocumentRequest
+    {
+        Address = &lt;&lt;your identity server url&gt;&gt;
+    });
+
+    if (disco.IsError)
+        return false;
+
+    var refreshToken = await HttpContext.GetTokenAsync(&quot;refresh_token&quot;);
+
+    var tokenResult = await client.RequestRefreshTokenAsync(new RefreshTokenRequest
+    {
+        Address = disco.TokenEndpoint,
+
+        ClientId = &lt;&lt;your client id&gt;&gt;,
+        ClientSecret = &lt;&lt;your client secret&gt;&gt;,
+        RefreshToken = refreshToken
+    });
+
+    if (!tokenResult.IsError)
+    {
+        var oldIDToken = await HttpContext.GetTokenAsync(&quot;id_token&quot;);
+
+        var tokens = new List&lt;AuthenticationToken&gt;
+        {
+            new AuthenticationToken
+            {
+                Name = OpenIdConnectParameterNames.IdToken,
+                Value = oldIDToken
+            },
+            new AuthenticationToken
+            {
+                Name = OpenIdConnectParameterNames.AccessToken,
+                Value = tokenResult.AccessToken
+            },
+            new AuthenticationToken
+            {
+                Name = OpenIdConnectParameterNames.RefreshToken,
+                Value = tokenResult.RefreshToken
+            },
+            new AuthenticationToken
+            {
+                Name = &quot;expires_at&quot;,
+                Value = (DateTime.UtcNow + TimeSpan.FromSeconds(tokenResult.ExpiresIn))
+                    .ToString(&quot;o&quot;, CultureInfo.InvariantCulture)
+            }
+        };
+
+        var info = await HttpContext.AuthenticateAsync(&lt;&lt;the cookie name your defined in your startup&gt;&gt;); //.AddCookie(&quot;DesiredCookiesName&quot;, options =&gt;
+
+        info.Properties.StoreTokens(tokens);
+
+        await HttpContext.SignInAsync(&lt;&lt;the cookie name your defined in your startup&gt;&gt;, info.Principal, info.Properties);
+
+        return true;
+    }
+
+    return false;
+}
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">this will replace your old token by the new one and you wont have to worry about anything after</p>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This can be useful if you changed your user role for example in the case of a service upgrade subscription you will get a token with the new service/role added</p>
+</div>
+</div>
+<div class="section" id="extra-feature">
+<h2>Extra Feature<a class="headerlink" href="#extra-feature" title="Permalink to this headline">¶</a></h2>
+<p>You can also restrict part of your client for users with certain Roles like Admin for example.</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">Authorize</span><span class="p">(</span><span class="n">Roles</span> <span class="o">=</span> <span class="s2">&quot;Role1, Role2&quot;</span><span class="p">)]</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="usage-example">
+<h2>Usage Example<a class="headerlink" href="#usage-example" title="Permalink to this headline">¶</a></h2>
+<p>Forcing people to Login before accessing your controller:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">Authorize</span><span class="p">]</span>
+<span class="n">public</span> <span class="k">class</span> <span class="nc">YourController</span>
+<span class="p">{</span>
+        <span class="n">public</span> <span class="n">method1</span><span class="p">()</span>
+        <span class="p">{</span><span class="n">xxxxxx</span><span class="p">}</span>
+        <span class="n">public</span> <span class="n">method2</span><span class="p">()</span>
+        <span class="p">{</span><span class="n">xxxxxx</span><span class="p">}</span>
+        <span class="n">public</span> <span class="n">method3</span><span class="p">()</span>
+        <span class="p">{</span><span class="n">xxxxxx</span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">In this case any method inside your controller can not be accessed before the user successfully logged in on IdentityServer.</p>
+</div>
+<p>It’s also possible to protect only one method with this process by adding Authorize only on the targeted method:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">public</span> <span class="k">class</span> <span class="nc">YourController</span>
+<span class="p">{</span>
+        <span class="n">public</span> <span class="n">method1</span><span class="p">()</span>
+        <span class="p">{</span><span class="n">xxxxxx</span><span class="p">}</span>
+
+        <span class="p">[</span><span class="n">Authorize</span><span class="p">]</span>
+        <span class="n">public</span> <span class="n">method2</span><span class="p">()</span>
+        <span class="p">{</span><span class="n">xxxxxx</span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">In this case only method2 will require the user to successfully login on IdentityServer before accessing it.</p>
+</div>
+<p>Reading the user Informations from the Bearer Token:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span>User.Claims.FirstOrDefault(x =&gt; x.Type == JwtClaimTypes.Email)?.Value;
+Request.HttpContext.User.Claims.FirstOrDefault(c =&gt; c.Type == JwtClaimTypes.Email)?.Value;
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">Here in both case we are able to get the User email if the user provided it during the registration, otherwise this value will be empty</p>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="angularClientConfiguration.html" class="btn btn-neutral float-right" title="Angular Client Configuration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="apiConfiguration.html" class="btn btn-neutral float-left" title="ASPNET CORE Api Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright MAIRE Edward
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

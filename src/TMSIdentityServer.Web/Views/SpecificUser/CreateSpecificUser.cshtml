@@ -1,0 +1,105 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+
+@inject IViewLocalizer Localizer
+@addTagHelper *, Joonasw.AspNetCore.SecurityHeaders
+
+@model TMSIdentityServer.Web.ViewModels.SpecificUser.SpecificUserViewModel
+@{
+    ViewData["Title"] = "Specific Users creation page";
+}
+<h2>@ViewData["Title"]</h2>
+
+<label class="alert-danger">※</label><label>Required fields</label>
+<form asp-controller="SpecificUser" asp-action="CreateSpecificUser" method="post" class="form-horizontal">
+    <table class="table table-striped table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <label class="alert-danger">※</label>
+                    <label asp-for="Email" class="control-label"></label>
+                </td>
+                <td class="col-md-8">
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-3">
+                    <label class="alert-danger">※</label>
+                    <label asp-for="FamilyName" class="control-label"></label>
+                </td>
+                <td class="col-md-8 form-group">
+                    <input asp-for="FamilyName" class="form-control" />
+                    <span asp-validation-for="FamilyName" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-3">
+                    <label class="alert-danger">※</label>
+                    <label asp-for="GivenName" class="control-label"></label>
+                </td>
+                <td class="col-md-8 form-group">
+                    <input asp-for="GivenName" class="form-control" />
+                    <span asp-validation-for="GivenName" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-3">
+                    <label asp-for="PhoneNumber" class="control-label"></label>
+                </td>
+                <td class="col-md-8">
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-3">
+                    <label class="alert-danger">※</label>
+                    <label asp-for="DesiredRole" class="control-label"></label>
+                </td>
+                <td class="col-md-8">
+                    @* ReSharper disable once UnknownCssClass *@
+                    @Html.DropDownList("Foo", Model.RoleList, new { id = "select-specific-user-role", @class = "select-specific-user-role form-control" })
+                    <input id="DesiredRole" asp-for="DesiredRole" hidden="hidden" />
+                    <span asp-validation-for="DesiredRole" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-3">
+                    <label class="alert-danger">※</label>
+                    <label asp-for="Password" class="control-label"></label>
+                </td>
+                <td class="col-md-8">
+                    <input asp-for="Password" class="form-control" />
+                    <span class="text-info-regex">Passwords should contain at least 1 uppercase letter and 1 number.</span><br />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-3">
+                    <label class="alert-danger">※</label>
+                    <label asp-for="ConfirmPassword" class="control-label"></label>
+                </td>
+                <td class="col-md-8">
+                    <input asp-for="ConfirmPassword" class="form-control" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </td>
+        </tr>
+        </tbody>
+    </table>
+    <div class="form-group">
+        <div class="text-center">
+            <button type="submit" class="btn btn-default">Create</button>
+        </div>
+    </div>
+</form>
+
+@{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+@section Scripts {
+    <environment include="Development">
+        <script asp-add-nonce="true" src="~/js/roleJs/spcUsrRole.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script asp-add-nonce="true" src="~/js/roleJs/spcUsrRole.min.js"></script>
+    </environment>
+}

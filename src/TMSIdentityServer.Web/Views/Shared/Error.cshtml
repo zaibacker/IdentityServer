@@ -1,0 +1,61 @@
+﻿@using Microsoft.AspNetCore.Hosting
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.Extensions.Hosting
+@model TMSIdentityServer.Web.ViewModels.Error.ErrorViewModel
+@inject IWebHostEnvironment Host
+@inject IViewLocalizer Localizer
+
+@{
+    var error = Model?.Error?.Error;
+    var errorDescription = Host.IsDevelopment() ? Model?.Error?.ErrorDescription : null;
+    var requestId = Model?.Error?.RequestId;
+}
+
+@{
+    ViewBag.redirect = Model?.BaseReturnUrl;
+}
+@{
+    var redirectUrl = ViewBag.redirect != null ? ViewBag.redirect : "/";
+}
+
+<div>
+    <div class="page-header">
+        <h1>@Localizer["Title"]</h1>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="alert alert-danger">
+
+                @if (error != null)
+                {
+                <label>@Localizer["ErrorDescription"]</label><br />
+                    <strong>
+                        <em>
+                            @error
+                        </em>
+                    </strong>
+
+                    if (errorDescription != null)
+                    {
+                        <div>@errorDescription</div>
+                    }
+                }
+                else
+                {
+                    <label>@Localizer["UnknownErrorMsg"]</label>
+                }
+            </div>
+            <br />
+            @if (ViewBag.redirect != String.Empty)
+            {
+            <a href="@Url.Action("LayoutRedirect", "Home", new {url = redirectUrl})">@Localizer["BackToTop"]</a>
+            }
+
+            @if (requestId != null)
+            {
+                <div>Request Id: @requestId</div>
+            }
+        </div>
+    </div>
+</div>

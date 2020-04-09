@@ -1,0 +1,251 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Public User EndPoints &mdash; Identity Server Documentation 1.0.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../../../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../../../" src="../../../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../../../_static/jquery.js"></script>
+        <script type="text/javascript" src="../../../_static/underscore.js"></script>
+        <script type="text/javascript" src="../../../_static/doctools.js"></script>
+        <script type="text/javascript" src="../../../_static/language_data.js"></script>
+    
+    <script type="text/javascript" src="../../../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../../../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Reset Password endpoint" href="ResetPassword.html" />
+    <link rel="prev" title="Remove User to Role endpoint" href="../../Admin/UserUpdate/RemoveUserFromRole.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../../../index.html">
+          
+
+          
+            
+            <img src="../../../_static/Main_logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                1.0.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Identity server implementation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../MainArticles/QuickStart.html">QuickStart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../MainArticles/apiConfiguration.html">ASPNET CORE Api Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../MainArticles/mvcClientConfiguration.html">Asp.Net MVC Client Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../MainArticles/angularClientConfiguration.html">Angular Client Configuration</a></li>
+</ul>
+<p class="caption"><span class="caption-text">Admin Client Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../AdminArticles/QuickStart.html">QuickStart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AdminArticles/HybridClient.html">Hybrid Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AdminArticles/AuthorizationCodeClient.html">Authorization Code Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AdminArticles/RessourceOwnerClient.html">Resource Owner Client</a></li>
+</ul>
+<p class="caption"><span class="caption-text">Admin Api endpoints</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../Admin/Api/Index.html">Admin Scope EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Admin/Client/Index.html">Admin Client EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Admin/Roles/Index.html">Admin Roles EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Admin/UserInfos/Index.html">Admin User Infos EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Admin/Users/Index.html">Admin Users EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Admin/UserUpdate/Index.html">Admin Update User EndPoints</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Public User EndPoints</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ResetPassword.html">Reset Password endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="EmailList.html">Email List endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ConfirmEmail.html">Confirm Email endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ChangeEmail.html">Change Email endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="UpdateInfos.html">Update User Infos endpoint</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption"><span class="caption-text">Additional resources</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../Additional/IdentityServerQuickStart.html">Identity Server 4 Official Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Additional/OpenIdInfos.html">OpenId Connect Related Informations</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Identity Server Documentation</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../../index.html">Docs</a> &raquo;</li>
+        
+      <li>Public User EndPoints</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="../../../_sources/ApiEndpoints/User/User/Index.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="public-user-endpoints">
+<h1>Public User EndPoints<a class="headerlink" href="#public-user-endpoints" title="Permalink to this headline">¶</a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ResetPassword.html">Reset Password endpoint</a></li>
+<li class="toctree-l1"><a class="reference internal" href="EmailList.html">Email List endpoint</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ConfirmEmail.html">Confirm Email endpoint</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ChangeEmail.html">Change Email endpoint</a></li>
+<li class="toctree-l1"><a class="reference internal" href="UpdateInfos.html">Update User Infos endpoint</a></li>
+</ul>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="ResetPassword.html" class="btn btn-neutral float-right" title="Reset Password endpoint" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="../../Admin/UserUpdate/RemoveUserFromRole.html" class="btn btn-neutral float-left" title="Remove User to Role endpoint" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright MAIRE Edward
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

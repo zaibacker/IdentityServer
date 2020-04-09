@@ -1,0 +1,199 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+
+@inject IViewLocalizer Localizer
+@addTagHelper *, Joonasw.AspNetCore.SecurityHeaders
+
+@model TMSIdentityServer.Web.ViewModels.Account.RegisterViewModel
+@{
+    Layout = "_LayoutRegistration";
+    ViewData["Title"] = Localizer["Title"];
+    ViewBag.redirect = Model.BaseReturnUrl;
+}
+<div class="row">
+    <div class="text-center">
+        <h2>@ViewData["Title"]</h2>
+    </div>
+</div>
+
+<label class="col-sm-offset-2 asterix-label label-registration-page"> <i class="glyphicon glyphicon-asterisk asterix"></i> @Localizer["RequiredField"]</label>
+<form asp-controller="Account" asp-action="Register" asp-route-returnurl="@Model.ReturnUrl" method="post" class="form-horizontal" asp-antiforgery="true">
+    <div class="row">
+        <div class="col-sm-offset-2 col-sm-2">
+            <label asp-for="Email" class="control-label label-registration-page"></label>
+            <i class="glyphicon glyphicon-asterisk asterix"></i>
+        </div>
+        <div class="col-sm-3">
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="col-sm-4">
+            <span class="text-info-regex">@Localizer["UserNameIsEmailMsg"]</span>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-sm-offset-2 col-sm-2">
+            <label asp-for="Password" class="control-label label-registration-page"></label>
+            <i class="glyphicon glyphicon-asterisk asterix"></i>
+        </div>
+        <div class="col-sm-3">
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div class="col-sm-4">
+            <span class="text-info-regex">@Localizer["PasswordCreationRule"]</span>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-sm-offset-2 col-sm-2">
+            <b><label asp-for="ConfirmPassword" class="control-label label-registration-page"></label></b>
+            <i class="glyphicon glyphicon-asterisk asterix"></i>
+        </div>
+        <div class="col-sm-3">
+            <input asp-for="ConfirmPassword" class="form-control" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+        <div class="col-sm-4">
+        </div>
+    </div>
+    <hr class="col-sm-offset-1 col-sm-10" />
+    <div class="row">
+        <div class="col-sm-offset-2 col-sm-2">
+            <label asp-for="FamilyName" class="control-label"></label>
+            <i class="glyphicon glyphicon-asterisk asterix"></i>
+        </div>
+        <div class="col-sm-3">
+            <input asp-for="FamilyName" class="form-control" />
+            <span asp-validation-for="FamilyName" class="text-danger"></span>
+        </div>
+        <div class="col-sm-4">
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-sm-offset-2 col-sm-2">
+            <label asp-for="GivenName" class="control-label text-left"></label>
+            <i class="glyphicon glyphicon-asterisk asterix"></i>
+        </div>
+        <div class="col-sm-3">
+            <input asp-for="GivenName" class="form-control" />
+            <span asp-validation-for="GivenName" class="text-danger"></span>
+        </div>
+        <div class="col-sm-4">
+        </div>
+    </div>
+    <hr class="col-sm-offset-1 col-sm-10" />
+    <div class="row">
+        <div class="col-sm-offset-2 col-sm-2">
+            <label asp-for="Prefecture" class="control-label"></label>
+            <i class="glyphicon glyphicon-asterisk asterix"></i>
+        </div>
+        <div class="col-sm-2">
+            <select asp-for="Prefecture" asp-items="@(Model.PrefectureList)" id="prefectureSelect" class="form-control">
+            </select>
+            <span asp-validation-for="Prefecture" class="text-danger"></span>
+        </div>
+        <div class="col-sm-2">
+            <label asp-for="City" class="control-label"></label>
+            <i class="glyphicon glyphicon-asterisk asterix"></i>
+        </div>
+        <div class="col-sm-2">
+            <select asp-for="City" id="CitySelect" class="form-control">
+                <option value="" selected>----------</option>
+            </select>
+            <input asp-for="City" hidden="hidden" id="City" />
+            <span asp-validation-for="City" class="text-danger"></span>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-sm-offset-2 col-sm-2">
+            <label asp-for="PhoneNumber" class="control-label text-left"></label>
+            <i class="glyphicon glyphicon-asterisk asterix"></i>
+        </div>
+        <div class="col-sm-3">
+            <input asp-for="PhoneNumber" class="form-control" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+        <div class="col-sm-4">
+        </div>
+    </div>
+    <hr class="col-sm-offset-1 col-sm-10" />
+    <div class="row">
+        <div class="col-sm-offset-2 col-sm-9">
+            <input type="checkbox" class="checkbox-inline" asp-for="Agreement" />
+            <strong>@Localizer["PleaseAgreeWithTermsMsg"]</strong>
+            <i class="glyphicon glyphicon-asterisk asterix"></i><br />
+            <span asp-validation-for="Agreement" class="text-danger"></span>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-sm-offset-2 col-sm-9">
+            <input type="checkbox" class="checkbox-inline" asp-for="EmailVerificationAgreement" />
+            <strong>@Localizer["EmailVerificationAgreementMsg"]</strong>
+            <i class="glyphicon glyphicon-asterisk asterix"></i><br />
+            <span asp-validation-for="EmailVerificationAgreement" class="text-danger"></span>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-sm-offset-2 col-sm-9">
+            <label class="text-danger">@Localizer["ConfirmationEmailWarningMsg"]</label>
+            <br />
+            <input type="text" class="img-rounded text-center" readonly="readonly" value="@@xx.jp" />
+            <br />
+            <label>テキストボックス内のドメインをコピーしてご利用ください。</label>
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary">@Localizer["RegisterBtn"]</button>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-sm-offset-2 col-sm-9">
+            <strong>@Localizer["TermsAndConditionsTitle"]</strong><br />
+            <hr class="col-sm-12" /><br />
+            <textarea class="center-block form-control textarea" readonly="readonly" rows="215">@Localizer["TermsAndConditions"]
+                </textarea>
+        </div>
+    </div>
+    <br />
+    <div class="text-center">
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary">@Localizer["RegisterBtn"]</button>
+        </div>
+    </div>
+    <br />
+</form>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script asp-add-nonce="true">
+        $(document).ready(function () {
+            @*$('.input-group.date').daterangepicker({
+                singleDatePicker: true,
+                showDropdowns: true,
+                minYear: 1901,
+                maxYear: parseInt(moment().format('YYYY'), 10),
+                startDate :'@Model.Birthday.ToString("r")'
+            }, function (start) {
+                document.getElementById("birthday").value = start.format('YYYY/MM/DD');
+            });*@
+            //only if birthday is required
+
+            GetCity();
+        });
+        var getCityUrl = "@Url.Action("GetCityByPrefecture", "Account")";
+    </script>
+    <environment include="Development">
+        <script asp-add-nonce="true" src="~/js/getCity.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script asp-add-nonce="true" src="~/js/getCity.min.js"></script>
+    </environment>
+}

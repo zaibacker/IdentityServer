@@ -1,0 +1,326 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>ASPNET CORE Api Configuration &mdash; Identity Server Documentation 1.0.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../_static/jquery.js"></script>
+        <script type="text/javascript" src="../_static/underscore.js"></script>
+        <script type="text/javascript" src="../_static/doctools.js"></script>
+        <script type="text/javascript" src="../_static/language_data.js"></script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Asp.Net MVC Client Configuration" href="mvcClientConfiguration.html" />
+    <link rel="prev" title="QuickStart" href="QuickStart.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../index.html">
+          
+
+          
+            
+            <img src="../_static/Main_logo.png" class="logo" alt="Logo"/>
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                1.0.0
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Identity server implementation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="QuickStart.html">QuickStart</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ASPNET CORE Api Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#nuget-install">NuGet Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuring-identityserver-for-your-api">Configuring IdentityServer for your Api</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#accessing-user-infos-from-the-bearer-token">Accessing User Infos from the Bearer Token</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#usage-example">Usage Example</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mvcClientConfiguration.html">Asp.Net MVC Client Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="angularClientConfiguration.html">Angular Client Configuration</a></li>
+</ul>
+<p class="caption"><span class="caption-text">Admin Client Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../AdminArticles/QuickStart.html">QuickStart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AdminArticles/HybridClient.html">Hybrid Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AdminArticles/AuthorizationCodeClient.html">Authorization Code Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AdminArticles/RessourceOwnerClient.html">Resource Owner Client</a></li>
+</ul>
+<p class="caption"><span class="caption-text">Admin Api endpoints</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ApiEndpoints/Admin/Api/Index.html">Admin Scope EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ApiEndpoints/Admin/Client/Index.html">Admin Client EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ApiEndpoints/Admin/Roles/Index.html">Admin Roles EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ApiEndpoints/Admin/UserInfos/Index.html">Admin User Infos EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ApiEndpoints/Admin/Users/Index.html">Admin Users EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ApiEndpoints/Admin/UserUpdate/Index.html">Admin Update User EndPoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ApiEndpoints/User/User/Index.html">Public User EndPoints</a></li>
+</ul>
+<p class="caption"><span class="caption-text">Additional resources</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Additional/IdentityServerQuickStart.html">Identity Server 4 Official Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Additional/OpenIdInfos.html">OpenId Connect Related Informations</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Identity Server Documentation</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html">Docs</a> &raquo;</li>
+        
+      <li>ASPNET CORE Api Configuration</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            <a href="../_sources/MainArticles/apiConfiguration.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="aspnet-core-api-configuration">
+<h1>ASPNET CORE Api Configuration<a class="headerlink" href="#aspnet-core-api-configuration" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="nuget-install">
+<h2>NuGet Install<a class="headerlink" href="#nuget-install" title="Permalink to this headline">¶</a></h2>
+<div class="figure align-right" style="width: 200px">
+<img alt="../_images/IdentityServer_access_token_validator.png" src="../_images/IdentityServer_access_token_validator.png" />
+</div>
+<p>First you will need to search and install this NuGet:</p>
+<div class="code bash highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">IdentityServer4</span><span class="o">.</span><span class="n">AccessTokenValidation</span>  <span class="p">(</span><span class="n">please</span> <span class="n">install</span> <span class="n">the</span> <span class="n">NuGet</span> <span class="n">matching</span> <span class="n">your</span> <span class="n">project</span> <span class="n">version</span> <span class="n">of</span> <span class="n">AspNet</span><span class="o">.</span><span class="n">Core</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="configuring-identityserver-for-your-api">
+<h2>Configuring IdentityServer for your Api<a class="headerlink" href="#configuring-identityserver-for-your-api" title="Permalink to this headline">¶</a></h2>
+<p>Now you will need to include some code in your Startup.cs.</p>
+<p>in the ConfigureServices method add this code:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">services</span><span class="o">.</span><span class="n">AddAuthentication</span><span class="p">(</span><span class="s2">&quot;Bearer&quot;</span><span class="p">)</span>
+ <span class="o">.</span><span class="n">AddIdentityServerAuthentication</span><span class="p">(</span><span class="n">options</span> <span class="o">=&gt;</span>
+ <span class="p">{</span>
+         <span class="o">//</span> <span class="n">The</span> <span class="n">IdentityServer</span> <span class="n">Endpoint</span> <span class="n">provided</span> <span class="n">by</span> <span class="n">your</span> <span class="n">IdentityServer</span> <span class="n">Administrator</span>
+         <span class="n">options</span><span class="o">.</span><span class="n">Authority</span> <span class="o">=</span> <span class="n">Configuration</span><span class="p">[</span><span class="s2">&quot;YourIdentityServerUrl&quot;</span><span class="p">];</span>
+         <span class="n">options</span><span class="o">.</span><span class="n">RequireHttpsMetadata</span> <span class="o">=</span> <span class="n">true</span><span class="p">;</span>
+         <span class="o">//</span> <span class="n">The</span> <span class="n">Api</span> <span class="n">name</span> <span class="n">your</span> <span class="n">Administrator</span> <span class="n">registered</span>
+         <span class="n">options</span><span class="o">.</span><span class="n">ApiName</span> <span class="o">=</span> <span class="n">Configuration</span><span class="p">[</span><span class="s2">&quot;YourApiName&quot;</span><span class="p">];</span>
+         <span class="n">options</span><span class="o">.</span><span class="n">RoleClaimType</span> <span class="o">=</span> <span class="n">JwtClaimTypes</span><span class="o">.</span><span class="n">Role</span><span class="p">;</span>
+         <span class="n">options</span><span class="o">.</span><span class="n">SaveToken</span> <span class="o">=</span> <span class="n">true</span><span class="p">;</span>
+ <span class="p">});</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This can also be implemented with a basic  services.AddAuthentication(“Bearer”).AddJwtBearer(xxxx) if you do not want to use the IdentityServer4.AccessTokenValidation NuGet but only the basic Microsoft.AspNetCore.Authentication.JwtBearer NuGet</p>
+</div>
+<p>Now your Api is protected By identity server, to trigger the authorization you need to add on top of the methods/controllers you want to protect
+this line of code:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">Authorize</span><span class="p">(</span><span class="n">AuthenticationSchemes</span> <span class="o">=</span> <span class="s2">&quot;Bearer&quot;</span><span class="p">)]</span>
+</pre></div>
+</div>
+<p>A Role Base authentication is also possible by adding the role in the Authorize decoration</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">Authorize</span><span class="p">(</span><span class="n">AuthenticationSchemes</span> <span class="o">=</span> <span class="s2">&quot;Bearer&quot;</span><span class="p">,</span> <span class="n">Roles</span> <span class="o">=</span> <span class="s2">&quot;role1, role2&quot;</span><span class="p">))]</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">The roles are created and manage by your IS administrator, please refer to him about the available roles.</p>
+</div>
+</div>
+<div class="section" id="accessing-user-infos-from-the-bearer-token">
+<h2>Accessing User Infos from the Bearer Token<a class="headerlink" href="#accessing-user-infos-from-the-bearer-token" title="Permalink to this headline">¶</a></h2>
+<p>When someone call you with a Bearer Token, you will have the possibility to retrieve some of the user Informations.</p>
+<p>To do so, You need to read the infos in the User object
+(<strong>full type: ClaimsPrincipal ControllerBase.User</strong>).</p>
+<p>You can also get them from the Request directly in case you are not in a controller like this <strong>Request.HttpContext.User.Claims</strong></p>
+</div>
+<div class="section" id="usage-example">
+<h2>Usage Example<a class="headerlink" href="#usage-example" title="Permalink to this headline">¶</a></h2>
+<p>Protecting your Api Controller with the Authorize decoration:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">Authorize</span><span class="p">(</span><span class="n">AuthenticationSchemes</span> <span class="o">=</span> <span class="s2">&quot;Bearer&quot;</span><span class="p">)]</span>
+<span class="n">public</span> <span class="k">class</span> <span class="nc">YourController</span>
+<span class="p">{</span>
+        <span class="n">public</span> <span class="n">method1</span><span class="p">()</span>
+        <span class="p">{</span><span class="n">xxxxxx</span><span class="p">}</span>
+        <span class="n">public</span> <span class="n">method2</span><span class="p">()</span>
+        <span class="p">{</span><span class="n">xxxxxx</span><span class="p">}</span>
+        <span class="n">public</span> <span class="n">method3</span><span class="p">()</span>
+        <span class="p">{</span><span class="n">xxxxxx</span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">In this case any method inside your controller can not be called by a client not registered in our IdentityServer and a Bearer Token is needed in order to communicate with you.</p>
+</div>
+<p>Reading the user Informations from the Bearer Token:</p>
+<div class="code C# highlight-default notranslate"><div class="highlight"><pre><span></span>User.Claims.FirstOrDefault(x =&gt; x.Type == JwtClaimTypes.Email)?.Value;
+Request.HttpContext.User.Claims.FirstOrDefault(c =&gt; c.Type == JwtClaimTypes.Email)?.Value;
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">Here in both case we are able to get the User email if the user provided it during the registration, otherwise this value will be empty</p>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">It is also possible to retrieve the Bearer sent to you by using Request.Headers[“Authorization”];</p>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="mvcClientConfiguration.html" class="btn btn-neutral float-right" title="Asp.Net MVC Client Configuration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="QuickStart.html" class="btn btn-neutral float-left" title="QuickStart" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright MAIRE Edward
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>

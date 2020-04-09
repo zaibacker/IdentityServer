@@ -1,0 +1,130 @@
+﻿[
+  {
+    "outputFileName": "wwwroot/css/bundle.min.css",
+    "inputFiles": [
+      "wwwroot/css/site.css",
+      "wwwroot/lib/daterangepicker/css/daterangepicker.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/getCity.min.js",
+    "inputFiles": [
+      "wwwroot/js/getCity.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "wwwroot/js/signout-redirect.min.js",
+    "inputFiles": [
+      "wwwroot/js/signout-redirect.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "wwwroot/js/blockDevTools/blockModification.min.js",
+    "inputFiles": [
+      "wwwroot/js/blockDevTools/blockModification.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "wwwroot/js/clientJs/create/accCreate.min.js",
+    "inputFiles": [
+      "wwwroot/js/clientJs/create/accCreate.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "wwwroot/js/clientJs/create/hcCreate.min.js",
+    "inputFiles": [
+      "wwwroot/js/clientJs/create/hcCreate.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "wwwroot/js/clientJs/create/rocCreate.min.js",
+    "inputFiles": [
+      "wwwroot/js/clientJs/create/rocCreate.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "wwwroot/js/clientJs/update/accUpdate.min.js",
+    "inputFiles": [
+      "wwwroot/js/clientJs/update/accUpdate.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "wwwroot/js/clientJs/update/hcUpdate.min.js",
+    "inputFiles": [
+      "wwwroot/js/clientJs/update/hcUpdate.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "wwwroot/js/clientJs/update/rocUpdate.min.js",
+    "inputFiles": [
+      "wwwroot/js/clientJs/update/rocUpdate.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "wwwroot/js/roleJs/usrRole.min.js",
+    "inputFiles": [
+      "wwwroot/js/roleJs/usrRole.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "wwwroot/js/roleJs/spcUsrRole.min.js",
+    "inputFiles": [
+      "wwwroot/js/roleJs/spcUsrRole.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  }
+]

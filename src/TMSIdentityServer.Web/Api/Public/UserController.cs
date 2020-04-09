@@ -1,0 +1,223 @@
+﻿using System;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+using TMSIdentityServer.Services.UserService;
+using TMSIdentityServer.Shared.Models.WebApi.RequestObject;
+using TMSIdentityServer.Shared.Models.WebApi.ResponseObject;
+
+namespace TMSIdentityServer.Web.Api.Public
+{
+    [Route("api/v{version:apiVersion}/User")]
+    public class UserController : UserApiControllerBase
+    {
+        private readonly ILogger<UserController> _logger;
+        private readonly IUserService _userService;
+
+        public UserController(ILogger<UserController> logger,
+            IUserService userService)
+        {
+            _logger = logger;
+            _userService = userService;
+        }
+
+        /// <summary>
+        /// Send a password reset email using the bearer user id
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("Reset")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> ResetPasswordAsync()
+        {
+            _logger.LogInformation($"[Users] trying to reset the user password for user : [{UserId}]");
+
+            var getUserResetPasswordResult = await _userService.GetUserResetPasswordToken(UserId);
+
+            if (getUserResetPasswordResult.IsNotFound )
+            {
+                return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, getUserResetPasswordResult.ErrorMessage));
+            }
+            else if (getUserResetPasswordResult.IsError)
+            {
+                throw new ApplicationException(getUserResetPasswordResult.ErrorMessage);
+            }
+            else
+            {
+                var sendEmailResult = await _userService.SendResetPasswordEmail(getUserResetPasswordResult.Data.UserName,
+                    GetCallBackUrl("ResetPassword", "Account", new { userId = UserId, code = getUserResetPasswordResult.Data.Code }));
+
+                if (sendEmailResult.IsError)
+                {
+                    throw new ApplicationException(sendEmailResult.ErrorMessage);
+                }
+                else
+                    return NoContent();
+            }
+        }
+
+        //todo do something for this
+        /// <summary>
+        /// Get list of user email but user Id (for ticketing api only)
+        /// </summary>
+        /// <param name="getUserList"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("EmailList")]
+        [ProducesResponseType(typeof(EmailQueryResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        public async Task<IActionResult> GetEmailListByUserIdListAsync([FromBody] GetUserEmailListRequest getUserList)
+        {
+            _logger.LogInformation("[Users] Ticketing api getting list of users");
+
+            if (getUserList?.UserIds == null || getUserList.UserIds.Count < 1)
+            {
+                _logger.LogWarning("GetEmailListByUserIdListAsync, the list userId was null or empty");
+                return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "Cannot send an empty list"));
+            }
+
+            var getUserListResult = await _userService.GetUserEmailListByUserIds(getUserList);
+
+            if (getUserListResult.IsError)
+            {
+                throw new ApplicationException(getUserListResult.ErrorMessage);
+            }
+            else
+                return Ok(getUserListResult.Data);
+        }
+
+        /// <summary>
+        /// Send confirmation email to user using the userId contained in the bearer token
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("Confirm")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> SendConfirmUserEmailAsync()
+        {
+            _logger.LogInformation($"[Users] asked to send a new confirmation email for user : [{UserId}]");
+
+            var getUserConfirmationTokenResult = await _userService.GetUserConfirmationEmailToken(UserId);
+
+            if (getUserConfirmationTokenResult.IsNotFound)
+            {
+                return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, getUserConfirmationTokenResult.ErrorMessage));
+            }
+            else if (getUserConfirmationTokenResult.IsError)
+            {
+                throw new ApplicationException(getUserConfirmationTokenResult.ErrorMessage);
+            }
+            else
+            {
+                var sendEmailResult = await _userService.SendConfirmationEmail(getUserConfirmationTokenResult.Data.UserName, GetCallBackUrl("ConfirmEmail", "Account", new { userId = UserId, token = getUserConfirmationTokenResult.Data.Code }));
+
+                if (sendEmailResult.IsError)
+                {
+                    throw new ApplicationException(sendEmailResult.ErrorMessage);
+                }
+                else if (sendEmailResult.IsNotFound)
+                {
+                    return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, sendEmailResult.ErrorMessage));
+                }
+                else
+                    return NoContent();
+            }
+        }
+
+        /// <summary>
+        /// Changer User Email / login name
+        /// </summary>
+        /// <param name="userInfo"></param>
+        /// <returns></returns>
+        [HttpPatch]
+        [Route("ChangeEmail")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status409Conflict)]
+        public async Task<IActionResult> ChangeUserEmail([FromBody] ChangeUserEmailRequest userInfo)//todo test this
+        {
+            _logger.LogInformation($"[Users] trying to change the user email for user : [{UserId}]");
+
+            var changeEmailResult = await _userService.UpdateUserEmailAndGetCode(UserId, userInfo.NewEmail);
+
+            if (changeEmailResult.IsConflict)
+            {
+                return Conflict(new ApiCallErrorResponse(StatusCodes.Status409Conflict, $"the email [{userInfo.NewEmail}] is already in use"));
+            }
+            else if (changeEmailResult.IsError)
+            {
+                throw new ApplicationException(changeEmailResult.ErrorMessage);
+            }
+            else if (changeEmailResult.IsNotFound)
+            {
+                return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, changeEmailResult.ErrorMessage));
+            }
+            else
+            {
+                var sendEmailResult = await _userService.SendConfirmationEmail(changeEmailResult.Data.UserName, GetCallBackUrl("ConfirmEmail", "Account", new { userId = UserId, token = changeEmailResult.Data.Code }));
+
+                if (sendEmailResult.IsError)
+                {
+                    throw new ApplicationException(sendEmailResult.ErrorMessage);
+                }
+                else if (sendEmailResult.IsNotFound)
+                {
+                    return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, sendEmailResult.ErrorMessage));
+                }
+                else
+                    return NoContent();
+            }
+        }
+
+        /// <summary>
+        /// Update User info
+        /// </summary>
+        /// <param name="userInfoRequest"></param>
+        /// <returns></returns>
+        [HttpPatch]
+        [Route("UpdateUser")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        public async Task<IActionResult> ChangeUserDetails([FromBody] UpdateUserInfosRequest userInfoRequest)
+        {
+            _logger.LogInformation($"[Users] trying to change user info for user : [{UserId}]");
+
+            if (userInfoRequest.HasAllPropertiesEmpty())
+            {
+                _logger.LogWarning($"UpdateUserInfosRequest, no new values been passed to update the user with id : [{UserId}]");
+                return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "No new infos are passed, please give at least 1 new value to update"));
+            }
+
+            var updateUserResult = await _userService.ChangeUserInfos(UserId, userInfoRequest);
+
+            if (updateUserResult.IsError)
+            {
+                throw new ApplicationException(updateUserResult.ErrorMessage);
+            }
+            else if (updateUserResult.IsNotFound)
+            {
+                return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, updateUserResult.ErrorMessage));
+            }
+            else
+                return NoContent();
+        }
+
+#if DEBUG
+        /// <summary>
+        /// test if you can brew coffee with a tea pot
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("coffee")]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status418ImATeapot)]
+        public IActionResult BrewCoffee()
+        {
+            return StatusCode(StatusCodes.Status418ImATeapot, new ApiCallErrorResponse(StatusCodes.Status418ImATeapot, "The server refuses the attempt to brew coffee with a teapot."));
+        }
+#endif
+    }
+}

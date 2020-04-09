@@ -1,0 +1,103 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model TMSIdentityServer.Web.ViewModels.External.RegisterAdditionalInfosViewModel
+
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = "アカウントの新規作成";
+}
+<h2>@ViewData["Title"]</h2>
+@{
+    ViewBag.redirect = Model.BaseReturnUrl;
+}
+<label class="alert-danger">※</label><label>印は必須入力項目です。</label>
+<form asp-controller="External" asp-action="RegisterAdditionalInfos" asp-route-returnurl="@Model.ReturnUrl" method="post" class="form-horizontal">
+    <table class="table table-striped table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <label class="alert-danger">※</label>
+                    <label asp-for="Username" class="control-label"></label>
+                </td>
+                <td class="col-md-8">
+                    <input asp-for="Username" class="form-control" />
+                    <span class="text-info-regex">ユーザー名は表示名です。</span><br />
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-3">
+                    <label class="alert-danger">※</label>
+                    <label asp-for="FamilyName" class="control-label"></label>
+                </td>
+                <td class="col-md-8 form-group">
+                    <input asp-for="FamilyName" class="form-control" />
+                    <span asp-validation-for="FamilyName" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-3">
+                    <label class="alert-danger">※</label>
+                    <label asp-for="GivenName" class="control-label"></label>
+                </td>
+                <td class="col-md-8 form-group">
+                    <input asp-for="GivenName" class="form-control" />
+                    <span asp-validation-for="GivenName" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-3">
+                    <label class="alert-danger">※</label>
+                    <label asp-for="PhoneNumber" class="control-label"></label>
+                </td>
+                <td class="col-md-8">
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-3">
+                    <label class="alert-danger">※</label>
+                    <label asp-for="Email" class="control-label"></label>
+                </td>
+                <td class="col-md-8">
+                    <input asp-for="Email" class="form-control" />
+                    <span class="text-info-regex">登録されたメールアドレスにチケットが届きます。お間違えのないようにご注意ください。</span><br />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-8" colspan="2">
+                    <label class="alert-danger">※</label>
+                    <input type="checkbox" class="checkbox-inline" asp-for="Agreement" />
+                    <strong>会員規約に同意します。</strong><br />
+                    <span asp-validation-for="Agreement" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-8" colspan="2">
+                    <label class="alert-danger">※</label>
+                    <input type="checkbox" class="checkbox-inline" asp-for="EmailVerificationAgreement" />
+                    <strong>登録後、ご記載のメールアドレスに確認メールが配信されます。ご確認お願いします。</strong><br />
+                    <span asp-validation-for="EmailVerificationAgreement" class="text-danger"></span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="form-group">
+        <div class="text-center">
+            <button type="submit" class="btn btn-default">登録</button>
+            <input asp-for="Provider" class="form-control" type="hidden" />
+            <input asp-for="ProviderUserId" class="form-control" type="hidden" />
+        </div>
+    </div>
+</form>
+<strong>
+    @Localizer["TermsAndConditionsTitle"]
+</strong>
+<textarea class="center-block form-control textarea" readonly="readonly" rows="10">
+    @Localizer["TermsAndConditions"]
+</textarea>
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
