@@ -1,21 +1,15 @@
 ﻿using System;
-using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using CsvHelper;
 using IdentityServer4.EntityFramework.DbContexts;
 using IdentityServer4.EntityFramework.Mappers;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using TMSIdentityServer.DataAccess;
-using TMSIdentityServer.Shared.Mapper;
-using TMSIdentityServer.Shared.Models.CsvImportModel;
 using TMSIdentityServer.Shared.Models.Entities;
 using TMSIdentityServer.Web.SeedingFiles.SeedingValues;
 
@@ -30,7 +24,7 @@ namespace TMSIdentityServer.Web.SeedingFiles
 
         //ToDo if you want to populate the userDb manually run otherwise this class will do it for you
         //Update-Database -c ApplicationDbContext
-        public static async Task SeedingDb(IApplicationBuilder app, IWebHostEnvironment hostEnv, ILogger logger)
+        public static async Task SeedingDb(IApplicationBuilder app, ILogger logger)
         {
             using var serviceScope = app.ApplicationServices.GetService<IServiceScopeFactory>().CreateScope();
 
@@ -42,10 +36,6 @@ namespace TMSIdentityServer.Web.SeedingFiles
 
             logger.LogInformation("Starting migration for User database (ApplicationDbContext)");
             await SeedUserDb(logger, serviceScope);
-
-            //todo only do this if any part of the postal mail is required for the project
-            logger.LogInformation("Starting migration for Postal address database (PostalAddressDbContext)");
-            await SeedPostalAddressDb(logger, hostEnv, serviceScope);
         }
 
         private static async Task SeedPersistedGrantDb(IServiceScope serviceScope)
@@ -135,73 +125,6 @@ namespace TMSIdentityServer.Web.SeedingFiles
                     });
                 }
                 await userContext.SaveChangesAsync();
-            }
-        }
-
-        private static async Task SeedPostalAddressDb(ILogger logger, IWebHostEnvironment hostEnv,
-            IServiceScope serviceScope)
-        {
-            var postalAddressContext = serviceScope.ServiceProvider.GetService<PostalAddressDbContext>();
-
-            await postalAddressContext.Database.MigrateAsync();
-
-            if (postalAddressContext.Prefectures.Any() == false)
-            {
-                using (var reader = new StreamReader($@"{hostEnv.ContentRootPath}\SeedingFiles\SeedingValues\CsvImportFiles\prefectures.csv"))
-                {
-                    using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
-
-                    var prefectureRecords = csv.GetRecords<PrefectureToImport>().ToList();
-
-                    var prefectureEntities = prefectureRecords.Select(PrefectureMapper.SeedingMap).ToList();
-
-                    logger.LogInformation("Seeding Prefectures");
-                    await postalAddressContext.Prefectures.AddRangeAsync(prefectureEntities);
-                }
-
-                await postalAddressContext.SaveChangesAsync();
-            }
-
-            if (postalAddressContext.Cities.Any() == false)
-            {
-                using (var reader = new StreamReader($@"{hostEnv.ContentRootPath}\SeedingFiles\SeedingValues\CsvImportFiles\cities.csv"))
-                {
-                    using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
-
-                    var cityRecords = csv.GetRecords<CityToImport>().ToList();
-
-                    var cityEntities = cityRecords.Select(c
-                        => CityMapper.SeedingMap(c, postalAddressContext.Prefectures.Single(p => p.PrefectureCode == c.PrefCode))).ToList();
-
-                    logger.LogInformation("Seeding Cities");
-                    await postalAddressContext.Cities.AddRangeAsync(cityEntities);
-                }
-
-                await postalAddressContext.SaveChangesAsync();
-            }
-
-            if (postalAddressContext.Towns.Any() == false)
-            {
-                using var reader = new StreamReader($@"{hostEnv.ContentRootPath}\SeedingFiles\SeedingValues\CsvImportFiles\towns.csv");
-                using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
-
-                var townsRecords = csv.GetRecords<TownToImport>().ToList();
-
-                var cityList = postalAddressContext.Cities.ToList();
-
-                foreach (var city in cityList)
-                {
-                    logger.LogInformation($"Seeding Towns with city code : {city.CityCode}");
-
-                    var townEntities = townsRecords
-                        .Where(tr => tr.CityCode == city.CityCode)
-                        .Select(t
-                        => TownMapper.SeedingMap(t, city)).ToList();
-
-                    await postalAddressContext.Towns.AddRangeAsync(townEntities);
-
-                    await postalAddressContext.SaveChangesAsync();
-                }
             }
         }
     }

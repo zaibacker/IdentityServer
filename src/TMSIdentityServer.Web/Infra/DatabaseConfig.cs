@@ -19,15 +19,6 @@ namespace TMSIdentityServer.Web.Infra
                     builder.EnableRetryOnFailure(3);
                 }));
 
-            // Config mail address Database
-            services.AddDbContext<PostalAddressDbContext>(options =>
-                options.UseSqlServer(configuration.GetConnectionString("UserDataBaseConnectionString"),
-                    builder =>
-                    {
-                        builder.MigrationsAssembly("TMSIdentityServer.DataAccess");
-                        builder.EnableRetryOnFailure(3);
-                    }));
-
             return services;
         }
     }

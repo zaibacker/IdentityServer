@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using FakeItEasy;
 using IdentityModel;
@@ -219,43 +218,6 @@ namespace TMSIdentityServer.Services.Test
             validator.Setup(v => v.ValidateAsync(userManager, It.IsAny<TUser>()))
                 .Returns(Task.FromResult(IdentityResult.Success)).Verifiable();
             return userManager;
-        }
-
-        protected PostalAddressDbContext GetFakePostalMailContext(string contextName)
-        {
-            var options = new DbContextOptionsBuilder<PostalAddressDbContext>()
-                .UseInMemoryDatabase(contextName)
-                .Options;
-
-            var context = new PostalAddressDbContext(options);
-
-            Prefecture = new List<Prefecture>
-            {
-                new Prefecture {PrefectureCode = 1, PrefectureName = "kanto"},
-                new Prefecture {PrefectureCode = 2, PrefectureName = "ghalar"},
-                new Prefecture {PrefectureCode = 3, PrefectureName = "fukuhoka"},
-                new Prefecture {PrefectureCode = 4, PrefectureName = "izu"}
-            };
-
-            City = new List<City>
-            {
-                new City {CityName = "kanagawa", CityCode = 1, Prefecture = Prefecture.First()},
-                new City {CityName = "tokyo", CityCode = 2, Prefecture = Prefecture.First()},
-                new City {CityName = "test", CityCode = 3, Prefecture = Prefecture.Single(p => p.PrefectureCode == 2)},
-                new City
-                {
-                    CityName = "chiba", CityCode = 4, Prefecture = Prefecture.Single(p => p.PrefectureCode == 3)
-                },
-                new City
-                {
-                    CityName = "hokkaido", CityCode = 5, Prefecture = Prefecture.Single(p => p.PrefectureCode == 4)
-                }
-            };
-            context.Prefectures.AddRange(Prefecture);
-            context.Cities.AddRange(City);
-            context.SaveChanges();
-
-            return context;
         }
 
         protected ConfigurationDbContext GetFakeConfigContextContext(string contextName)

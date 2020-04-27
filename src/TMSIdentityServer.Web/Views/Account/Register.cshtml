@@ -47,25 +47,17 @@
     <br />
     <div class="row">
         <div class="col-sm-offset-2 col-sm-2">
-            <b><label asp-for="ConfirmPassword" class="control-label label-registration-page"></label></b>
+            <label asp-for="Birthday" class="control-label"></label>
             <i class="glyphicon glyphicon-asterisk asterix"></i>
         </div>
         <div class="col-sm-3">
-            <input asp-for="ConfirmPassword" class="form-control" />
-            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-        </div>
-        <div class="col-sm-4">
-        </div>
-    </div>
-    <hr class="col-sm-offset-1 col-sm-10" />
-    <div class="row">
-        <div class="col-sm-offset-2 col-sm-2">
-            <label asp-for="FamilyName" class="control-label"></label>
-            <i class="glyphicon glyphicon-asterisk asterix"></i>
-        </div>
-        <div class="col-sm-3">
-            <input asp-for="FamilyName" class="form-control" />
-            <span asp-validation-for="FamilyName" class="text-danger"></span>
+            <div class="input-group date">
+                <input id="birthday" type="text" asp-for="Birthday" class="form-control" />
+                <span class="input-group-addon">
+                    <i class="glyphicon glyphicon-calendar"></i>
+                </span>
+            </div>
+            <span asp-validation-for="Birthday" class="text-danger"></span>
         </div>
         <div class="col-sm-4">
         </div>
@@ -73,96 +65,22 @@
     <br />
     <div class="row">
         <div class="col-sm-offset-2 col-sm-2">
-            <label asp-for="GivenName" class="control-label text-left"></label>
+            <label asp-for="Gender" class="control-label text-left"></label>
             <i class="glyphicon glyphicon-asterisk asterix"></i>
         </div>
         <div class="col-sm-3">
-            <input asp-for="GivenName" class="form-control" />
-            <span asp-validation-for="GivenName" class="text-danger"></span>
-        </div>
-        <div class="col-sm-4">
-        </div>
-    </div>
-    <hr class="col-sm-offset-1 col-sm-10" />
-    <div class="row">
-        <div class="col-sm-offset-2 col-sm-2">
-            <label asp-for="Prefecture" class="control-label"></label>
-            <i class="glyphicon glyphicon-asterisk asterix"></i>
-        </div>
-        <div class="col-sm-2">
-            <select asp-for="Prefecture" asp-items="@(Model.PrefectureList)" id="prefectureSelect" class="form-control">
+            <select asp-for="Gender" id="GenderSelect" class="form-control">
+                <option value="" selected>選択してください</option>
+                <option value="Male">男</option>
+                <option value="Female">女</option>
+                <option value="Other">その他</option>
             </select>
-            <span asp-validation-for="Prefecture" class="text-danger"></span>
-        </div>
-        <div class="col-sm-2">
-            <label asp-for="City" class="control-label"></label>
-            <i class="glyphicon glyphicon-asterisk asterix"></i>
-        </div>
-        <div class="col-sm-2">
-            <select asp-for="City" id="CitySelect" class="form-control">
-                <option value="" selected>----------</option>
-            </select>
-            <input asp-for="City" hidden="hidden" id="City" />
-            <span asp-validation-for="City" class="text-danger"></span>
-        </div>
-    </div>
-    <br />
-    <div class="row">
-        <div class="col-sm-offset-2 col-sm-2">
-            <label asp-for="PhoneNumber" class="control-label text-left"></label>
-            <i class="glyphicon glyphicon-asterisk asterix"></i>
-        </div>
-        <div class="col-sm-3">
-            <input asp-for="PhoneNumber" class="form-control" />
-            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
         </div>
         <div class="col-sm-4">
         </div>
     </div>
-    <hr class="col-sm-offset-1 col-sm-10" />
-    <div class="row">
-        <div class="col-sm-offset-2 col-sm-9">
-            <input type="checkbox" class="checkbox-inline" asp-for="Agreement" />
-            <strong>@Localizer["PleaseAgreeWithTermsMsg"]</strong>
-            <i class="glyphicon glyphicon-asterisk asterix"></i><br />
-            <span asp-validation-for="Agreement" class="text-danger"></span>
-        </div>
-    </div>
     <br />
-    <div class="row">
-        <div class="col-sm-offset-2 col-sm-9">
-            <input type="checkbox" class="checkbox-inline" asp-for="EmailVerificationAgreement" />
-            <strong>@Localizer["EmailVerificationAgreementMsg"]</strong>
-            <i class="glyphicon glyphicon-asterisk asterix"></i><br />
-            <span asp-validation-for="EmailVerificationAgreement" class="text-danger"></span>
-        </div>
-    </div>
-    <br />
-    <div class="row">
-        <div class="col-sm-offset-2 col-sm-9">
-            <label class="text-danger">@Localizer["ConfirmationEmailWarningMsg"]</label>
-            <br />
-            <input type="text" class="img-rounded text-center" readonly="readonly" value="@@xx.jp" />
-            <br />
-            <label>テキストボックス内のドメインをコピーしてご利用ください。</label>
-        </div>
-    </div>
     <div class="form-group">
-        <div class="text-center">
-            <button type="submit" class="btn btn-primary">@Localizer["RegisterBtn"]</button>
-        </div>
-    </div>
-    <br />
-    <div class="row">
-        <div class="col-sm-offset-2 col-sm-9">
-            <strong>@Localizer["TermsAndConditionsTitle"]</strong><br />
-            <hr class="col-sm-12" /><br />
-            <textarea class="center-block form-control textarea" readonly="readonly" rows="215">@Localizer["TermsAndConditions"]
-                </textarea>
-        </div>
-    </div>
-    <br />
-    <div class="text-center">
         <div class="text-center">
             <button type="submit" class="btn btn-primary">@Localizer["RegisterBtn"]</button>
         </div>
@@ -175,7 +93,7 @@
     }
     <script asp-add-nonce="true">
         $(document).ready(function () {
-            @*$('.input-group.date').daterangepicker({
+            $('.input-group.date').daterangepicker({
                 singleDatePicker: true,
                 showDropdowns: true,
                 minYear: 1901,
@@ -183,17 +101,7 @@
                 startDate :'@Model.Birthday.ToString("r")'
             }, function (start) {
                 document.getElementById("birthday").value = start.format('YYYY/MM/DD');
-            });*@
-            //only if birthday is required
-
-            GetCity();
+            });
         });
-        var getCityUrl = "@Url.Action("GetCityByPrefecture", "Account")";
     </script>
-    <environment include="Development">
-        <script asp-add-nonce="true" src="~/js/getCity.js"></script>
-    </environment>
-    <environment exclude="Development">
-        <script asp-add-nonce="true" src="~/js/getCity.min.js"></script>
-    </environment>
 }

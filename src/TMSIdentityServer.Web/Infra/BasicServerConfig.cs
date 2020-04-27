@@ -42,6 +42,7 @@ namespace TMSIdentityServer.Web.Infra
                 .AddDataAnnotationsLocalization(options =>
                 {
                     var type = typeof(ModelsSharedResources);
+                    // ReSharper disable once AssignNullToNotNullAttribute
                     var assemblyName = new AssemblyName(type.GetTypeInfo().Assembly.FullName);
                     var factory = services.BuildServiceProvider().GetService<IStringLocalizerFactory>();
                     var localizer = factory.Create("ModelsSharedResources", assemblyName.Name);
@@ -82,8 +83,7 @@ namespace TMSIdentityServer.Web.Infra
 
             return services;
         }
-
-
+        
         public static IServiceCollection AddCustomLogging(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddLogging(loggingBuilder =>

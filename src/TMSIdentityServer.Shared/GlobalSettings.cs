@@ -14,6 +14,9 @@ namespace TMSIdentityServer.Shared
                 new CultureInfo("zh")
             };
 
+        public static CultureInfo DefaultCulture
+            => new CultureInfo("ja-JP");
+
         public static string GetApiCallUrl()
             => "/api/v1/Admin/Users/Search?pageNumber=";
 

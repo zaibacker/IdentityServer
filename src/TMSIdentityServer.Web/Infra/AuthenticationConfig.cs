@@ -1,6 +1,7 @@
 ﻿using IdentityModel;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -48,28 +49,12 @@ namespace TMSIdentityServer.Web.Infra
                 });
 
             services.AddAuthentication("Bearer")
-                // the day external login become a thing
-                 /* .AddFacebook("Facebook", options =>
-                    {
-                        options.SignInScheme = IdentityConstants.ExternalScheme;
-
-                        options.AppId = configuration.GetSection("FacebookAppCredential").GetSection("AppId").Value;
-                        options.AppSecret = configuration.GetSection("FacebookAppCredential").GetSection("AppSecret").Value;
-                    })
-                    .AddTwitter("Twitter", options =>
-                    {
-                        options.SignInScheme = IdentityConstants.ExternalScheme;
-                        options.RetrieveUserDetails = true;
-                        options.ConsumerKey = configuration.GetSection("TwitterAppCredential").GetSection("ConsumerKey").Value;
-                        options.ConsumerSecret = configuration.GetSection("TwitterAppCredential").GetSection("ConsumerSecret").Value;
-                    })
-                    .AddGoogle("Google", options =>
-                    {
-                        options.SignInScheme = IdentityConstants.ExternalScheme;
-                        options.ClientId = configuration.GetSection("GoogleAppCredential").GetSection("ClientId").Value;
-                        options.ClientSecret = configuration.GetSection("GoogleAppCredential").GetSection("ClientSecret").Value;
-                    })
-                 */
+                .AddFacebook("Facebook", options =>
+                {
+                    options.SignInScheme = IdentityConstants.ExternalScheme;
+                    options.AppId = configuration.GetSection("FacebookAppCredential").GetSection("AppId").Value;
+                    options.AppSecret = configuration.GetSection("FacebookAppCredential").GetSection("AppSecret").Value;
+                })
                 .AddIdentityServerAuthentication(options =>
                 {
                     options.Authority = configuration.GetSection("EndPoints").GetSection("ApiGetBearerEndPoint").Value;
@@ -94,5 +79,23 @@ namespace TMSIdentityServer.Web.Infra
 
             return services;
         }
+
+
+        // the day external login become a thing
+        /* 
+           .AddTwitter("Twitter", options =>
+           {
+               options.SignInScheme = IdentityConstants.ExternalScheme;
+               options.RetrieveUserDetails = true;
+               options.ConsumerKey = configuration.GetSection("TwitterAppCredential").GetSection("ConsumerKey").Value;
+               options.ConsumerSecret = configuration.GetSection("TwitterAppCredential").GetSection("ConsumerSecret").Value;
+           })
+           .AddGoogle("Google", options =>
+           {
+               options.SignInScheme = IdentityConstants.ExternalScheme;
+               options.ClientId = configuration.GetSection("GoogleAppCredential").GetSection("ClientId").Value;
+               options.ClientSecret = configuration.GetSection("GoogleAppCredential").GetSection("ClientSecret").Value;
+           })
+        */
     }
 }

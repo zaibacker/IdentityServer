@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using IdentityServer4.Events;
 using IdentityServer4.Extensions;
 using IdentityServer4.Models;
@@ -10,12 +7,10 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using TMSIdentityServer.Services.AccountModelBuilderService;
 using TMSIdentityServer.Services.EmailService;
-using TMSIdentityServer.Services.PostalAddressService;
 using TMSIdentityServer.Services.UserService;
 using TMSIdentityServer.Shared;
 using TMSIdentityServer.Shared.Models.Account;
@@ -31,7 +26,6 @@ namespace TMSIdentityServer.Web.Controller.Account
     public class AccountController : WebControllerBase<AccountController>
     {
         private readonly IAccountModelBuilderService _accountModelBuilderService;
-        private readonly IPostalAddressService _postalAddressService;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly string _resetPasswordTemplateId;
         private readonly string _confirmEmailTemplateId;
@@ -42,7 +36,6 @@ namespace TMSIdentityServer.Web.Controller.Account
         private readonly IEventService _events;
 
         public AccountController(IAccountModelBuilderService accountModelBuilderService,
-                                IPostalAddressService postalAddressService,
                                 IIdentityServerInteractionService interaction,
                                 IStringLocalizer<AccountController> localizer,
                                 SignInManager<ApplicationUser> signInManager,
@@ -57,7 +50,6 @@ namespace TMSIdentityServer.Web.Controller.Account
             _signInManager = signInManager;
             _events = events;
             _detection = detection;
-            _postalAddressService = postalAddressService;
             _localizer = localizer;
             _accountModelBuilderService = accountModelBuilderService;
             _userService = userService;
@@ -179,7 +171,6 @@ namespace TMSIdentityServer.Web.Controller.Account
             {
                 ReturnUrl = returnUrl,
                 BaseReturnUrl = await GetBaseReturnUrl(returnUrl),
-                PrefectureList = await GetAllPrefecture()
             };
 
             return View(registerViewModel);
@@ -197,9 +188,9 @@ namespace TMSIdentityServer.Web.Controller.Account
 
             if (ModelState.IsValid)
             {
-                var newUserResult = await _userService.RegisterNewUser(model.Username, model.Email, model.PhoneNumber,
-                                                                       model.Password, model.GivenName, model.FamilyName,
-                                                                       model.Prefecture, model.City);
+                var newUserResult = await _userService.RegisterNewUser(model.Username, model.Email, null,
+                                                                       model.Password, null, null,
+                                                                       null, null);
                 if (newUserResult.IsOk)
                 {
                     var userLogin = await _userService.GetUserByName(model.Username);
@@ -433,55 +424,5 @@ namespace TMSIdentityServer.Web.Controller.Account
 
             return View();
         }
-
-        [HttpPost]
-        [AllowAnonymous]
-        private async Task<IReadOnlyList<SelectListItem>> GetAllPrefecture()
-        {
-            var allPrefectureResult = await _postalAddressService.GetAllPrefecture();
-
-            if (allPrefectureResult.IsOk == false)
-            {
-                _logger.LogError($"GetAllPrefecture error: {allPrefectureResult.ErrorMessage}");
-                throw new ApplicationException();
-            }
-
-            var allPrefecture = allPrefectureResult.Data.Select(prefecture => new SelectListItem
-            {
-                Text = prefecture.Name,
-                Value = prefecture.Name,
-                Selected = false
-            }).ToList();
-
-            allPrefecture.Insert(0, new SelectListItem(_localizer["SelectOneMsg"], ""));
-            allPrefecture.Insert(allPrefecture.Count, new SelectListItem(_localizer["OtherMsg"], "その他"));
-
-            return allPrefecture;
-        }
-
-        [HttpPost]
-        [AllowAnonymous]
-        public async Task<IActionResult> GetCityByPrefecture(string prefecture)
-        {
-            var allCityForPrefectureResult = await _postalAddressService.GetCityPerPrefecture(prefecture);
-
-            if (allCityForPrefectureResult.IsOk == false)
-            {
-                _logger.LogError($"GetCityByPrefecture error: {allCityForPrefectureResult.ErrorMessage}, with the prefecture: {prefecture}");
-                return RedirectToAction("ErrorWithCustomMessage", "Home", new { message = _localizer["DefaultError"] });
-            }
-
-            var cityList = allCityForPrefectureResult.Data.Select(city => new SelectListItem
-            {
-                Text = city.Name,
-                Value = city.Name,
-                Selected = false
-            }).ToList();
-
-            cityList.Insert(0, new SelectListItem(_localizer["SelectOneMsg"], ""));
-
-            return Json(cityList);
-        }
-
     }
 }

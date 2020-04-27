@@ -81,29 +81,26 @@ namespace TMSIdentityServer.Web
         {
             if (env.IsDevelopment())
             {
-#if DEBUG
-                //Todo only on first db init
-                //if seeding:isNeeded is not set in the app settings the default value will be false
-                if (_isSeedingNeeded)
-                {
-                    _logger.LogInformation($"TMSIdentity [START]  seeding at [{DateTime.UtcNow}]");
-                    try
-                    {
-                        Task.WaitAll(DatabaseSeed.SeedingDb(app, env, _logger));
-                    }
-                    catch (Exception e)
-                    {
-                        _logger.LogError($"Seeding the db failed with error [{e.Message}]");
-                        throw new ApplicationException($"Seeding the db failed with error [{e.Message}]");
-                    }
-                }
-#endif
                 app.UseDeveloperExceptionPage();
                 IdentityModelEventSource.ShowPII = true;
             }
             else
             {
                 app.UseExceptionHandler("/Home/Error");
+            }
+
+            if (_isSeedingNeeded)
+            {
+                _logger.LogInformation($"TMSIdentity [START]  seeding at [{DateTime.UtcNow}]");
+                try
+                {
+                    Task.WaitAll(DatabaseSeed.SeedingDb(app, _logger));
+                }
+                catch (Exception e)
+                {
+                    _logger.LogError($"Seeding the db failed with error [{e.Message}]");
+                    throw new ApplicationException($"Seeding the db failed with error [{e.Message}]");
+                }
             }
 
             _logger.LogInformation($"TMSIdentity [START] Environment: [{env.EnvironmentName}]");

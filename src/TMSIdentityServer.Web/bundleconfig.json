@@ -7,17 +7,6 @@
     ]
   },
   {
-    "outputFileName": "wwwroot/js/getCity.min.js",
-    "inputFiles": [
-      "wwwroot/js/getCity.js"
-    ],
-    "minify": {
-      "enabled": true,
-      "renameLocals": true
-    },
-    "sourceMap": false
-  },
-  {
     "outputFileName": "wwwroot/js/signout-redirect.min.js",
     "inputFiles": [
       "wwwroot/js/signout-redirect.js"

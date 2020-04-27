@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using FakeItEasy;
 using IdentityModel;
@@ -266,76 +265,5 @@ namespace TMSIdentityServer.DataAccess.Test
 
             return context;
         }
-
-        protected PostalAddressDbContext GetPostalAddressContext(string contextName)
-        {
-            var options = new DbContextOptionsBuilder<PostalAddressDbContext>()
-                .UseInMemoryDatabase(contextName)
-                .Options;
-
-            var context = new PostalAddressDbContext(options);
-
-            PrefectureList = new List<Prefecture>
-            {
-               new Prefecture
-               {
-                   Id = 1,
-                   PrefectureCode = 1,
-                   PrefectureName = "pref1"
-               },
-               new Prefecture
-               {
-                   Id = 2,
-                   PrefectureCode = 2,
-                   PrefectureName = "pref2"
-               }
-            };
-
-            CityList = new List<City>
-            {
-                new City
-                {
-                    Id = 1,
-                    CityCode = 1,
-                    CityName = "City1",
-                    Prefecture = PrefectureList.First()
-                },
-                new City
-                {
-                    Id = 2,
-                    CityCode = 2,
-                    CityName = "City2",
-                    Prefecture = PrefectureList.First()
-                },
-                new City
-                {
-                    Id = 3,
-                    CityCode = 3,
-                    CityName = "City3",
-                    Prefecture = PrefectureList.First()
-                },
-                new City
-                {
-                    Id = 4,
-                    CityCode = 4,
-                    CityName = "City4",
-                    Prefecture = PrefectureList.Last()
-                },
-                new City
-                {
-                    Id = 5,
-                    CityCode = 5,
-                    CityName = "City5",
-                    Prefecture = PrefectureList.Last()
-                },
-            };
-
-            context.Prefectures.AddRange(PrefectureList);
-            context.Cities.AddRange(CityList);
-            context.SaveChanges();
-
-            return context;
-        }
-
     }
 }
