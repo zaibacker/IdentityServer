@@ -732,7 +732,7 @@ namespace TMSIdentityServer.Services.UserService
                 PhoneNumber = phoneNumber,
                 IsEnable = true
             };
-
+            
             var createUserResult = await _userRepertory.CreateNewUser(user, password);
 
             if (createUserResult.IsError)

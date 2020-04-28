@@ -324,6 +324,8 @@ namespace TMSIdentityServer.DataAccess.Repositories
         {
             try
             {
+                //todo probably wanna move to this or this project
+                //_userManager.GetUsersInRoleAsync(ConstantValues.CustomerAccount);
                 var sqlQuery = "EXEC [dbo].[GetAllUsers]";
                 
                 var queryResult = await _context.Set<SearchUserResult>()
@@ -346,6 +348,8 @@ namespace TMSIdentityServer.DataAccess.Repositories
         {
             try
             {
+                //todo probably wanna move to this or this project
+                //_userManager.GetUsersInRoleAsync(ConstantValues.CustomerAccount);
                 var sqlQuery = "EXEC [dbo].[GetAllUsers]";
 
                 var queryResult = await _context.Set<SearchUserResult>()
