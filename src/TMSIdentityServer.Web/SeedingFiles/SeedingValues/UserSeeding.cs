@@ -12,9 +12,9 @@ namespace TMSIdentityServer.Web.SeedingFiles.SeedingValues
                     new ApplicationUser
                     {
                         UserName = "SuperAdmin",
-                        NormalizedUserName = "SUPERADMIN",
-                        Email = "edward_maire@t-rnd.com",
-                        NormalizedEmail = "EDWARD_MAIRE@T-RND.COM",
+                        NormalizedUserName = "SuperAdmin".ToUpper(),
+                        Email = "SuperAdmin@t-rnd.com",
+                        NormalizedEmail = "SuperAdmin@t-rnd.com".ToUpper(),
                         EmailConfirmed = true
                     },
                     "SuperAdmin"
@@ -23,9 +23,9 @@ namespace TMSIdentityServer.Web.SeedingFiles.SeedingValues
                     new ApplicationUser
                     {
                         UserName = "AdminForToken",
-                        NormalizedUserName = "ADMINFORTOKEN",
-                        Email = "edward.token@token.token",
-                        NormalizedEmail = "EDWARD.TOKEN@TOKEN.TOKEN",
+                        NormalizedUserName = "AdminForToken".ToUpper(),
+                        Email = "AdminForToken@t-rnd.com",
+                        NormalizedEmail = "AdminForToken@t-rnd.com".ToUpper(),
                         EmailConfirmed = true
                     },
                     "Admin"

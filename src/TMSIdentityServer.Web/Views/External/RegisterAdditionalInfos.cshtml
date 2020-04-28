@@ -28,58 +28,12 @@
             <tr>
                 <td class="col-md-3">
                     <label class="alert-danger">※</label>
-                    <label asp-for="FamilyName" class="control-label"></label>
-                </td>
-                <td class="col-md-8 form-group">
-                    <input asp-for="FamilyName" class="form-control" />
-                    <span asp-validation-for="FamilyName" class="text-danger"></span>
-                </td>
-            </tr>
-            <tr>
-                <td class="col-md-3">
-                    <label class="alert-danger">※</label>
-                    <label asp-for="GivenName" class="control-label"></label>
-                </td>
-                <td class="col-md-8 form-group">
-                    <input asp-for="GivenName" class="form-control" />
-                    <span asp-validation-for="GivenName" class="text-danger"></span>
-                </td>
-            </tr>
-            <tr>
-                <td class="col-md-3">
-                    <label class="alert-danger">※</label>
-                    <label asp-for="PhoneNumber" class="control-label"></label>
-                </td>
-                <td class="col-md-8">
-                    <input asp-for="PhoneNumber" class="form-control" />
-                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
-                </td>
-            </tr>
-            <tr>
-                <td class="col-md-3">
-                    <label class="alert-danger">※</label>
                     <label asp-for="Email" class="control-label"></label>
                 </td>
                 <td class="col-md-8">
                     <input asp-for="Email" class="form-control" />
                     <span class="text-info-regex">登録されたメールアドレスにチケットが届きます。お間違えのないようにご注意ください。</span><br />
                     <span asp-validation-for="Email" class="text-danger"></span>
-                </td>
-            </tr>
-            <tr>
-                <td class="col-md-8" colspan="2">
-                    <label class="alert-danger">※</label>
-                    <input type="checkbox" class="checkbox-inline" asp-for="Agreement" />
-                    <strong>会員規約に同意します。</strong><br />
-                    <span asp-validation-for="Agreement" class="text-danger"></span>
-                </td>
-            </tr>
-            <tr>
-                <td class="col-md-8" colspan="2">
-                    <label class="alert-danger">※</label>
-                    <input type="checkbox" class="checkbox-inline" asp-for="EmailVerificationAgreement" />
-                    <strong>登録後、ご記載のメールアドレスに確認メールが配信されます。ご確認お願いします。</strong><br />
-                    <span asp-validation-for="EmailVerificationAgreement" class="text-danger"></span>
                 </td>
             </tr>
         </tbody>

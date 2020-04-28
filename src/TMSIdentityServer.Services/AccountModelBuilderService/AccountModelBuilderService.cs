@@ -45,7 +45,7 @@ namespace TMSIdentityServer.Services.AccountModelBuilderService
                 {
                     EnableLocalLogin = false,
                     ReturnUrl = returnUrl,
-                    Username = context.LoginHint,
+                    Email = context.LoginHint,
                     ExternalProviders = new[] { new ExternalProvider { AuthenticationScheme = context.IdP } }
                 };
             }
@@ -88,7 +88,7 @@ namespace TMSIdentityServer.Services.AccountModelBuilderService
                 RememberLoginAllowed = false,
                 EnableLocalLogin = allowLocal && AccountOptionsConstants.AllowLocalLogin,
                 ReturnUrl = returnUrl,
-                Username = context?.LoginHint,
+                Email = context?.LoginHint,
                 ExternalProviders = providers.ToArray()
             };
         }
@@ -96,7 +96,7 @@ namespace TMSIdentityServer.Services.AccountModelBuilderService
         public async Task<LoginModel> BuildLoginModel(LoginInputModel model)
         {
             var vm = await BuildLoginModel(model.ReturnUrl);
-            vm.Username = model.Username;
+            vm.Email = model.Email;
             vm.RememberLogin = model.RememberLogin;
 
             return vm;

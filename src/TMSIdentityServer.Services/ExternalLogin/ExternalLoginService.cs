@@ -107,11 +107,14 @@ namespace TMSIdentityServer.Services.ExternalLogin
             return (user, claimsToAdd);
         }
 
-        public async Task<ServiceResultNoData> AddNewUserFromExternalProvider(string userName, string email, string phoneNumber,
-                                                                              string givenName, string familyName,
-                                                                              string provider, string providerUserId)
+        public async Task<ServiceResultNoData> AddNewUserFromExternalProvider(string userName,
+            string email,
+            DateTime birthDate,
+            string gender,
+            string provider,
+            string providerUserId)
         {
-            var newUserResult = await RegisterNewUser(userName, email, phoneNumber, givenName, familyName);
+            var newUserResult = await RegisterNewUser(userName, email, birthDate, gender);
 
             if (newUserResult.IsError)
                 return ServiceResultNoData.Error(newUserResult.ErrorMessage);
@@ -154,16 +157,17 @@ namespace TMSIdentityServer.Services.ExternalLogin
             }
         }
 
-        private async Task<ServiceResultNoData> RegisterNewUser(string userName, string email, string phoneNumber,
-            string givenName, string familyName)
+        private async Task<ServiceResultNoData> RegisterNewUser(string userName,
+            string email,
+            DateTime birthDate,
+            string gender)
         {
             var user = new ApplicationUser
             {
                 UserName = userName, 
                 Email = email,
-                PhoneNumber = phoneNumber, 
-                GivenName = givenName,
-                FamilyName = familyName,
+                BirthDate = birthDate,
+                Gender = gender,
                 AcceptedTerms = true,
                 IsEnable = true
             };

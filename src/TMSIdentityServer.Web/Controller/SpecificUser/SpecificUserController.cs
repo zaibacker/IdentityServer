@@ -57,7 +57,7 @@ namespace TMSIdentityServer.Web.Controller.SpecificUser
         {
             if (ModelState.IsValid)
             {
-                var newUserResult = await _userService.RegisterSpecificUser(model.Email, model.PhoneNumber, model.Password, model.GivenName, model.FamilyName, model.DesiredRole);
+                var newUserResult = await _userService.RegisterSpecificUser(model.Email, model.PhoneNumber, model.Password, model.DesiredRole);
 
                 if (newUserResult.IsOk)
                     return Redirect("~/");

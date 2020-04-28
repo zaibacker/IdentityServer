@@ -10,12 +10,6 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
         [JsonProperty("logonName")]
         public string UserName { get; set; }
         
-        [JsonProperty("givenName")]
-        public string GivenName { get; set; }
-
-        [JsonProperty("familyName")]
-        public string FamilyName { get; set; }
-
         [JsonProperty("phone")]
         public string Phone { get; set; }
 

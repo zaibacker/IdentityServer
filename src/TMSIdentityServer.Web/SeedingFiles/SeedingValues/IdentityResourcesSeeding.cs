@@ -35,11 +35,7 @@ namespace TMSIdentityServer.Web.SeedingFiles.SeedingValues
                 JwtClaimTypes.PreferredUserName,
                 JwtClaimTypes.Role,
                 JwtClaimTypes.BirthDate,
-                JwtClaimTypes.Gender,
-                JwtClaimTypes.GivenName,
-                JwtClaimTypes.FamilyName,
-                CustomJwtClaimTypes.KanaGivenName,
-                CustomJwtClaimTypes.KanaFamilyName
+                JwtClaimTypes.Gender
             };
     }
 }

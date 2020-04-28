@@ -7,27 +7,6 @@ namespace TMSIdentityServer.Shared.Models.WebApi.RequestObject
 {
     public class UpdateUserInfosRequest
     {
-        [JsonProperty("newFirstName")]
-        public string GivenName { get; set; }
-
-        [JsonProperty("newLastName")]
-        public string FamilyName { get; set; }
-
-        [JsonProperty("newKanaFirstName")]
-        public string KanaGivenName { get; set; }
-
-        [JsonProperty("newKanaLastName")]
-        public string KanaFamilyName { get; set; }
-
-        [JsonProperty("newPrefecture")]
-        public string Prefecture { get; set; }
-
-        [JsonProperty("newCity")]
-        public string City { get; set; }
-
-        [JsonProperty("newPhoneNumber")]
-        public string PhoneNumber { get; set; }
-
         [JsonProperty("newGender")]
         public string Gender { get; set; }
 

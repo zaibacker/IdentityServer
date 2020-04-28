@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading;
 using System.Threading.Tasks;
@@ -30,8 +31,7 @@ namespace TMSIdentityServer.Services.UserService
 
         Task<ServiceResult<string>> GetResetPasswordCode(ApplicationUser user);
 
-        Task<ServiceResultNoData> RegisterNewUser(string userName, string email, string phoneNumber,
-                                                string password, string givenName, string familyName, string prefecture, string city);
+        Task<ServiceResultNoData> RegisterNewUser(string userName, string email, string password, DateTime birthDate, string gender);
 
         Task<ServiceResult<EmailQueryResponse>> GetUserEmailListByUserIds(GetUserEmailListRequest getUserList);
 
@@ -62,7 +62,7 @@ namespace TMSIdentityServer.Services.UserService
 
         Task<ServiceResultNoData> SoftDeleteUser(string userId);
 
-        Task<ServiceResultNoData> RegisterSpecificUser(string email, string phoneNumber, string password, string givenName, string familyName, string selectedRole);
+        Task<ServiceResultNoData> RegisterSpecificUser(string email, string phoneNumber, string password, string selectedRole);
         
         Task<ServiceResultNoData> DisableUser(string userId);
 

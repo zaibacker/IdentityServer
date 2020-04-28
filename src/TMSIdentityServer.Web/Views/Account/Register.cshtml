@@ -5,7 +5,7 @@
 
 @model TMSIdentityServer.Web.ViewModels.Account.RegisterViewModel
 @{
-    Layout = "_LayoutRegistration";
+    Layout = "_LayoutCustomers";
     ViewData["Title"] = Localizer["Title"];
     ViewBag.redirect = Model.BaseReturnUrl;
 }
@@ -15,40 +15,41 @@
     </div>
 </div>
 
-<label class="col-sm-offset-2 asterix-label label-registration-page"> <i class="glyphicon glyphicon-asterisk asterix"></i> @Localizer["RequiredField"]</label>
 <form asp-controller="Account" asp-action="Register" asp-route-returnurl="@Model.ReturnUrl" method="post" class="form-horizontal" asp-antiforgery="true">
     <div class="row">
         <div class="col-sm-offset-2 col-sm-2">
-            <label asp-for="Email" class="control-label label-registration-page"></label>
-            <i class="glyphicon glyphicon-asterisk asterix"></i>
         </div>
         <div class="col-sm-3">
             <input asp-for="Email" class="form-control" />
             <span asp-validation-for="Email" class="text-danger"></span>
         </div>
         <div class="col-sm-4">
-            <span class="text-info-regex">@Localizer["UserNameIsEmailMsg"]</span>
         </div>
     </div>
     <br />
     <div class="row">
         <div class="col-sm-offset-2 col-sm-2">
-            <label asp-for="Password" class="control-label label-registration-page"></label>
-            <i class="glyphicon glyphicon-asterisk asterix"></i>
         </div>
         <div class="col-sm-3">
             <input asp-for="Password" class="form-control" />
             <span asp-validation-for="Password" class="text-danger"></span>
         </div>
         <div class="col-sm-4">
-            <span class="text-info-regex">@Localizer["PasswordCreationRule"]</span>
+        </div>
+    </div>
+    <br /><div class="row">
+        <div class="col-sm-offset-2 col-sm-2">
+        </div>
+        <div class="col-sm-3">
+            <input asp-for="Username" class="form-control" />
+            <span asp-validation-for="Username" class="text-danger"></span>
+        </div>
+        <div class="col-sm-4">
         </div>
     </div>
     <br />
     <div class="row">
         <div class="col-sm-offset-2 col-sm-2">
-            <label asp-for="Birthday" class="control-label"></label>
-            <i class="glyphicon glyphicon-asterisk asterix"></i>
         </div>
         <div class="col-sm-3">
             <div class="input-group date">
@@ -65,8 +66,6 @@
     <br />
     <div class="row">
         <div class="col-sm-offset-2 col-sm-2">
-            <label asp-for="Gender" class="control-label text-left"></label>
-            <i class="glyphicon glyphicon-asterisk asterix"></i>
         </div>
         <div class="col-sm-3">
             <select asp-for="Gender" id="GenderSelect" class="form-control">
@@ -92,16 +91,12 @@
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
     <script asp-add-nonce="true">
-        $(document).ready(function () {
-            $('.input-group.date').daterangepicker({
-                singleDatePicker: true,
-                showDropdowns: true,
-                minYear: 1901,
-                maxYear: parseInt(moment().format('YYYY'), 10),
-                startDate :'@Model.Birthday.ToString("r")'
-            }, function (start) {
-                document.getElementById("birthday").value = start.format('YYYY/MM/DD');
-            });
-        });
+        var startBirthday = '@Model.Birthday.ToString("r")';
     </script>
+    <environment include="Development">
+        <script asp-add-nonce="true" src="~/js/registration.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script asp-add-nonce="true" src="~/js/registration.min.js"></script>
+    </environment>
 }

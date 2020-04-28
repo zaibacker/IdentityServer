@@ -178,8 +178,10 @@ namespace TMSIdentityServer.Services.UserService
             return ServiceResult<string>.FromRepositoryActionResult(getResetCodeResult);
         }
 
-        public async Task<ServiceResultNoData> RegisterNewUser(string userName, string email, string phoneNumber,
-            string password, string givenName, string familyName, string prefecture, string city)
+        public async Task<ServiceResultNoData> RegisterNewUser(string userName, string email,
+            string password,
+            DateTime birthDate,
+            string gender)
         {
             var isEmailAvailable = await _userRepertory.GetUserByEmail(email);
 
@@ -197,13 +199,12 @@ namespace TMSIdentityServer.Services.UserService
 
             var user = new ApplicationUser
             {
-                UserName = email,
-                NormalizedUserName = email.ToUpper(),
+                UserName = userName,
+                NormalizedUserName = userName.ToUpper(),
                 Email = email,
                 NormalizedEmail = email.ToUpper(),
-                PhoneNumber = phoneNumber,
-                GivenName = givenName,
-                FamilyName = familyName,
+                BirthDate = birthDate,
+                Gender = gender,
                 AcceptedTerms = true,
                 IsEnable = true
             };
@@ -225,88 +226,17 @@ namespace TMSIdentityServer.Services.UserService
                 return ServiceResultNoData.Error(roleResult.ErrorMessage);
             }
 
-            if (string.IsNullOrEmpty(givenName) == false)
-            {
-                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.GivenName, givenName));
+            var addBirthDateClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.BirthDate, birthDate.ToString(CultureInfo.InvariantCulture), ClaimValueTypes.Date));
 
-                if (addClaimResult.IsError)
-                {
-                    _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
-                    return ServiceResultNoData.Error(addClaimResult.ErrorMessage);
-                }
+            if (addBirthDateClaimResult.IsError)
+            {
+                _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addBirthDateClaimResult.ErrorMessage}]");
+                return ServiceResultNoData.Error(addBirthDateClaimResult.ErrorMessage);
             }
 
-            if (string.IsNullOrEmpty(familyName) == false)
+            if (string.IsNullOrEmpty(gender) == false)
             {
-                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.FamilyName, familyName));
-
-                if (addClaimResult.IsError)
-                {
-                    _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
-                    return ServiceResultNoData.Error(addClaimResult.ErrorMessage);
-                }
-            }
-
-            //todo those are the claim we might need to use later
-            //if (birthdate == null)
-            //{
-            //    var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.BirthDate, birthdate, ClaimValueTypes.Date));
-
-            //    if (addClaimResult.IsError)
-            //    {
-            //        _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
-            //        return ServiceResultNoData.Error(addClaimResult.ErrorMessage);
-            //    }
-            //}
-
-            //if (string.IsNullOrEmpty(gender) == false)
-            //{
-            //    var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.Gender, gender));
-
-            //    if (addClaimResult.IsError)
-            //    {
-            //        _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
-            //        return ServiceResultNoData.Error(addClaimResult.ErrorMessage);
-            //    }
-            //}
-
-            //if (string.IsNullOrEmpty(kanaGivenName) == false)
-            //{
-            //    var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(CustomJwtClaimTypes.KanaGivenName, kanaGivenName));
-
-            //    if (addClaimResult.IsError)
-            //    {
-            //        _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
-            //        return ServiceResultNoData.Error(addClaimResult.ErrorMessage);
-            //    }
-            //}
-
-            //if (string.IsNullOrEmpty(kanaFamilyName) == false)
-            //{
-            //    var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(CustomJwtClaimTypes.KanaFamilyName, kanaFamilyName));
-
-            //    if (addClaimResult.IsError)
-            //    {
-            //        _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
-            //        return ServiceResultNoData.Error(addClaimResult.ErrorMessage);
-            //    }
-            //}
-
-            //todo this probably need to add all missing members
-            if (string.IsNullOrEmpty(prefecture) == false || string.IsNullOrEmpty(city) == false)
-            {
-                var mailObject = MailAddressObject.GetMailAddressObject(city, prefecture,
-                    streetAddress: string.Empty, postalCode: string.Empty, country: string.Empty);
-
-                var jsonMailAddressObject = JsonSerializerHelper<MailAddressObject>.Serialize(mailObject);
-
-                if(jsonMailAddressObject.IsError)
-                {
-                    _logger.LogError($"RegisterNewUser, an error happened in Serialize : [{jsonMailAddressObject.ErrorMessage}]");
-                    return ServiceResultNoData.Error(jsonMailAddressObject.ErrorMessage);
-                }
-
-                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.Address, jsonMailAddressObject.Data));
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.Gender, gender));
 
                 if (addClaimResult.IsError)
                 {
@@ -385,8 +315,6 @@ namespace TMSIdentityServer.Services.UserService
             var userInfos = new UserInfos
             {
                 UserId = getUserResult.Entity.Id,
-                GivenName = getUserResult.Entity.GivenName,
-                FamilyName = getUserResult.Entity.FamilyName,
                 UserName = getUserResult.Entity.UserName,
                 Phone = getUserResult.Entity.PhoneNumber,
                 Email = getUserResult.Entity.Email,
@@ -433,7 +361,7 @@ namespace TMSIdentityServer.Services.UserService
                 listUser.AddRange(from user
                         in searchUsersResult.Entity
                                   where user.UserName.Contains(ConstantValues.SuperAdminAccount) == false
-                                  select UserSearchInfos.Create(user.Id, user.UserName, user.GivenName, user.FamilyName, user.Email,
+                                  select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
                                       user.PhoneNumber, user.UserRoles, user.RegistrationDate));
             }
             else
@@ -442,7 +370,7 @@ namespace TMSIdentityServer.Services.UserService
                         in searchUsersResult.Entity
                                   where user.UserRoles.Contains(ConstantValues.AdminAccount) == false &&
                                         user.UserRoles.Contains(ConstantValues.SuperAdminAccount) == false
-                                  select UserSearchInfos.Create(user.Id, user.UserName, user.GivenName, user.FamilyName, user.Email,
+                                  select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
                                       user.PhoneNumber, user.UserRoles, user.RegistrationDate));
             }
 
@@ -469,7 +397,7 @@ namespace TMSIdentityServer.Services.UserService
                     in getUsersListResult.Entity
                             where user.UserRoles != ConstantValues.AdminAccount &&
                                   user.UserRoles != ConstantValues.SuperAdminAccount
-                            select UserSearchInfos.Create(user.Id, user.UserName, user.GivenName, user.FamilyName, user.Email,
+                            select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
                                 user.PhoneNumber, user.UserRoles, user.RegistrationDate)).ToList();
 
             listUser = listUser.OrderBy(x => x.UserName).ToList();
@@ -572,42 +500,6 @@ namespace TMSIdentityServer.Services.UserService
                 return ServiceResultNoData.NotFound(getUserResult.ErrorMessage);
             }
 
-            if (string.IsNullOrEmpty(newInfosRequest.PhoneNumber) == false)
-            {
-                doUserNeedUpdate = true;
-                getUserResult.Entity.PhoneNumber = newInfosRequest.PhoneNumber;
-            }
-
-            if (string.IsNullOrEmpty(newInfosRequest.GivenName) == false)
-            {
-                doUserNeedUpdate = true;
-                getUserResult.Entity.GivenName = newInfosRequest.GivenName;
-
-                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity, new Claim(JwtClaimTypes.GivenName, newInfosRequest.GivenName));
-
-                if (claimUpdateResult.IsError)
-                {
-                    _logger.LogError(
-                        $"ChangeUserInfos, an error happened in AddOrUpdateClaimToUser : [{claimUpdateResult.ErrorMessage}], for userId : [{userId}]");
-                    return ServiceResultNoData.Error(claimUpdateResult.ErrorMessage);
-                }
-            }
-
-            if (string.IsNullOrEmpty(newInfosRequest.FamilyName) == false)
-            {
-                doUserNeedUpdate = true;
-                getUserResult.Entity.FamilyName = newInfosRequest.FamilyName;
-
-                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity, new Claim(JwtClaimTypes.FamilyName, newInfosRequest.FamilyName));
-
-                if (claimUpdateResult.IsError)
-                {
-                    _logger.LogError(
-                        $"ChangeUserInfos, an error happened in AddOrUpdateClaimToUser : [{claimUpdateResult.ErrorMessage}], for userId : [{userId}]");
-                    return ServiceResultNoData.Error(claimUpdateResult.ErrorMessage);
-                }
-            }
-
             if (string.IsNullOrEmpty(newInfosRequest.Gender) == false)
             {
                 doUserNeedUpdate = true;
@@ -650,100 +542,6 @@ namespace TMSIdentityServer.Services.UserService
                 }
             }
 
-
-            if (string.IsNullOrEmpty(newInfosRequest.KanaFamilyName) == false)
-            {
-                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity,
-                    new Claim(CustomJwtClaimTypes.KanaFamilyName, newInfosRequest.KanaFamilyName));
-
-                if (claimUpdateResult.IsError)
-                {
-                    _logger.LogError(
-                        $"ChangeUserInfos, an error happened in AddOrUpdateClaimToUser : [{claimUpdateResult.ErrorMessage}], for userId : [{userId}]");
-                    return ServiceResultNoData.Error(claimUpdateResult.ErrorMessage);
-                }
-            }
-
-            if (string.IsNullOrEmpty(newInfosRequest.KanaGivenName) == false)
-            {
-                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity,
-                    new Claim(CustomJwtClaimTypes.KanaGivenName, newInfosRequest.KanaGivenName));
-
-                if (claimUpdateResult.IsError)
-                {
-                    _logger.LogError(
-                        $"ChangeUserInfos, an error happened in AddOrUpdateClaimToUser : [{claimUpdateResult.ErrorMessage}], for userId : [{userId}]");
-                    return ServiceResultNoData.Error(claimUpdateResult.ErrorMessage);
-                }
-            }
-
-            //todo this probably need to add all missing members
-            if (string.IsNullOrEmpty(newInfosRequest.Prefecture) == false || string.IsNullOrEmpty(newInfosRequest.City) == false)
-            {
-                var currentAddressClaim = await _userRepertory.GetUserAddressClaim(getUserResult.Entity);
-
-                if (currentAddressClaim.IsError)
-                {
-                    _logger.LogError(
-                        $"ChangeUserInfos, an error happened in GetUserAddressClaim : [{currentAddressClaim.ErrorMessage}], for userId : [{userId}]");
-                    return ServiceResultNoData.Error(currentAddressClaim.ErrorMessage);
-                }
-
-                if (currentAddressClaim.Entity is null)
-                {
-                    var mailAddressObject = MailAddressObject.GetMailAddressObject(newInfosRequest.City, newInfosRequest.Prefecture,
-                        streetAddress: string.Empty, postalCode: string.Empty, country: string.Empty);
-
-                    var jsonMailAddressObject = JsonSerializerHelper<MailAddressObject>.Serialize(mailAddressObject);
-
-                    if (jsonMailAddressObject.IsError)
-                    {
-                        _logger.LogError($"RegisterNewUser, an error happened in Serialize : [{jsonMailAddressObject.ErrorMessage}]");
-                        return ServiceResultNoData.Error(jsonMailAddressObject.ErrorMessage);
-                    }
-
-                    var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity, new Claim(JwtClaimTypes.Address, jsonMailAddressObject.Data));
-                    
-                    if (addClaimResult.IsError)
-                    {
-                        _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
-                        return ServiceResultNoData.Error(addClaimResult.ErrorMessage);
-                    }
-                }
-                else
-                {
-                    var addressDeserialized = JsonSerializerHelper<MailAddressObject>.Deserialize(currentAddressClaim.Entity.Value);
-                    
-                    if (addressDeserialized.IsError)
-                    {
-                        _logger.LogError($"RegisterNewUser, an error happened in Deserialize : [{addressDeserialized.ErrorMessage}]");
-                        return ServiceResultNoData.Error(addressDeserialized.ErrorMessage);
-                    }
-
-
-                    var mailAddressObject = MailAddressObject.GetMailAddressObject(newInfosRequest.City ?? addressDeserialized.Data.City,
-                        newInfosRequest.Prefecture ?? addressDeserialized.Data.Prefecture,
-                        streetAddress: string.Empty,
-                        postalCode: string.Empty,
-                        country: string.Empty);
-
-                    var jsonMailAddressObject = JsonSerializerHelper<MailAddressObject>.Serialize(mailAddressObject);
-
-                    if (jsonMailAddressObject.IsError)
-                    {
-                        _logger.LogError($"RegisterNewUser, an error happened in Serialize : [{jsonMailAddressObject.ErrorMessage}]");
-                        return ServiceResultNoData.Error(jsonMailAddressObject.ErrorMessage);
-                    }
-
-                    var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity, new Claim(JwtClaimTypes.Address, jsonMailAddressObject.Data));
-
-                    if (addClaimResult.IsError)
-                    {
-                        _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
-                        return ServiceResultNoData.Error(addClaimResult.ErrorMessage);
-                    }
-                }
-            }
 
             return ServiceResultNoData.Ok();
         }
@@ -925,16 +723,13 @@ namespace TMSIdentityServer.Services.UserService
             return ServiceResultNoData.Ok();
         }
 
-        public async Task<ServiceResultNoData> RegisterSpecificUser(string email, string phoneNumber, string password,
-            string givenName, string familyName, string selectedRole)
+        public async Task<ServiceResultNoData> RegisterSpecificUser(string email, string phoneNumber, string password, string selectedRole)
         {
             var user = new ApplicationUser
             {
                 UserName = email,
                 Email = email,
                 PhoneNumber = phoneNumber,
-                GivenName = givenName,
-                FamilyName = familyName,
                 IsEnable = true
             };
 
@@ -955,12 +750,6 @@ namespace TMSIdentityServer.Services.UserService
                     $"RegisterSpecificUser, an error happened in AddUserToRole : [{roleResult.ErrorMessage}]");
                 return ServiceResultNoData.Error(roleResult.ErrorMessage);
             }
-
-            if (string.IsNullOrEmpty(givenName) == false)
-                await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.GivenName, givenName));
-
-            if (string.IsNullOrEmpty(familyName) == false)
-                await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.FamilyName, familyName));
 
             return ServiceResultNoData.Ok();
         }

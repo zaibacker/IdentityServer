@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -220,23 +221,20 @@ namespace TMSIdentityServer.Services.Test.UserService
             {
                 UserName = "user4",
                 Email = "user4@user4.net",
-                PhoneNumber = "0000000000",
-                GivenName = "unit",
-                FamilyName = "test"
+                BirthDate = DateTime.UtcNow
             };
 
             var alreadyExistingUser = Users.First();
 
             //Act
-            var validResult = await userService.RegisterNewUser(validUser.UserName, validUser.Email, validUser.PhoneNumber,
-                "bewPas12", validUser.GivenName, validUser.FamilyName, string.Empty, string.Empty);
+            var validResult = await userService.RegisterNewUser(validUser.UserName, validUser.Email, 
+                "bewPas12", validUser.BirthDate.Value, validUser.Gender);
 
             var alreadyExisting = await userService.RegisterNewUser(alreadyExistingUser.UserName, alreadyExistingUser.Email,
-                alreadyExistingUser.PhoneNumber, "bewPas12", alreadyExistingUser.GivenName,
-                alreadyExistingUser.FamilyName, string.Empty, string.Empty);
+                "bewPas12", new DateTime(), string.Empty);
 
             var nullUserResult = await userService.RegisterNewUser(null, null,
-                null, null, null, null, string.Empty, string.Empty);
+                null, new DateTime(), null);
 
             // Assert
             validResult.IsOk.ShouldBe(true);
@@ -382,32 +380,6 @@ namespace TMSIdentityServer.Services.Test.UserService
 
             nullNewEmailResult.IsOk.ShouldBe(false);
             nullNewEmailResult.IsError.ShouldBe(true);
-        }
-
-        [Test]
-        public async Task ChangeUserInfos_newUserInfos_ReturnSuccess()
-        {
-            //Arrange
-            await using var context = GetFakeUserContext("ChangeUserInfos");
-            var userService = GetFakeUserService(context);
-            var validUserId = Users.First().Id;
-            var userInfosUpdate = new UpdateUserInfosRequest
-            {
-                GivenName = "updated"
-            };
-
-            //Act
-            var validResult = await userService.ChangeUserInfos(validUserId, userInfosUpdate);
-            var nullUserResult = await userService.ChangeUserInfos(null, userInfosUpdate);
-
-            var updatedUser = await userService.GetUserById(validUserId);
-
-            // Assert
-            validResult.IsOk.ShouldBe(true);
-            updatedUser.Data.GivenName.ShouldBe(userInfosUpdate.GivenName);
-
-            nullUserResult.IsOk.ShouldBe(false);
-            nullUserResult.IsNotFound.ShouldBe(true);
         }
 
         [Test]
@@ -783,8 +755,6 @@ namespace TMSIdentityServer.Services.Test.UserService
                 UserName = u.UserName,
                 Id = u.Id,
                 Email = u.Email,
-                GivenName = u.GivenName,
-                FamilyName = u.FamilyName,
                 PhoneNumber = u.PhoneNumber,
                 RegistrationDate = u.RegistrationDate,
                 UserRoles = Roles.First().Name

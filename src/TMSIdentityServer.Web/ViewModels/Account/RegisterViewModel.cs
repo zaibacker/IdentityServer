@@ -8,33 +8,33 @@ namespace TMSIdentityServer.Web.ViewModels.Account
 {
     public class RegisterViewModel
     {
-        //Email is the username by default now
-        public string Username
-            => Email;
+        [Required(ErrorMessage = ConstantValues.IsRequiredField)]
+        [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
+        [Display(Name = "ユーザー名", Prompt = "ユーザー名*")]
+        public string Username { get; set; }
         
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
         [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
         [EmailAddress(ErrorMessage = "{0}の入力形式が正しくありません。〇〇@△△の形式で入力してください。")]
         [Remote("IsEmailAvailable", "CustomValidation", HttpMethod = "POST", ErrorMessage = "このメールアドレスは既に使用されています。")]
-        [Display(Name = "メールアドレス")]
+        [Display(Name = "メールアドレス", Prompt = "メールアドレス*")]
         public string Email { get; set; }
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
-        [Display(Name = "誕生日")]
+        [Display(Name = "誕生日", Prompt = "誕生日*")]
         [DataType(DataType.Date)]
         [TypeConverter(typeof(DateTimeConverter))]
         public DateTime Birthday { get; set; }
 
-        [Required(ErrorMessage = ConstantValues.IsRequiredField)]
         [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
-        [Display(Name = "性別")]
+        [Display(Name = "性別", Prompt = "性別")]
         public string Gender { get; set; }
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
         [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?!.*\s).{6,100}$", ErrorMessage = "より複雑なパスワードを入力してください。")]
         [StringLength(100, ErrorMessage = "{0}の文字数は{2}以上で{1}以下に設定してください。", MinimumLength = 6)]
         [DataType(DataType.Password)]
-        [Display(Name = "パスワード")]
+        [Display(Name = "パスワード", Prompt = "パスワード*")]
         public string Password { get; set; }
         
         public string ReturnUrl { get; set; }

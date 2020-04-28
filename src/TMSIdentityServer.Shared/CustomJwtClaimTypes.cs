@@ -10,10 +10,6 @@
 
         public const string City = "city";
 
-        public const string KanaGivenName = "kana_given_name";
-
-        public const string KanaFamilyName = "kana_family_name";
-
         public const string NewsLetterSubscription = "news_letter_subscription";
 
         public const string AuthorizationCodeClient = "authorization_code";

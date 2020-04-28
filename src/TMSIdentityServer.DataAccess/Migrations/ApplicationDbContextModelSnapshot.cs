@@ -175,13 +175,7 @@ namespace TMSIdentityServer.DataAccess.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
 
-                    b.Property<string>("FamilyName")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("Gender")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("GivenName")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsEnable")
@@ -260,12 +254,6 @@ namespace TMSIdentityServer.DataAccess.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Id")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("KanaFamilyName")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("KanaGivenName")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PhoneNumber")

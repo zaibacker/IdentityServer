@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace TMSIdentityServer.DataAccess.Migrations
 {
-    public partial class InitialMigration : Migration
+    public partial class EumoInitialMigration : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -40,8 +40,6 @@ namespace TMSIdentityServer.DataAccess.Migrations
                     LockoutEnd = table.Column<DateTimeOffset>(nullable: true),
                     LockoutEnabled = table.Column<bool>(nullable: false),
                     AccessFailedCount = table.Column<int>(nullable: false),
-                    GivenName = table.Column<string>(nullable: true),
-                    FamilyName = table.Column<string>(nullable: true),
                     Gender = table.Column<string>(nullable: true),
                     BirthDate = table.Column<DateTime>(type: "date", nullable: true),
                     RegistrationDate = table.Column<DateTime>(type: "smalldatetime", nullable: false, defaultValueSql: "GETUTCDATE()"),
@@ -66,8 +64,6 @@ namespace TMSIdentityServer.DataAccess.Migrations
                     UserRoles = table.Column<string>(nullable: true),
                     GivenName = table.Column<string>(nullable: true),
                     FamilyName = table.Column<string>(nullable: true),
-                    KanaGivenName = table.Column<string>(nullable: true),
-                    KanaFamilyName = table.Column<string>(nullable: true),
                     RegistrationDate = table.Column<DateTime>(nullable: true)
                 },
                 constraints: table =>
@@ -233,19 +229,8 @@ namespace TMSIdentityServer.DataAccess.Migrations
 							                              ) as roleId on roleId.UserId = customer.Id
 							                              WHERE Id = roleId
 							                              FOR XML PATH('')), 1, 1, '') as UserRoles
-					                              ,customer.GivenName
-					                              ,customer.FamilyName 
 					                              ,customer.RegistrationDate
-					                              ,kanaGivenName.ClaimValue as KanaGivenName
-					                              ,kanaFamilyName.ClaimValue as kanaFamilyName
-			                                FROM [dbo].[AspNetUsers] as customer					
-						                            left join(select ClaimValue, UserId
-							                            from [dbo].AspNetUserClaims where ClaimType = 'kana_given_name' 
-						                            ) as kanaGivenName on kanaGivenName.UserId = customer.Id
-						                            left join(select ClaimValue, UserId
-							                            from [dbo].AspNetUserClaims where ClaimType = 'kana_family_name' 
-						                            ) as kanaFamilyName on kanaFamilyName.UserId = customer.Id
-						                            left join [dbo].[AspNetUserClaims] as claim on claim.UserId = customer.Id
+			                                FROM [dbo].[AspNetUsers] as customer
 						                            where customer.UserName not like 'Deleted%'
 
                             END");

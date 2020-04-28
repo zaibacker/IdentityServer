@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
@@ -165,14 +166,14 @@ namespace TMSIdentityServer.Web.Controller.External
         [AllowAnonymous]
         public IActionResult RegisterAdditionalInfos(ApplicationUser user, IList<Claim> claims, string returnUrl, string provider, string providerUserId)
         {
+            var birthdayString = claims.SingleOrDefault(c => c.Type == JwtClaimTypes.BirthDate)?.Value;
             var registerViewModel = new RegisterAdditionalInfosViewModel
             {
                 ReturnUrl = returnUrl,
                 Email = user.Email,
-                PhoneNumber = user.PhoneNumber,
+                Birthday = string.IsNullOrEmpty(birthdayString) == true ? new DateTime() : DateTime.Parse(birthdayString),
+                Gender = claims.SingleOrDefault(c => c.Type == JwtClaimTypes.Gender)?.Value,
                 Username = user.UserName,
-                FamilyName = claims.FirstOrDefault(x => x.Type == JwtClaimTypes.FamilyName)?.Value,
-                GivenName = claims.FirstOrDefault(x => x.Type == JwtClaimTypes.GivenName)?.Value,
                 BaseReturnUrl = Url.Action("Login", "Account", new { returnUrl }),
                 Provider = provider,
                 ProviderUserId = providerUserId
@@ -186,8 +187,8 @@ namespace TMSIdentityServer.Web.Controller.External
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RegisterAdditionalInfos(RegisterAdditionalInfosViewModel model, string returnUrl)
         {
-            var newUserResult = await _externalLoginService.AddNewUserFromExternalProvider(model.Username, model.Email, model.PhoneNumber,
-                model.GivenName, model.FamilyName, model.Provider, model.ProviderUserId);
+            var newUserResult = await _externalLoginService.AddNewUserFromExternalProvider(model.Username, model.Email, model.Birthday, model.Gender,
+                model.Provider, model.ProviderUserId);
 
             if (newUserResult.IsOk)
             {

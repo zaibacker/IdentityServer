@@ -1,4 +1,5 @@
-﻿using System.Threading.Tasks;
+﻿using System;
+using System.Threading.Tasks;
 using IdentityServer4.Events;
 using IdentityServer4.Extensions;
 using IdentityServer4.Models;
@@ -117,17 +118,19 @@ namespace TMSIdentityServer.Web.Controller.Account
 
             if (ModelState.IsValid)
             {
-                var result = await _signInManager.PasswordSignInAsync(model.Username, model.Password, model.RememberLogin, lockoutOnFailure: true);
+                var getUserResult = await _userService.GetUserByEmail(model.Email);
 
-                if (result.Succeeded)
+                if (getUserResult.IsOk)
                 {
-                    var user = await _userService.GetUserByName(model.Username);
+                    var result = await _signInManager.PasswordSignInAsync(getUserResult.Data, model.Password, model.RememberLogin, lockoutOnFailure: true);
 
-                    if (user.IsOk)
+                    if (result.Succeeded)
                     {
-                        await _events.RaiseAsync(new UserLoginSuccessEvent(user.Data.UserName, user.Data.Id, user.Data.UserName));
+                        await _events.RaiseAsync(new UserLoginSuccessEvent(getUserResult.Data.UserName,
+                            getUserResult.Data.Id,
+                            getUserResult.Data.UserName));
 
-                        var logLoginDate = await _userService.RecordLastLoginDate(user.Data);
+                        var logLoginDate = await _userService.RecordLastLoginDate(getUserResult.Data);
 
                         if (logLoginDate.IsError)
                             _logger.LogError($"Login error: {logLoginDate.ErrorMessage}");
@@ -140,14 +143,24 @@ namespace TMSIdentityServer.Web.Controller.Account
 
                         return Redirect("~/");
                     }
+                    else if (result.IsLockedOut)
+                    {
+                        ModelState.AddModelError("InvalidCredentials", _localizer["LockedOutErrorMessage"]);
+                    }
+                    else
+                    {
+                        await _events.RaiseAsync(new UserLoginFailureEvent(model.Email, "invalid credentials"));
+                        ModelState.AddModelError("InvalidCredentials", _localizer["InvalidCredentialsErrorMessage"]);
+                    }
                 }
-                else if (result.IsLockedOut)
+                else if (getUserResult.IsError)
                 {
-                    ModelState.AddModelError("InvalidCredentials", _localizer["LockedOutErrorMessage"]);
+                    _logger.LogError($"Login error: {getUserResult.ErrorMessage}");
+                    return RedirectToAction("ErrorWithCustomMessage", "Home", new { message = _localizer["DefaultError"] });
                 }
                 else
                 {
-                    await _events.RaiseAsync(new UserLoginFailureEvent(model.Username, "invalid credentials"));
+                    await _events.RaiseAsync(new UserLoginFailureEvent(model.Email, "invalid credentials"));
                     ModelState.AddModelError("InvalidCredentials", _localizer["InvalidCredentialsErrorMessage"]);
                 }
             }
@@ -171,6 +184,7 @@ namespace TMSIdentityServer.Web.Controller.Account
             {
                 ReturnUrl = returnUrl,
                 BaseReturnUrl = await GetBaseReturnUrl(returnUrl),
+                Birthday = new DateTime(1901, 01, 01)
             };
 
             return View(registerViewModel);
@@ -188,9 +202,8 @@ namespace TMSIdentityServer.Web.Controller.Account
 
             if (ModelState.IsValid)
             {
-                var newUserResult = await _userService.RegisterNewUser(model.Username, model.Email, null,
-                                                                       model.Password, null, null,
-                                                                       null, null);
+                var newUserResult = await _userService.RegisterNewUser(model.Username,model.Email, 
+                                                                       model.Password, model.Birthday, model.Gender);
                 if (newUserResult.IsOk)
                 {
                     var userLogin = await _userService.GetUserByName(model.Username);
@@ -294,7 +307,7 @@ namespace TMSIdentityServer.Web.Controller.Account
                 IsEmailCorrect = true,
                 BaseReturnUrl = await GetBaseReturnUrl(returnUrl)
             };
-            
+
             return View(forgotPasswordViewModel);
         }
 

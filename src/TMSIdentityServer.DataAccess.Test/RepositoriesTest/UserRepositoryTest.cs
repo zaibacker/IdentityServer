@@ -206,9 +206,7 @@ namespace TMSIdentityServer.DataAccess.Test.RepositoriesTest
             {
                 UserName = "user4@user4.net",
                 Email = "user4@user4.net",
-                PhoneNumber = "0000000000",
-                GivenName = "unit",
-                FamilyName = "test"
+                PhoneNumber = "0000000000"
             };
 
             var alreadyExistingUser = Users.First();
@@ -292,30 +290,7 @@ namespace TMSIdentityServer.DataAccess.Test.RepositoriesTest
             nullNewEmailResult.IsOk.ShouldBe(false);
             nullNewEmailResult.IsError.ShouldBe(true);
         }
-
-        [Test]
-        public async Task ChangeUserInfos_newUserInfos_ReturnSuccess()
-        {
-            //Arrange
-            await using var context = GetFakeUserContext("UpdateUserAsync");
-            var userRepository = GetFakeUserRepository(context);
-            var validUser = Users.First();
-            validUser.GivenName = "updated";
-
-            //Act
-            var validResult = await userRepository.UpdateUserAsync(validUser);
-            var nullUserResult = await userRepository.UpdateUserAsync(null);
-
-            var updatedUser = await userRepository.GetUserById(validUser.Id);
-
-            // Assert
-            validResult.IsOk.ShouldBe(true);
-            updatedUser.Entity.GivenName.ShouldBe("updated");
-
-            nullUserResult.IsOk.ShouldBe(false);
-            nullUserResult.IsError.ShouldBe(true);
-        }
-
+        
         [Test]
         public async Task SoftDeleteUser_userId_ReturnSuccess()
         {

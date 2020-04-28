@@ -341,33 +341,5 @@ namespace TMSIdentityServer.Web.Test.Api.Public
             (notValidResult as ConflictObjectResult).ShouldNotBeNull();
             (notValidResult as ConflictObjectResult).StatusCode.ShouldBe(StatusCodes.Status409Conflict);
         }
-
-        [Test]
-        public async Task ChangeUserDetails_NewInfos_ReturnSuccess()
-        {
-            //Arrange
-            await using var context = GetFakeContext("ChangeUserDetails");
-            var userController = GetFakeUserController(context);
-            var validEmail = new UpdateUserInfosRequest
-            {
-                GivenName = "Unit",
-                FamilyName = "Test"
-            };
-
-            var notValidEmail = new UpdateUserInfosRequest();
-
-            //Act
-            var validResult = await userController.ChangeUserDetails(validEmail);
-            var notValidResult = await userController.ChangeUserDetails(notValidEmail);
-
-            // Assert
-            validResult.ShouldNotBeNull();
-            (validResult as NoContentResult).ShouldNotBeNull();
-            (validResult as NoContentResult).StatusCode.ShouldBe(StatusCodes.Status204NoContent);
-
-            notValidResult.ShouldNotBeNull();
-            (notValidResult as UnprocessableEntityObjectResult).ShouldNotBeNull();
-            (notValidResult as UnprocessableEntityObjectResult).StatusCode.ShouldBe(StatusCodes.Status422UnprocessableEntity);
-        }
     }
 }

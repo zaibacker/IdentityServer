@@ -18,6 +18,17 @@
     "sourceMap": false
   },
   {
+    "outputFileName": "wwwroot/js/registration.min.js",
+    "inputFiles": [
+      "wwwroot/js/registration.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
     "outputFileName": "wwwroot/js/blockDevTools/blockModification.min.js",
     "inputFiles": [
       "wwwroot/js/blockDevTools/blockModification.js"

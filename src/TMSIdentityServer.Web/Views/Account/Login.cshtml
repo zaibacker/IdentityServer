@@ -11,25 +11,18 @@
 <div class="col-10 marginAuto">
 
     <h2 class="text-center">@Localizer["Title"]</h2>
-    <hr />
-    <div class="text-center">
-        <label class="label-login text-muted">チケットの購入には会員登録／ログインが必要です。</label><br />
-        <label class="label-login text-muted">初めての方は、「アカウントの新規作成」から会員登録してください。</label><br />
-    </div>
     <br />
 
     <form asp-route="Login" asp-antiforgery="true">
         <input type="hidden" asp-for="ReturnUrl" />
 
         <div class="text-center">
-            <label asp-for="Username" class="label-username"></label>
-            <input class="input-TextBox" placeholder="Username" asp-for="Username" autofocus>
-            <span asp-validation-for="Username" class="text-danger"></span>
+            <input class="input-TextBox" asp-for="Email" autofocus>
+            <span asp-validation-for="Email" class="text-danger"></span>
         </div>
         <br />
         <div class="text-center">
-            <label asp-for="Password" class="label-password"></label>
-            <input type="password" class="input-TextBox" placeholder="Password" asp-for="Password">
+            <input type="password" class="input-TextBox" asp-for="Password">
             <span asp-validation-for="Password" class="text-danger"></span>
         </div>
         <div class="text-center">

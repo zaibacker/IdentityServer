@@ -23,9 +23,6 @@ namespace TMSIdentityServer.Web
         private IConfiguration Configuration { get; }
 
         private readonly bool _isSwaggerEnabled;
-#if DEBUG
-        private readonly bool _isSeedingNeeded;
-#endif
 
         public Startup(IConfiguration configuration,
             IWebHostEnvironment hostingEnvironment,
@@ -36,9 +33,6 @@ namespace TMSIdentityServer.Web
             Configuration = configuration;
 
             _isSwaggerEnabled = Convert.ToBoolean(Configuration["Swagger:isEnable"]);
-#if DEBUG
-            _isSeedingNeeded = Convert.ToBoolean(Configuration["seeding:isNeeded"]);
-#endif
         }
 
         public void ConfigureServices(IServiceCollection services)
@@ -48,7 +42,7 @@ namespace TMSIdentityServer.Web
             _logger.LogInformation($"TMSIdentity [START] started at [{DateTime.UtcNow}]");
 
             _logger.LogInformation($"TMSIdentity [START] started Adding Services at [{DateTime.UtcNow}]");
-            
+
             services.ConfigureDatabase(Configuration)
                 .ConfigureAspIdentity()
                 .ConfigureAppBasicSettings()
@@ -89,18 +83,15 @@ namespace TMSIdentityServer.Web
                 app.UseExceptionHandler("/Home/Error");
             }
 
-            if (_isSeedingNeeded)
+            _logger.LogInformation($"TMSIdentity [START] try seeding at [{DateTime.UtcNow}]");
+            try
             {
-                _logger.LogInformation($"TMSIdentity [START]  seeding at [{DateTime.UtcNow}]");
-                try
-                {
-                    Task.WaitAll(DatabaseSeed.SeedingDb(app, _logger));
-                }
-                catch (Exception e)
-                {
-                    _logger.LogError($"Seeding the db failed with error [{e.Message}]");
-                    throw new ApplicationException($"Seeding the db failed with error [{e.Message}]");
-                }
+                Task.WaitAll(DatabaseSeed.SeedingDb(app, _logger));
+            }
+            catch (Exception e)
+            {
+                _logger.LogError($"Seeding the db failed with error [{e.Message}]");
+                throw new ApplicationException($"Seeding the db failed with error [{e.Message}]");
             }
 
             _logger.LogInformation($"TMSIdentity [START] Environment: [{env.EnvironmentName}]");
