@@ -1,4 +1,6 @@
-﻿using IdentityModel;
+﻿using System.Security.Claims;
+using IdentityModel;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
@@ -54,6 +56,12 @@ namespace TMSIdentityServer.Web.Infra
                     options.SignInScheme = IdentityConstants.ExternalScheme;
                     options.AppId = configuration.GetSection("FacebookAppCredential").GetSection("AppId").Value;
                     options.AppSecret = configuration.GetSection("FacebookAppCredential").GetSection("AppSecret").Value;
+
+                    //additional claims / scopes
+                    options.Scope.Add("user_birthday");
+                    options.Scope.Add("user_gender");
+
+                    options.ClaimActions.MapJsonKey(ClaimTypes.DateOfBirth, ClaimTypes.DateOfBirth, ClaimValueTypes.Date);
                 })
                 .AddIdentityServerAuthentication(options =>
                 {

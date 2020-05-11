@@ -20,7 +20,6 @@ using TMSIdentityServer.Shared.Models.Entities;
 using TMSIdentityServer.Shared.SecurityHeaders;
 using TMSIdentityServer.Web.Controller.Account;
 using TMSIdentityServer.Web.ViewModels.Error;
-using TMSIdentityServer.Web.ViewModels.External;
 
 namespace TMSIdentityServer.Web.Controller.External
 {
@@ -63,14 +62,8 @@ namespace TMSIdentityServer.Web.Controller.External
             if (Url.IsLocalUrl(returnUrl) == false && _interaction.IsValidReturnUrl(returnUrl) == false)
             {
                 _logger.LogWarning($"external Challenge error, url is corrupted: {returnUrl}");
-                return View("~/Views/Shared/Error.cshtml",  new ErrorViewModel { Error = new ErrorMessage { Error = _localizer["DefaultError"] }, BaseReturnUrl = await GetBaseReturnUrl(returnUrl)});
+                return View("~/Views/Shared/Error.cshtml", new ErrorViewModel { Error = new ErrorMessage { Error = _localizer["DefaultError"] }, BaseReturnUrl = await GetBaseReturnUrl(returnUrl) });
             }
-
-            // windows authentication needs special handling
-            /*if (AccountOptionsModel.WindowsAuthenticationSchemeName == provider)
-            {
-                return await ProcessWindowsLoginAsync(returnUrl);
-            }*/
 
             var props = new AuthenticationProperties
             {
@@ -78,7 +71,7 @@ namespace TMSIdentityServer.Web.Controller.External
                 Items =
                 {
                     {"returnUrl", returnUrl},
-                    {"scheme", provider},
+                    {"scheme", provider}
                 }
             };
 
@@ -96,7 +89,7 @@ namespace TMSIdentityServer.Web.Controller.External
             if (result?.Succeeded != true)
             {
                 _logger.LogError($"external Callback error: {result?.Failure.Message}");
-                return View("~/Views/Shared/Error.cshtml", new ErrorViewModel { Error = new ErrorMessage { Error = _localizer["DefaultError"] }});
+                return View("~/Views/Shared/Error.cshtml", new ErrorViewModel { Error = new ErrorMessage { Error = _localizer["DefaultError"] } });
             }
 
             var serviceResult = await _externalLoginService.FindUserFromExternalProvider(result);
@@ -105,17 +98,16 @@ namespace TMSIdentityServer.Web.Controller.External
             {
                 _logger.LogError($"external Callback error: {serviceResult.ErrorMessage}");
                 return View("~/Views/Shared/Error.cshtml",
-                    new ErrorViewModel { Error = new ErrorMessage { Error = _localizer["DefaultError"] }});
+                    new ErrorViewModel { Error = new ErrorMessage { Error = _localizer["DefaultError"] } });
             }
 
             if (serviceResult.Data.User == null)
             {
                 //redirect to missing infos page
-                var (newUser, newUserClaims) =
-                    _externalLoginService.GatherExternalProviderUserInfos(serviceResult.Data.Claims);
+                var newUser = _externalLoginService.GatherExternalProviderUserInfos(serviceResult.Data.Claims);
 
-                return RegisterAdditionalInfos(newUser, newUserClaims, result.Properties.Items["returnUrl"],
-                                   serviceResult.Data.Provider, serviceResult.Data.ProviderUserId);
+                return await RegisterNewUserFromExternal(newUser, serviceResult.Data.Claims,
+                                   serviceResult.Data.Provider, serviceResult.Data.ProviderUserId, result.Properties.Items["returnUrl"]);
             }
 
             var additionalLocalClaims = new List<Claim>();
@@ -129,7 +121,7 @@ namespace TMSIdentityServer.Web.Controller.External
             {
                 _logger.LogError($"external Callback error: {loginCallbackResult.ErrorMessage}");
                 return View("~/Views/Shared/Error.cshtml",
-                    new ErrorViewModel { Error = new ErrorMessage { Error = _localizer["DefaultError"] }});
+                    new ErrorViewModel { Error = new ErrorMessage { Error = _localizer["DefaultError"] } });
             }
 
             var principal = await _signInManager.CreateUserPrincipalAsync(serviceResult.Data.User);
@@ -159,46 +151,35 @@ namespace TMSIdentityServer.Web.Controller.External
             return Redirect("~/");
         }
 
-        /// <summary>
-        ///  display the register view
-        /// </summary>
-        [HttpGet]
-        [AllowAnonymous]
-        public IActionResult RegisterAdditionalInfos(ApplicationUser user, IList<Claim> claims, string returnUrl, string provider, string providerUserId)
+        private async Task<IActionResult> RegisterNewUserFromExternal(ApplicationUser user, IList<Claim> claims, string provider, string providerUserId, string returnUrl)
         {
-            var birthdayString = claims.SingleOrDefault(c => c.Type == JwtClaimTypes.BirthDate)?.Value;
-            var registerViewModel = new RegisterAdditionalInfosViewModel
+            var birthdayString = claims.SingleOrDefault(c => c.Type == ClaimTypes.DateOfBirth)?.Value;
+
+            var newUserResult = await _externalLoginService.AddNewUserFromExternalProvider(
+                 user.UserName,
+                 user.Email,
+                 claims.SingleOrDefault(c => c.Type == ClaimTypes.GivenName)?.Value,
+                 claims.SingleOrDefault(c => c.Type == ClaimTypes.Surname)?.Value,
+                 string.IsNullOrEmpty(birthdayString) == true ? new DateTime() : DateTime.Parse(birthdayString),
+                 claims.SingleOrDefault(c => c.Type == ClaimTypes.Gender)?.Value,
+                 provider,
+                 providerUserId);
+
+            if (newUserResult.IsOk == false)
             {
-                ReturnUrl = returnUrl,
-                Email = user.Email,
-                Birthday = string.IsNullOrEmpty(birthdayString) == true ? new DateTime() : DateTime.Parse(birthdayString),
-                Gender = claims.SingleOrDefault(c => c.Type == JwtClaimTypes.Gender)?.Value,
-                Username = user.UserName,
-                BaseReturnUrl = Url.Action("Login", "Account", new { returnUrl }),
-                Provider = provider,
-                ProviderUserId = providerUserId
-            };
-
-            return View(registerViewModel);
-        }
-
-        [HttpPost]
-        [AllowAnonymous]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> RegisterAdditionalInfos(RegisterAdditionalInfosViewModel model, string returnUrl)
-        {
-            var newUserResult = await _externalLoginService.AddNewUserFromExternalProvider(model.Username, model.Email, model.Birthday, model.Gender,
-                model.Provider, model.ProviderUserId);
-
-            if (newUserResult.IsOk)
-            {
-                var userLogin = await _userService.GetUserByName(model.Username);
-
-                return await LoginAfterAdditionalRegister(model.Provider, model.ProviderUserId, returnUrl, userLogin.Data);
+                _logger.LogError($"External Login Error: {newUserResult.ErrorMessage}");
+                return RedirectToAction("ErrorWithCustomMessage", "Home", new { message = _localizer["DefaultError"], baseRedirectUrl = await GetBaseReturnUrl(returnUrl) });
             }
 
-            _logger.LogError($"Register error: {newUserResult.ErrorMessage}");
-            return View("~/Views/Shared/Error.cshtml", new ErrorViewModel { Error = new ErrorMessage { Error = _localizer["defaultError"]}, BaseReturnUrl = "~/" });
+            var getRegisteredUserResult = await _userService.GetUserByName(user.UserName);
+
+            if (getRegisteredUserResult.IsOk == false)
+            {
+                _logger.LogError($"External Login Error: {getRegisteredUserResult.ErrorMessage}");
+                return RedirectToAction("ErrorWithCustomMessage", "Home", new { message = _localizer["DefaultError"], baseRedirectUrl = await GetBaseReturnUrl(returnUrl) });
+            }
+
+            return await LoginAfterAdditionalRegister(provider,providerUserId, returnUrl, getRegisteredUserResult.Data);
         }
 
         private async Task<IActionResult> LoginAfterAdditionalRegister(string provider, string providerUserId,

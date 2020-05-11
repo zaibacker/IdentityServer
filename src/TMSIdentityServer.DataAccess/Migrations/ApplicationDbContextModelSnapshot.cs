@@ -175,6 +175,9 @@ namespace TMSIdentityServer.DataAccess.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<string>("FirstName")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Gender")
                         .HasColumnType("nvarchar(max)");
 
@@ -185,6 +188,9 @@ namespace TMSIdentityServer.DataAccess.Migrations
 
                     b.Property<DateTime?>("LastLoginDate")
                         .HasColumnType("smalldatetime");
+
+                    b.Property<string>("LastName")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("LastUpdateDate")
                         .ValueGeneratedOnAddOrUpdate()
@@ -245,12 +251,6 @@ namespace TMSIdentityServer.DataAccess.Migrations
             modelBuilder.Entity("TMSIdentityServer.Shared.Models.StoredProcessResult.SearchUserResult", b =>
                 {
                     b.Property<string>("Email")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("FamilyName")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("GivenName")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Id")

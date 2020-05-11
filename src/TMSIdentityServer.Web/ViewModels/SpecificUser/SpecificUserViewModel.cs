@@ -10,16 +10,17 @@ namespace TMSIdentityServer.Web.ViewModels.SpecificUser
     {
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
         [StringLength(100, ErrorMessage = "Please set the number of characters of {0} to {1} or less.")]
+        [Remote("IsUserNameAvailable", "CustomValidation", HttpMethod = "POST", ErrorMessage = "This email address is already in use.")]
+        [Display(Name = "UserName")]
+        public string UserName { get; set; }
+
+        [Required(ErrorMessage = ConstantValues.IsRequiredField)]
+        [StringLength(100, ErrorMessage = "Please set the number of characters of {0} to {1} or less.")]
         [EmailAddress(ErrorMessage = "The input format of {0} is incorrect. Please enter in the form of 〇〇@△△.")]
         [Remote("IsEmailAvailable", "CustomValidation", HttpMethod = "POST", ErrorMessage = "This email address is already in use.")]
         [Display(Name = "Email")]
         public string Email { get; set; }
-
-        [Remote("IsValidPhoneNumber", "CustomValidation", HttpMethod = "POST", ErrorMessage = "Please enter a correct phone number.")]
-        [StringLength(20, ErrorMessage = "Please set the number of characters of {0} to {1} or less.")]
-        [Display(Name = "Phone number")]
-        public string PhoneNumber { get; set; }
-
+        
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
         [StringLength(100, ErrorMessage = "Please set the number of characters of {0} between {1} or  {2}.", MinimumLength = 6)]
         [Remote("CheckPasswordStrength", "CustomValidation", HttpMethod = "POST", ErrorMessage = "Please enter a more complex password.")]

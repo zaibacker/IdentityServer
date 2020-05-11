@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
@@ -15,7 +16,6 @@ using TMSIdentityServer.Shared.Models.Entities;
 
 namespace TMSIdentityServer.Services.ExternalLogin
 {
-    //todo this been tested long time ago need to test it again when the time comes
     public class ExternalLoginService : IExternalLoginService
     {
         private readonly ILogger<ExternalLoginService> _logger;
@@ -68,53 +68,33 @@ namespace TMSIdentityServer.Services.ExternalLogin
             return ServiceResult<ExternalLoginResultModel>.Ok(resultItems);
         }
 
-        public (ApplicationUser, IList<Claim>) GatherExternalProviderUserInfos(IEnumerable<Claim> claims)
+        public ApplicationUser GatherExternalProviderUserInfos(IEnumerable<Claim> claims)
         {
-            var claimsToAdd = new List<Claim>();
-            var enumerable = claims.ToList();
+            var enumerableToList = claims.ToList();
 
-            var userName = enumerable.FirstOrDefault(x => x.Type == JwtClaimTypes.Name)?.Value ??
-                       enumerable.FirstOrDefault(x => x.Type == ClaimTypes.Name)?.Value;
-
-            var first = enumerable.FirstOrDefault(x => x.Type == JwtClaimTypes.GivenName)?.Value ??
-                        enumerable.FirstOrDefault(x => x.Type == ClaimTypes.GivenName)?.Value;
-
-            var last = enumerable.FirstOrDefault(x => x.Type == JwtClaimTypes.FamilyName)?.Value ??
-                       enumerable.FirstOrDefault(x => x.Type == ClaimTypes.Surname)?.Value;
-
-            if (first != null)
-            {
-                claimsToAdd.Add(new Claim(JwtClaimTypes.GivenName, first));
-            }
-            if (last != null)
-            {
-                claimsToAdd.Add(new Claim(JwtClaimTypes.FamilyName, last));
-            }
-
-            var email = enumerable.FirstOrDefault(x => x.Type == JwtClaimTypes.Email)?.Value ??
-                        enumerable.FirstOrDefault(x => x.Type == ClaimTypes.Email)?.Value;
-
-            var phoneNumber = enumerable.FirstOrDefault(x => x.Type == JwtClaimTypes.PhoneNumber)?.Value ??
-                              enumerable.FirstOrDefault(x => x.Type == ClaimTypes.MobilePhone)?.Value;
+            var userName = enumerableToList.FirstOrDefault(x => x.Type == ClaimTypes.Name)?.Value;
+            
+            var email = enumerableToList.FirstOrDefault(x => x.Type == ClaimTypes.Email)?.Value;
 
             var user = new ApplicationUser
             {
                 UserName = userName?.Replace(" ", ""),
-                Email = email,
-                PhoneNumber = phoneNumber
+                Email = email
             };
 
-            return (user, claimsToAdd);
+            return user;
         }
 
         public async Task<ServiceResultNoData> AddNewUserFromExternalProvider(string userName,
             string email,
+            string firstName,
+            string lastName,
             DateTime birthDate,
             string gender,
             string provider,
             string providerUserId)
         {
-            var newUserResult = await RegisterNewUser(userName, email, birthDate, gender);
+            var newUserResult = await RegisterNewUser(userName, email, firstName, lastName, birthDate, gender);
 
             if (newUserResult.IsError)
                 return ServiceResultNoData.Error(newUserResult.ErrorMessage);
@@ -159,15 +139,21 @@ namespace TMSIdentityServer.Services.ExternalLogin
 
         private async Task<ServiceResultNoData> RegisterNewUser(string userName,
             string email,
+            string firstName,
+            string lastName,
             DateTime birthDate,
             string gender)
         {
             var user = new ApplicationUser
             {
-                UserName = userName, 
+                UserName = userName,
+                NormalizedUserName = userName.ToUpper(),
                 Email = email,
+                NormalizedEmail = email.ToUpper(),
                 BirthDate = birthDate,
                 Gender = gender,
+                FirstName = firstName,
+                LastName = lastName,
                 AcceptedTerms = true,
                 IsEnable = true
             };
@@ -176,11 +162,59 @@ namespace TMSIdentityServer.Services.ExternalLogin
 
             if (userCreateResult.IsError)
             {
-                _logger.LogError($"RegisterNewUser(externalLoginService), an error happened : [{userCreateResult.ErrorMessage}]");
+                _logger.LogError(
+                    $"RegisterNewUser, an error happened in CreateNewUser : [{userCreateResult.ErrorMessage}]");
                 return ServiceResultNoData.Error(userCreateResult.ErrorMessage);
             }
 
-            await _userRepertory.AddUserToRole(user, ConstantValues.CustomerAccount);
+            var roleResult = await _userRepertory.AddUserToRole(user, ConstantValues.CustomerAccount);
+
+            if (roleResult.IsError)
+            {
+                _logger.LogError($"RegisterNewUser, an error happened in AddUserToRole : [{roleResult.ErrorMessage}]");
+                return ServiceResultNoData.Error(roleResult.ErrorMessage);
+            }
+
+            var addBirthDateClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.BirthDate, birthDate.ToString(CultureInfo.InvariantCulture), ClaimValueTypes.Date));
+
+            if (addBirthDateClaimResult.IsError)
+            {
+                _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addBirthDateClaimResult.ErrorMessage}]");
+                return ServiceResultNoData.Error(addBirthDateClaimResult.ErrorMessage);
+            }
+
+            if (string.IsNullOrEmpty(firstName) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.GivenName, firstName));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResultNoData.Error(addClaimResult.ErrorMessage);
+                }
+            }
+
+            if (string.IsNullOrEmpty(lastName) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.FamilyName, lastName));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResultNoData.Error(addClaimResult.ErrorMessage);
+                }
+            }
+
+            if (string.IsNullOrEmpty(gender) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.Gender, gender));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResultNoData.Error(addClaimResult.ErrorMessage);
+                }
+            }
 
             return ServiceResultNoData.Ok();
         }

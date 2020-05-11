@@ -7,6 +7,7 @@ using TMSIdentityServer.Services.ApiService;
 using TMSIdentityServer.Services.BearerTokenService;
 using TMSIdentityServer.Services.ClientService;
 using TMSIdentityServer.Services.EmailService;
+using TMSIdentityServer.Services.ExternalLogin;
 using TMSIdentityServer.Services.PasswordGenerator;
 using TMSIdentityServer.Services.ProfileService;
 using TMSIdentityServer.Services.RoleService;
@@ -36,6 +37,7 @@ namespace TMSIdentityServer.Web.Infra
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IPasswordGeneratorService, PasswordGeneratorService>();
             services.AddTransient<IProfileService, CustomProfileService>();
+            services.AddScoped<IExternalLoginService, ExternalLoginService>();
 
             return services;
         }

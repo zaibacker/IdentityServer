@@ -8,6 +8,10 @@ namespace TMSIdentityServer.Shared.Models.Entities
     {
         public string Gender { get; set; }
 
+        public string FirstName { get; set; }
+
+        public string LastName { get; set; }
+
         public DateTime? BirthDate { get; set; }
         
         public DateTime RegistrationDate { get; set; }

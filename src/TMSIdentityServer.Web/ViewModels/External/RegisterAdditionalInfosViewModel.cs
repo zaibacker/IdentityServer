@@ -16,25 +16,31 @@ namespace TMSIdentityServer.Web.ViewModels.External
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
         [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
-        [RegularExpression(@"^[a-zA-Z0-9-._@+]*$", ErrorMessage = "ユーザー名に使用できるのは文字と数字です。")]
-        [Remote("IsUserNameAvailable", "CustomValidation", HttpMethod = "POST", ErrorMessage = "このユーザー名は既に使用されています。")]
+        [EmailAddress(ErrorMessage = "{0}の入力形式が正しくありません。〇〇@△△の形式で入力してください。")]
+        [Remote("IsEmailAvailable", "CustomValidation", HttpMethod = "POST", ErrorMessage = "このメールアドレスは既に使用されています。")]
+        [Display(Name = "メールアドレス", Prompt = "メールアドレス*")]
+        public string Email { get; set; }
+
+        [Required(ErrorMessage = ConstantValues.IsRequiredField)]
+        [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
+        [DataType(DataType.Date)]
         [Display(Name = "誕生日", Prompt = "誕生日*")]
         public DateTime Birthday { get; set; }
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
         [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
-        [RegularExpression(@"^[a-zA-Z0-9-._@+]*$", ErrorMessage = "ユーザー名に使用できるのは文字と数字です。")]
-        [Remote("IsUserNameAvailable", "CustomValidation", HttpMethod = "POST", ErrorMessage = "このユーザー名は既に使用されています。")]
-        [Display(Name = "性別", Prompt = "性別")]
-        public string Gender { get; set; }
+        [Display(Name = "名", Prompt = "名*")]
+        public string FirstName { get; set; }
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
         [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
-        [EmailAddress(ErrorMessage = "{0}の入力形式が正しくありません。〇〇@△△の形式で入力してください。")]
-        [Remote("IsEmailAvailable", "CustomValidation", HttpMethod = "POST", ErrorMessage = "このメールアドレスは既に使用されています。")]
-        [Display(Name = "メールアドレス", Prompt = "メールアドレス*")]
-        public string Email { get; set; }
-        
+        [Display(Name = "姓", Prompt = "姓*")]
+        public string LastName { get; set; }
+
+        [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
+        [Display(Name = "性別", Prompt = "性別")]
+        public string Gender { get; set; }
+
         public string ReturnUrl { get; set; }
 
         public string BaseReturnUrl { get; set; }

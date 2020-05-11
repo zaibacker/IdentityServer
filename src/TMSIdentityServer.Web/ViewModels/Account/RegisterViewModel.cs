@@ -10,6 +10,7 @@ namespace TMSIdentityServer.Web.ViewModels.Account
     {
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
         [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
+        [Remote("IsUserNameAvailable", "CustomValidation", HttpMethod = "POST", ErrorMessage = "このメールアドレスは既に使用されています。")]
         [Display(Name = "ユーザー名", Prompt = "ユーザー名*")]
         public string Username { get; set; }
         
@@ -26,6 +27,16 @@ namespace TMSIdentityServer.Web.ViewModels.Account
         [TypeConverter(typeof(DateTimeConverter))]
         public DateTime Birthday { get; set; }
 
+        [Required(ErrorMessage = ConstantValues.IsRequiredField)]
+        [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
+        [Display(Name = "名", Prompt = "名*")]
+        public string FirstName { get; set; }
+
+        [Required(ErrorMessage = ConstantValues.IsRequiredField)]
+        [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
+        [Display(Name = "姓", Prompt = "姓*")]
+        public string LastName { get; set; }
+
         [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
         [Display(Name = "性別", Prompt = "性別")]
         public string Gender { get; set; }
@@ -36,7 +47,13 @@ namespace TMSIdentityServer.Web.ViewModels.Account
         [DataType(DataType.Password)]
         [Display(Name = "パスワード", Prompt = "パスワード*")]
         public string Password { get; set; }
-        
+
+        [DataType(DataType.Password)]
+        [StringLength(100, ErrorMessage = "{0}の文字数は{2}以上で{1}以下に設定してください。", MinimumLength = 6)]
+        [Compare("Password", ErrorMessage = "入力されたパスワードが一致しません。")]
+        [Display(Name = "パスワードの再入力", Prompt = "パスワードの再入力*")]
+        public string ConfirmPassword { get; set; }
+
         public string ReturnUrl { get; set; }
 
         public string BaseReturnUrl { get; set; }
