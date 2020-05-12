@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using IdentityModel;
 using IdentityServer4.Models;
-using TMSIdentityServer.Shared;
 
 namespace TMSIdentityServer.Web.SeedingFiles.SeedingValues
 {
@@ -35,7 +34,9 @@ namespace TMSIdentityServer.Web.SeedingFiles.SeedingValues
                 JwtClaimTypes.PreferredUserName,
                 JwtClaimTypes.Role,
                 JwtClaimTypes.BirthDate,
-                JwtClaimTypes.Gender
+                JwtClaimTypes.Gender,
+                JwtClaimTypes.FamilyName,
+                JwtClaimTypes.GivenName
             };
     }
 }

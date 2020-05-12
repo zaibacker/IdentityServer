@@ -27,6 +27,7 @@ namespace TMSIdentityServer.Web.Controller.Account
     public class AccountController : WebControllerBase<AccountController>
     {
         private readonly IAccountModelBuilderService _accountModelBuilderService;
+        private readonly IIdentityServerInteractionService _interaction;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly string _resetPasswordTemplateId;
         private readonly string _confirmEmailTemplateId;
@@ -78,17 +79,17 @@ namespace TMSIdentityServer.Web.Controller.Account
                 return RedirectToAction("Challenge", "External", new { provider = loginViewModel.ExternalLoginScheme, returnUrl });
             }
 
-            /*
-             todo this is in case we need to get a specific / custom parameter from the client
-            var context = await _interaction.GetAuthorizationContextAsync(returnUrl);
-
-            var shopId = context?.Parameters[<parameter name>];
-            */
-
             loginViewModel.IsMobileDevice = _detection?.Device?.Type == DeviceType.Mobile;
 
             loginViewModel.BaseReturnUrl = await GetBaseReturnUrl(returnUrl);
 
+            /*
+             todo this is in case we need to get a specific / custom parameter from the client
+            var context = await _interaction.GetAuthorizationContextAsync(returnUrl);
+
+            var clientId = context.ClientId;
+            */
+            //todo do specific client login page here
             return View(loginViewModel);
         }
 
@@ -166,11 +167,19 @@ namespace TMSIdentityServer.Web.Controller.Account
             }
 
             // something went wrong, show the login page again with the error message
-            var vm = await _accountModelBuilderService.BuildLoginModel(model);
+            var loginViewModel = await _accountModelBuilderService.BuildLoginModel(model);
 
-            vm.BaseReturnUrl = await GetBaseReturnUrl(model.ReturnUrl);
+            loginViewModel.BaseReturnUrl = await GetBaseReturnUrl(model.ReturnUrl);
 
-            return View(vm);
+            /*
+             todo this is in case we need to get a specific / custom parameter from the client
+            var context = await _interaction.GetAuthorizationContextAsync(returnUrl);
+
+            var clientId = context.ClientId;
+            */
+            //todo do specific client login page here
+
+            return View(loginViewModel);
         }
 
         /// <summary>
@@ -202,8 +211,10 @@ namespace TMSIdentityServer.Web.Controller.Account
 
             if (ModelState.IsValid)
             {
-                var newUserResult = await _userService.RegisterNewUser(model.Username,model.Email, 
-                                                                       model.Password, model.Birthday, model.Gender);
+                var newUserResult = await _userService.RegisterNewUser(model.Username, model.Email,
+                                                                       model.Password, model.Birthday,
+                                                                       model.FirstName, model.LastName,
+                                                                       model.Gender);
                 if (newUserResult.IsOk)
                 {
                     var userLogin = await _userService.GetUserByName(model.Username);
@@ -259,11 +270,7 @@ namespace TMSIdentityServer.Web.Controller.Account
         public async Task<IActionResult> Logout(string logoutId)
         {
             var logoutViewModel = await _accountModelBuilderService.BuildLogoutModel(logoutId, User);
-
-            var getLoutModel = await _interaction.GetLogoutContextAsync(logoutId);
-
-            logoutViewModel.ReturnUrl = getLoutModel?.PostLogoutRedirectUri;
-
+            
             if (logoutViewModel.ShowLogoutPrompt == false)
             {
                 // if the request for logout was properly authenticated from IdentityServer, then

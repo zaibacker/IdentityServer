@@ -16,20 +16,21 @@
             <tr>
                 <td class="col-md-3">
                     <label class="alert-danger">※</label>
+                    <label asp-for="UserName" class="control-label"></label>
+                </td>
+                <td class="col-md-8">
+                    <input asp-for="UserName" class="form-control" />
+                    <span asp-validation-for="UserName" class="text-danger"></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-3">
+                    <label class="alert-danger">※</label>
                     <label asp-for="Email" class="control-label"></label>
                 </td>
                 <td class="col-md-8">
                     <input asp-for="Email" class="form-control" />
                     <span asp-validation-for="Email" class="text-danger"></span>
-                </td>
-            </tr>
-            <tr>
-                <td class="col-md-3">
-                    <label asp-for="PhoneNumber" class="control-label"></label>
-                </td>
-                <td class="col-md-8">
-                    <input asp-for="PhoneNumber" class="form-control" />
-                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
                 </td>
             </tr>
             <tr>
@@ -64,7 +65,7 @@
                     <input asp-for="ConfirmPassword" class="form-control" />
                     <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
                 </td>
-        </tr>
+            </tr>
         </tbody>
     </table>
     <div class="form-group">

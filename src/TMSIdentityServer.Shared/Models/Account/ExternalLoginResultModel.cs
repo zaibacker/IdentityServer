@@ -12,6 +12,6 @@ namespace TMSIdentityServer.Shared.Models.Account
 
         public string ProviderUserId { get; set; }
 
-        public IEnumerable<Claim> Claims { get; set; }
+        public IList<Claim> Claims { get; set; }
     }
 }

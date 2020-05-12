@@ -10,12 +10,13 @@ namespace TMSIdentityServer.Services.ExternalLogin
 {
     public interface IExternalLoginService
     {
-        Task<ServiceResultNoData> AddNewUserFromExternalProvider(string userName, string email, DateTime birthDate,
+        Task<ServiceResultNoData> AddNewUserFromExternalProvider(string userName, string email, string firstName,
+            string lastName, DateTime birthDate,
             string gender, string provider, string providerUserId);
 
         Task<ServiceResult<ExternalLoginResultModel>> FindUserFromExternalProvider(AuthenticateResult result);
 
-        (ApplicationUser, IList<Claim>) GatherExternalProviderUserInfos(IEnumerable<Claim> claims);
+        ApplicationUser GatherExternalProviderUserInfos(IEnumerable<Claim> claims);
 
         ServiceResultNoData ProcessLoginCallbackForOpenIdConnect(AuthenticateResult externalResult,
             IList<Claim> localClaims, AuthenticationProperties localSignInProps);

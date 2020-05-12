@@ -42,7 +42,7 @@ namespace TMSIdentityServer.Web.Controller
 
             return Json(user.IsNotFound);
         }
-
+        
         [HttpPost]
         [AllowAnonymous]
         public async Task<JsonResult> CheckPasswordStrength(string password)

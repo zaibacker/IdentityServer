@@ -1,0 +1,19 @@
+﻿using TMSIdentityServer.Shared.Models.Entities;
+using TMSIdentityServer.Shared.Models.WebApi.ResponseObject;
+
+namespace TMSIdentityServer.Shared.Mapper
+{
+    public static class UserMapper
+    {
+        public static UserInfos Map(ApplicationUser user)
+        {
+            return new UserInfos
+            {
+                UserId = user.Id,
+                UserName = user.UserName,
+                Email = user.Email,
+                ConfirmedEmail = user.EmailConfirmed
+            };
+        }
+    }
+}

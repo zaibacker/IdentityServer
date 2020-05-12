@@ -31,7 +31,8 @@ namespace TMSIdentityServer.Services.UserService
 
         Task<ServiceResult<string>> GetResetPasswordCode(ApplicationUser user);
 
-        Task<ServiceResultNoData> RegisterNewUser(string userName, string email, string password, DateTime birthDate, string gender);
+        Task<ServiceResultNoData> RegisterNewUser(string userName, string email, string password, DateTime birthDate,
+            string firstName, string lastName, string gender);
 
         Task<ServiceResult<EmailQueryResponse>> GetUserEmailListByUserIds(GetUserEmailListRequest getUserList);
 
@@ -62,7 +63,8 @@ namespace TMSIdentityServer.Services.UserService
 
         Task<ServiceResultNoData> SoftDeleteUser(string userId);
 
-        Task<ServiceResultNoData> RegisterSpecificUser(string email, string phoneNumber, string password, string selectedRole);
+        Task<ServiceResult<UserInfos>> RegisterSpecificUser(string userName, string email,
+            string password, string selectedRole);
         
         Task<ServiceResultNoData> DisableUser(string userId);
 

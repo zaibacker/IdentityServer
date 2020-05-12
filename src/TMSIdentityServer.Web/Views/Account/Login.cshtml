@@ -8,38 +8,48 @@
     ViewBag.redirect = Model.BaseReturnUrl;
     await Html.RenderPartialAsync("_ValidationSummary");
 }
-<div class="col-10 marginAuto">
+    <div class="col-10 marginAuto">
 
-    <h2 class="text-center">@Localizer["Title"]</h2>
-    <br />
-
-    <form asp-route="Login" asp-antiforgery="true">
-        <input type="hidden" asp-for="ReturnUrl" />
-
-        <div class="text-center">
-            <input class="input-TextBox" asp-for="Email" autofocus>
-            <span asp-validation-for="Email" class="text-danger"></span>
-        </div>
+        <h2 class="text-center">@Localizer["Title"]</h2>
         <br />
         <div class="text-center">
-            <input type="password" class="input-TextBox" asp-for="Password">
-            <span asp-validation-for="Password" class="text-danger"></span>
+            <a class="btn btn-social btn-facebook"
+               asp-controller="External"
+               asp-action="Challenge"
+               asp-route-provider="Facebook"
+               asp-route-returnUrl="@Model.ReturnUrl">
+                <span class="fa fa-facebook "></span> Sign in with FaceBook
+            </a>
         </div>
-        <div class="text-center">
-            <label class="label-username"></label>
-            <a class="small" asp-action="ForgotPassword" asp-route-returnurl="@Model.ReturnUrl">@Localizer["ForgotPasswordBtn"]</a>
-        </div>
+        
         <br />
-        <div class="form-group text-center">
-            <button class="btn btn-primary" name="button" value="login">@Localizer["Title"]</button>
-        </div>
+        <form asp-route="Login" asp-antiforgery="true">
+            <input type="hidden" asp-for="ReturnUrl" />
+
+            <div class="text-center">
+                <input class="input-TextBox" asp-for="Email" autofocus>
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="text-center">
+                <input type="password" class="input-TextBox" asp-for="Password">
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="text-center">
+                <label class="label-username"></label>
+                <a class="small" asp-action="ForgotPassword" asp-route-returnurl="@Model.ReturnUrl">@Localizer["ForgotPasswordBtn"]</a>
+            </div>
+            <br />
+            <div class="form-group text-center">
+                <button class="btn btn-primary" name="button" value="login">@Localizer["Title"]</button>
+            </div>
+            <div class="text-center">
+                <label class="small label-after-login text-muted">@Localizer["AfterLoginMsg"]</label>
+            </div>
+        </form>
         <div class="text-center">
-            <label class="small label-after-login text-muted">@Localizer["AfterLoginMsg"]</label>
+            <p class="py-3">
+                <a asp-action="Register" class="btn btn-primary" asp-route-returnurl="@Model.ReturnUrl">@Localizer["NewAccountBtn"]</a>
+            </p>
         </div>
-    </form>
-    <div class="text-center">
-        <p class="py-3">
-            <a asp-action="Register" class="btn btn-primary" asp-route-returnurl="@Model.ReturnUrl">@Localizer["NewAccountBtn"]</a>
-        </p>
     </div>
-</div>

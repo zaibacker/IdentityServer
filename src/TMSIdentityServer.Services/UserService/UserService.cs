@@ -9,10 +9,10 @@ using IdentityModel;
 using Microsoft.Extensions.Logging;
 using TMSIdentityServer.DataAccess.Repositories.Interfaces;
 using TMSIdentityServer.Services.EmailService;
-using TMSIdentityServer.Services.Helpers.jsonSerializer;
 using TMSIdentityServer.Services.Helpers.Pagination;
 using TMSIdentityServer.Shared;
 using TMSIdentityServer.Shared.Enum;
+using TMSIdentityServer.Shared.Mapper;
 using TMSIdentityServer.Shared.Models.Configurations;
 using TMSIdentityServer.Shared.Models.Entities;
 using TMSIdentityServer.Shared.Models.SerializeObject;
@@ -181,6 +181,8 @@ namespace TMSIdentityServer.Services.UserService
         public async Task<ServiceResultNoData> RegisterNewUser(string userName, string email,
             string password,
             DateTime birthDate,
+            string firstName,
+            string lastName,
             string gender)
         {
             var isEmailAvailable = await _userRepertory.GetUserByEmail(email);
@@ -205,6 +207,8 @@ namespace TMSIdentityServer.Services.UserService
                 NormalizedEmail = email.ToUpper(),
                 BirthDate = birthDate,
                 Gender = gender,
+                FirstName = firstName,
+                LastName = lastName,
                 AcceptedTerms = true,
                 IsEnable = true
             };
@@ -232,6 +236,28 @@ namespace TMSIdentityServer.Services.UserService
             {
                 _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addBirthDateClaimResult.ErrorMessage}]");
                 return ServiceResultNoData.Error(addBirthDateClaimResult.ErrorMessage);
+            }
+
+            if (string.IsNullOrEmpty(firstName) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.GivenName, firstName));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResultNoData.Error(addClaimResult.ErrorMessage);
+                }
+            }
+
+            if (string.IsNullOrEmpty(lastName) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.FamilyName, lastName));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResultNoData.Error(addClaimResult.ErrorMessage);
+                }
             }
 
             if (string.IsNullOrEmpty(gender) == false)
@@ -316,27 +342,10 @@ namespace TMSIdentityServer.Services.UserService
             {
                 UserId = getUserResult.Entity.Id,
                 UserName = getUserResult.Entity.UserName,
-                Phone = getUserResult.Entity.PhoneNumber,
                 Email = getUserResult.Entity.Email,
                 ConfirmedEmail = getUserResult.Entity.EmailConfirmed
             };
-
-            if (userClaims.Entity.SingleOrDefault(c => c.Type == JwtClaimTypes.Address) is { })
-            {
-                var userMailAddress = JsonSerializerHelper<MailAddressObject>.Deserialize(userClaims.Entity
-                        .SingleOrDefault(c => c.Type == JwtClaimTypes.Address)?.Value);
-
-                if (userMailAddress.IsError)
-                {
-                    _logger.LogError(
-                        $"GetUserInfosByUserId, an error happened in Deserialize : [{userMailAddress.ErrorMessage}]");
-                    return ServiceResult<UserInfos>.Error(userMailAddress.ErrorMessage);
-                }
-
-                userInfos.City = userMailAddress.Data.City;
-                userInfos.Prefecture = userMailAddress.Data.Prefecture;
-            }
-
+            
             return ServiceResult<UserInfos>.Ok(userInfos);
         }
 
@@ -723,13 +732,12 @@ namespace TMSIdentityServer.Services.UserService
             return ServiceResultNoData.Ok();
         }
 
-        public async Task<ServiceResultNoData> RegisterSpecificUser(string email, string phoneNumber, string password, string selectedRole)
+        public async Task<ServiceResult<UserInfos>> RegisterSpecificUser(string userName, string email, string password, string selectedRole)
         {
             var user = new ApplicationUser
             {
-                UserName = email,
+                UserName = userName,
                 Email = email,
-                PhoneNumber = phoneNumber,
                 IsEnable = true
             };
             
@@ -739,7 +747,7 @@ namespace TMSIdentityServer.Services.UserService
             {
                 _logger.LogError(
                     $"RegisterSpecificUser, an error happened in CreateNewUser : [{createUserResult.ErrorMessage}]");
-                return ServiceResultNoData.Error(createUserResult.ErrorMessage);
+                return ServiceResult<UserInfos>.Error(createUserResult.ErrorMessage);
             }
 
             var roleResult = await _userRepertory.AddUserToRole(user, selectedRole);
@@ -748,10 +756,19 @@ namespace TMSIdentityServer.Services.UserService
             {
                 _logger.LogError(
                     $"RegisterSpecificUser, an error happened in AddUserToRole : [{roleResult.ErrorMessage}]");
-                return ServiceResultNoData.Error(roleResult.ErrorMessage);
+                return ServiceResult<UserInfos>.Error(roleResult.ErrorMessage);
             }
 
-            return ServiceResultNoData.Ok();
+            var createdUser = await _userRepertory.GetUserByEmail(email);
+
+            if (createdUser.IsError)
+            {
+                _logger.LogError(
+                    $"RegisterSpecificUser, an error happened in GetUserByEmail : [{roleResult.ErrorMessage}]");
+                return ServiceResult<UserInfos>.Error(createdUser.ErrorMessage);
+            }
+
+            return ServiceResult<UserInfos>.Ok(UserMapper.Map(createdUser.Entity));
         }
 
         public async Task<ServiceResultNoData> DisableUser(string userId)

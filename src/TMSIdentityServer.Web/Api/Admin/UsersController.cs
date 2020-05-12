@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using TMSIdentityServer.Services.Helpers.Pagination;
 using TMSIdentityServer.Services.UserService;
+using TMSIdentityServer.Shared.Models.WebApi.RequestObject;
 using TMSIdentityServer.Shared.Models.WebApi.ResponseObject;
 
 namespace TMSIdentityServer.Web.Api.Admin
@@ -89,6 +90,32 @@ namespace TMSIdentityServer.Web.Api.Admin
             }
             else
                 return Ok(getAllUsersResult.Data);
+        }
+
+        /// <summary>
+        /// Create new user
+        /// </summary>
+        /// <param name="createUserRequest"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("create")]
+        [ProducesResponseType(typeof(PagedList<UserSearchInfos>), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        public async Task<IActionResult> AdminCreateNewUser(CreateUserRequest createUserRequest)
+        {
+            _logger.LogInformation("[Admin] GetAllUsers started");
+            
+            var getAllUsersResult = await _userService.RegisterSpecificUser(createUserRequest.UserName,
+                createUserRequest.Email,
+                createUserRequest.Password,
+                createUserRequest.SelectedRole);
+
+            if (getAllUsersResult.IsError)
+            {
+                throw new ApplicationException(getAllUsersResult.ErrorMessage);
+            }
+            else
+                return CreatedAtAction("GetUserInfosAsync", "UserInfos", new { version = "1", userId = getAllUsersResult.Data.UserId }, getAllUsersResult.Data);
         }
     }
 }
