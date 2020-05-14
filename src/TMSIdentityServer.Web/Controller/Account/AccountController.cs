@@ -137,7 +137,7 @@ namespace TMSIdentityServer.Web.Controller.Account
                             _logger.LogError($"Login error: {logLoginDate.ErrorMessage}");
 
                         // make sure the returnUrl is still valid, and if so redirect back to authorize endpoint or a local page
-                        if (_interaction.IsValidReturnUrl(model.ReturnUrl) || Url.IsLocalUrl(model.ReturnUrl))
+                        if (string.IsNullOrEmpty(model.ReturnUrl) != true && (_interaction.IsValidReturnUrl(model.ReturnUrl) || Url.IsLocalUrl(model.ReturnUrl)))
                         {
                             return Redirect(model.ReturnUrl);
                         }
