@@ -214,7 +214,7 @@ namespace TMSIdentityServer.Web.Controller.Account
                 var newUserResult = await _userService.RegisterNewUser(model.Username, model.Email,
                                                                        model.Password, model.Birthday,
                                                                        model.FirstName, model.LastName,
-                                                                       model.Gender);
+                                                                       model.PostalCode);
                 if (newUserResult.IsOk)
                 {
                     var userLogin = await _userService.GetUserByName(model.Username);

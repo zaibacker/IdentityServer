@@ -7,8 +7,8 @@ namespace TMSIdentityServer.Shared.Models.WebApi.RequestObject
 {
     public class UpdateUserInfosRequest
     {
-        [JsonProperty("newGender")]
-        public string Gender { get; set; }
+        [JsonProperty("newPostalCode")]
+        public string PostalCode { get; set; }
 
         [JsonProperty("newBirthDate")]
         public DateTime? BirthDate { get; set; }

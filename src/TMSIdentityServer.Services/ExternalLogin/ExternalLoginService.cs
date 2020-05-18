@@ -90,11 +90,11 @@ namespace TMSIdentityServer.Services.ExternalLogin
             string firstName,
             string lastName,
             DateTime birthDate,
-            string gender,
+            string postalCode,
             string provider,
             string providerUserId)
         {
-            var newUserResult = await RegisterNewUser(userName, email, firstName, lastName, birthDate, gender);
+            var newUserResult = await RegisterNewUser(userName, email, firstName, lastName, birthDate, postalCode);
 
             if (newUserResult.IsError)
                 return ServiceResultNoData.Error(newUserResult.ErrorMessage);
@@ -142,7 +142,7 @@ namespace TMSIdentityServer.Services.ExternalLogin
             string firstName,
             string lastName,
             DateTime birthDate,
-            string gender)
+            string postalCode)
         {
             var user = new ApplicationUser
             {
@@ -151,7 +151,7 @@ namespace TMSIdentityServer.Services.ExternalLogin
                 Email = email,
                 NormalizedEmail = email.ToUpper(),
                 BirthDate = birthDate,
-                Gender = gender,
+                PostalCode = postalCode,
                 FirstName = firstName,
                 LastName = lastName,
                 AcceptedTerms = true,
@@ -205,9 +205,9 @@ namespace TMSIdentityServer.Services.ExternalLogin
                 }
             }
 
-            if (string.IsNullOrEmpty(gender) == false)
+            if (string.IsNullOrEmpty(postalCode) == false)
             {
-                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.Gender, gender));
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.Gender, postalCode));
 
                 if (addClaimResult.IsError)
                 {

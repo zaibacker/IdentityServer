@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using TMSIdentityServer.Shared;
+using TMSIdentityServer.Shared.Helpers.CustomValidation;
 
 namespace TMSIdentityServer.Web.ViewModels.Account
 {
@@ -37,9 +38,10 @@ namespace TMSIdentityServer.Web.ViewModels.Account
         [Display(Name = "姓", Prompt = "姓*")]
         public string LastName { get; set; }
 
-        [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
-        [Display(Name = "性別", Prompt = "性別")]
-        public string Gender { get; set; }
+        [Required(ErrorMessage = ConstantValues.IsRequiredField)]
+        [RegularExpression("^[0-9]{7}$", ErrorMessage = "郵便番号が無効です。 ")]
+        [Display(Name = "郵便番号​", Prompt = "郵便番号*")]
+        public string PostalCode { get; set; }
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
         [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?!.*\s).{6,100}$", ErrorMessage = "より複雑なパスワードを入力してください。")]
@@ -56,6 +58,10 @@ namespace TMSIdentityServer.Web.ViewModels.Account
 
         public string ReturnUrl { get; set; }
 
-        public string BaseReturnUrl { get; set; }
+        public string BaseReturnUrl { get; set; } 
+        
+        [MustBeTrue(ErrorMessage = "会員規約への同意にチェックをお願いします。")]
+        [Display(Name = "会員規約への同意")]
+        public bool Agreement { get; set; }
     }
 }

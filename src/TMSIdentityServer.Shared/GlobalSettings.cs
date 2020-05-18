@@ -9,9 +9,7 @@ namespace TMSIdentityServer.Shared
         public static IList<CultureInfo> GetSupportedCultureList
             => new List<CultureInfo>
             {
-                new CultureInfo("ja"),//todo load this from app settings
-                new CultureInfo("en"),
-                new CultureInfo("zh")
+                new CultureInfo("ja")
             };
 
         public static CultureInfo DefaultCulture

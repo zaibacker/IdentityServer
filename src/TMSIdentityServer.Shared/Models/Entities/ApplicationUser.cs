@@ -6,7 +6,7 @@ namespace TMSIdentityServer.Shared.Models.Entities
 {
     public class ApplicationUser : IdentityUser
     {
-        public string Gender { get; set; }
+        public string PostalCode { get; set; }
 
         public string FirstName { get; set; }
 
@@ -33,7 +33,7 @@ namespace TMSIdentityServer.Shared.Models.Entities
             EmailConfirmed = false;
             PasswordHash = "Deleted";
             BirthDate = null;
-            Gender = "Deleted";
+            PostalCode = "Deleted";
             IsEnable = false;
         }
     }
