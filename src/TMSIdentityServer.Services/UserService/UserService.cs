@@ -183,7 +183,7 @@ namespace TMSIdentityServer.Services.UserService
             DateTime birthDate,
             string firstName,
             string lastName,
-            string gender)
+            string postalCode)
         {
             var isEmailAvailable = await _userRepertory.GetUserByEmail(email);
 
@@ -206,7 +206,7 @@ namespace TMSIdentityServer.Services.UserService
                 Email = email,
                 NormalizedEmail = email.ToUpper(),
                 BirthDate = birthDate,
-                Gender = gender,
+                PostalCode = postalCode,
                 FirstName = firstName,
                 LastName = lastName,
                 AcceptedTerms = true,
@@ -260,9 +260,9 @@ namespace TMSIdentityServer.Services.UserService
                 }
             }
 
-            if (string.IsNullOrEmpty(gender) == false)
+            if (string.IsNullOrEmpty(postalCode) == false)
             {
-                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.Gender, gender));
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(CustomJwtClaimTypes.PostalCode, postalCode));
 
                 if (addClaimResult.IsError)
                 {
@@ -509,12 +509,12 @@ namespace TMSIdentityServer.Services.UserService
                 return ServiceResultNoData.NotFound(getUserResult.ErrorMessage);
             }
 
-            if (string.IsNullOrEmpty(newInfosRequest.Gender) == false)
+            if (string.IsNullOrEmpty(newInfosRequest.PostalCode) == false)
             {
                 doUserNeedUpdate = true;
-                getUserResult.Entity.Gender = newInfosRequest.Gender;
+                getUserResult.Entity.PostalCode = newInfosRequest.PostalCode;
 
-                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity, new Claim(JwtClaimTypes.Gender, newInfosRequest.Gender));
+                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity, new Claim(CustomJwtClaimTypes.PostalCode, newInfosRequest.PostalCode));
 
                 if (claimUpdateResult.IsError)
                 {

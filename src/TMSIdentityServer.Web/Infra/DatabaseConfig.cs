@@ -11,7 +11,7 @@ namespace TMSIdentityServer.Web.Infra
             IConfiguration configuration)
         {
             // Config user database Database
-            services.AddDbContext<ApplicationDbContext>(options =>
+            services.AddDbContextPool<ApplicationDbContext>(options =>
                 options.UseSqlServer(configuration.GetConnectionString("UserDataBaseConnectionString"),
                     builder =>
                 {

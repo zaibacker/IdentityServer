@@ -12,7 +12,7 @@ namespace TMSIdentityServer.Services.ExternalLogin
     {
         Task<ServiceResultNoData> AddNewUserFromExternalProvider(string userName, string email, string firstName,
             string lastName, DateTime birthDate,
-            string gender, string provider, string providerUserId);
+            string postalCode, string provider, string providerUserId);
 
         Task<ServiceResult<ExternalLoginResultModel>> FindUserFromExternalProvider(AuthenticateResult result);
 

@@ -19,5 +19,7 @@
         public const string ResourceOwnerClient = "ressource_owner";
 
         public const string IsEnabled = "is_enabled";
+
+        public const string PostalCode = "postal_code";
     }
 }

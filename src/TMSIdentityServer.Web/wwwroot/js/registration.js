@@ -1,5 +1,5 @@
 ﻿$(document).ready(function () {
-    $('.input-group.date').daterangepicker({
+    $('.date').daterangepicker({
         singleDatePicker: true,
         showDropdowns: true,
         minYear: 1901,

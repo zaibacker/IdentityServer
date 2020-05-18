@@ -221,14 +221,15 @@ namespace TMSIdentityServer.Services.Test.UserService
             {
                 UserName = "user4",
                 Email = "user4@user4.net",
-                BirthDate = DateTime.UtcNow
+                BirthDate = DateTime.UtcNow,
+                PostalCode = "1234567"
             };
 
             var alreadyExistingUser = Users.First();
 
             //Act
             var validResult = await userService.RegisterNewUser(validUser.UserName, validUser.Email, 
-                "bewPas12", validUser.BirthDate.Value, null, null, validUser.Gender);
+                "bewPas12", validUser.BirthDate.Value, null, null, validUser.PostalCode);
 
             var alreadyExisting = await userService.RegisterNewUser(alreadyExistingUser.UserName, alreadyExistingUser.Email,
                 "bewPas12", new DateTime(), null, null, string.Empty);

@@ -161,7 +161,7 @@ namespace TMSIdentityServer.Web.Controller.External
                  claims.SingleOrDefault(c => c.Type == ClaimTypes.GivenName)?.Value,
                  claims.SingleOrDefault(c => c.Type == ClaimTypes.Surname)?.Value,
                  string.IsNullOrEmpty(birthdayString) == true ? new DateTime() : DateTime.Parse(birthdayString),
-                 claims.SingleOrDefault(c => c.Type == ClaimTypes.Gender)?.Value,
+                 claims.SingleOrDefault(c => c.Type == ClaimTypes.PostalCode)?.Value,
                  provider,
                  providerUserId);
 
