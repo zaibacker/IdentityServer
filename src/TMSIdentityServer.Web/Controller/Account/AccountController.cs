@@ -54,6 +54,7 @@ namespace TMSIdentityServer.Web.Controller.Account
             _detection = detection;
             _localizer = localizer;
             _accountModelBuilderService = accountModelBuilderService;
+            _interaction = interaction;
             _userService = userService;
             _emailService = emailService;
             _resetPasswordTemplateId = config.ResetPasswordTemplateId;
