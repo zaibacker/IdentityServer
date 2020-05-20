@@ -22,6 +22,7 @@ namespace TMSIdentityServer.Shared.Mapper
                 Claims = client.Claims,
                 RedirectUris = client.RedirectUris,
                 PostLogoutRedirectUris = client.PostLogoutRedirectUris,
+                AllowedCorsOrigins = client.AllowedCorsOrigins,
                 AllowedScopes = client.AllowedScopes
             };
         }
