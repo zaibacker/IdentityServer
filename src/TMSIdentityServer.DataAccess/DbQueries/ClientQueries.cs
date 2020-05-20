@@ -19,6 +19,7 @@ namespace TMSIdentityServer.DataAccess.DbQueries
             => clients.Include(x => x.AllowedGrantTypes)
                 .Include(x => x.RedirectUris)
                 .Include(x => x.PostLogoutRedirectUris)
+                .Include(x => x.AllowedCorsOrigins)
                 .Include(x => x.AllowedScopes)
                 .Include(x => x.Claims);
 

@@ -36,6 +36,9 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
         [JsonProperty("postLogoutRedirectUris")]
         public IEnumerable<string> PostLogoutRedirectUris { get; set; }
         
+        [JsonProperty("originCorUrl")]
+        public IEnumerable<string> AllowedCorsOrigins { get; set; }
+        
         [JsonIgnore]
         public IEnumerable<Claim> Claims { get; set; }
     }
