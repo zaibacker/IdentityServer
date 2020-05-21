@@ -34,7 +34,7 @@ namespace TMSIdentityServer.Web.SeedingFiles.SeedingValues
             {
                 JwtClaimTypes.PreferredUserName,
                 JwtClaimTypes.Role,
-                JwtClaimTypes.BirthDate,
+                JwtClaimTypes.PhoneNumber,
                 JwtClaimTypes.FamilyName,
                 JwtClaimTypes.GivenName,
                 CustomJwtClaimTypes.PostalCode,

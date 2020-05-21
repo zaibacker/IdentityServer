@@ -198,6 +198,7 @@ namespace TMSIdentityServer.Web.Controller.Account
             return View(registerViewModel);
         }
 
+        //todo remove birthday and add phone number
         /// <summary>
         /// Registering a new user
         /// </summary>
