@@ -15,5 +15,14 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
 
         [JsonProperty("confirmedEmail")]
         public bool ConfirmedEmail { get; set; }
+
+        [JsonProperty("firstName")]
+        public string FirstName { get; set; }
+
+        [JsonProperty("lastName")]
+        public string LastName { get; set; }
+
+        [JsonProperty("pokePayStoreId")]
+        public string StoreId { get; set; }
     }
 }

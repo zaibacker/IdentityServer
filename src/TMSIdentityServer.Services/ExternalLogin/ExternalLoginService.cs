@@ -167,7 +167,7 @@ namespace TMSIdentityServer.Services.ExternalLogin
                 return ServiceResultNoData.Error(userCreateResult.ErrorMessage);
             }
 
-            var roleResult = await _userRepertory.AddUserToRole(user, ConstantValues.CustomerAccount);
+            var roleResult = await _userRepertory.AddUserToRole(user, SystemRoles.CustomerAccount);
 
             if (roleResult.IsError)
             {

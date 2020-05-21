@@ -145,10 +145,10 @@ namespace TMSIdentityServer.Web.Controller.Roles
 
             foreach (var user in userList.Data)
             {
-                if (user.UserName == ConstantValues.SuperAdminAccount)
+                if (user.UserName == SystemRoles.SuperAdminAccount)
                     continue;
 
-                listUser.Add(UserSearchInfos.RoleManagementCreate(user.UserName, user.Id, user.Email, user.PhoneNumber));
+                listUser.Add(UserSearchInfos.RoleManagementCreate(user.UserName, user.Id, user.Email));
             }
 
             listUser = listUser.OrderBy(x => x.UserName).ToList();

@@ -294,7 +294,7 @@ namespace TMSIdentityServer.DataAccess.Repositories
                 if (result.Succeeded)
                     return RepertoryResultNoData.Ok();
 
-                return RepertoryResultNoData.Error(result.Errors.FirstOrDefault()?.Description);
+                return RepertoryResultNoData.Conflict(result.Errors.FirstOrDefault()?.Description);
             }
             catch (Exception e)
             {
@@ -357,13 +357,56 @@ namespace TMSIdentityServer.DataAccess.Repositories
                     .AsNoTracking()
                     .ToListAsync(ct);
 
-                queryResult = queryResult.Where(x => x.UserRoles.Contains(ConstantValues.SuperAdminAccount) == false).ToList();
+                queryResult = queryResult.Where(x => x.UserRoles.Contains(SystemRoles.SuperAdminAccount) == false).ToList();
 
                 return RepertoryResult<IEnumerable<SearchUserResult>>.Ok(queryResult);
             }
             catch (Exception e)
             {
                 return RepertoryResult<IEnumerable<SearchUserResult>>.Error(e, e.Message);
+            }
+        }
+
+        public async Task<RepertoryResult<IEnumerable<ApplicationUser>>> GetAllStoreManagers()
+        {
+            try
+            {
+                //todo probably wanna move to this or this project
+                var getStoreManagerResult = await _userManager.GetUsersInRoleAsync(SystemRoles.StoreManager);
+
+                return RepertoryResult<IEnumerable<ApplicationUser>>.Ok(getStoreManagerResult);
+            }
+            catch (Exception e)
+            {
+                return RepertoryResult<IEnumerable<ApplicationUser>>.Error(e, e.Message);
+            }
+        }
+
+        public async Task<RepertoryResult<IEnumerable<ApplicationUser>>> GetAllEumoAdmin()
+        {
+            try
+            {
+                var getStoreManagerResult = await _userManager.GetUsersInRoleAsync(SystemRoles.AdminAccount);
+
+                return RepertoryResult<IEnumerable<ApplicationUser>>.Ok(getStoreManagerResult);
+            }
+            catch (Exception e)
+            {
+                return RepertoryResult<IEnumerable<ApplicationUser>>.Error(e, e.Message);
+            }
+        }
+
+        public async Task<RepertoryResult<IEnumerable<ApplicationUser>>> GetAllAppUser()
+        {
+            try
+            {
+                var getStoreManagerResult = await _userManager.GetUsersInRoleAsync(SystemRoles.CustomerAccount);
+
+                return RepertoryResult<IEnumerable<ApplicationUser>>.Ok(getStoreManagerResult);
+            }
+            catch (Exception e)
+            {
+                return RepertoryResult<IEnumerable<ApplicationUser>>.Error(e, e.Message);
             }
         }
 

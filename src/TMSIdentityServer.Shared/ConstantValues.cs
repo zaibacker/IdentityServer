@@ -13,11 +13,16 @@
         public const string OidConnectPostLogoutUrl = "/signout-callback-oidc";
 
         public const string IsRequiredField = "この項目は必須です";
+    }
 
+    public static class SystemRoles
+    {
         public const string SuperAdminAccount = "SuperAdmin";
 
         public const string AdminAccount = "Admin";
 
+        public const string StoreManager = "StoreManager";
+        
         public const string CustomerAccount = "Customer";
     }
 }

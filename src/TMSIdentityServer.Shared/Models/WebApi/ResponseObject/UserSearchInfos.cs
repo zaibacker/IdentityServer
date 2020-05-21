@@ -12,8 +12,11 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
         [JsonProperty("LogonName")]
         public string UserName { get; protected set; }
         
-        [JsonProperty("Phone")]
-        public string Phone { get; protected set; }
+        [JsonProperty("FirstName")]
+        public string FirstName { get; protected set; }
+
+        [JsonProperty("LastName")]
+        public string LastName { get; protected set; }
 
         [JsonProperty("Email")]
         public string Email { get; protected set; }
@@ -24,25 +27,38 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
         [JsonProperty("RegistrationDate")]
         public DateTime? RegistrationDate { get; protected set; }
 
-        public static UserSearchInfos Create(string internalUserId, string userName, string email, string phoneNumber, string role, DateTime? registrationDate)
+        [JsonProperty("StoreId")]
+        public string StoreId { get; protected set; }
+
+        public static UserSearchInfos Create(string internalUserId,
+            string userName,
+            string email,
+            string firstName,
+            string lastName,
+            string storeId,
+            string role,
+            DateTime? registrationDate)
         {
             return new UserSearchInfos
             {
                 Id = internalUserId,
-                UserName = userName, Email = email,
-                Phone = phoneNumber, UserRoles = role.Split(';'),
+                UserName = userName, 
+                Email = email,
+                FirstName = firstName,
+                LastName = lastName,
+                StoreId = storeId,
+                UserRoles = role.Split(';'),
                 RegistrationDate = registrationDate
             };
         }
 
-        public static UserSearchInfos RoleManagementCreate(string userName, string userId, string email, string phoneNumber)
+        public static UserSearchInfos RoleManagementCreate(string userName, string userId, string email)
         {
             return new UserSearchInfos
             {
                 UserName = userName,
                 Id = userId,
-                Email = email,
-                Phone = phoneNumber
+                Email = email
             };
         }
     }

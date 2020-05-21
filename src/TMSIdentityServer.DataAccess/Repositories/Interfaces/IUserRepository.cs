@@ -82,5 +82,8 @@ namespace TMSIdentityServer.DataAccess.Repositories.Interfaces
         Task<RepertoryResult<IdentityResult>> RemoveUserFromRoles(ApplicationUser user, IEnumerable<string> rolesToRemove);
 
         Task<RepertoryResult<IdentityResult>> AddUserToRoles(ApplicationUser user, IEnumerable<string> rolesWanted);
+        Task<RepertoryResult<IEnumerable<ApplicationUser>>> GetAllStoreManagers();
+        Task<RepertoryResult<IEnumerable<ApplicationUser>>> GetAllEumoAdmin();
+        Task<RepertoryResult<IEnumerable<ApplicationUser>>> GetAllAppUser();
     }
 }

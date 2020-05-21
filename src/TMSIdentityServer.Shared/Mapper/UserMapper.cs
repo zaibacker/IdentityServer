@@ -12,7 +12,10 @@ namespace TMSIdentityServer.Shared.Mapper
                 UserId = user.Id,
                 UserName = user.UserName,
                 Email = user.Email,
-                ConfirmedEmail = user.EmailConfirmed
+                ConfirmedEmail = user.EmailConfirmed,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                StoreId = user.StoreId
             };
         }
     }

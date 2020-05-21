@@ -92,7 +92,7 @@ namespace TMSIdentityServer.Web.Controller.SpecificUser
 
             foreach (var roleItem in roleList.Data)
             {
-                if (roleItem.Name != ConstantValues.SuperAdminAccount && roleItem.Name != ConstantValues.CustomerAccount)
+                if (roleItem.Name != SystemRoles.SuperAdminAccount && roleItem.Name != SystemRoles.CustomerAccount)
                     availableRoles.Add(new SelectListItem { Text = roleItem.Name, Value = roleItem.Name });
             }
 

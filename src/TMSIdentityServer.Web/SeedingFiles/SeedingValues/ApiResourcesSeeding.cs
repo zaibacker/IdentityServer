@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using IdentityModel;
 using IdentityServer4.Models;
+using TMSIdentityServer.Shared;
 
 namespace TMSIdentityServer.Web.SeedingFiles.SeedingValues
 {
@@ -13,21 +14,9 @@ namespace TMSIdentityServer.Web.SeedingFiles.SeedingValues
                 {
                     UserClaims = { JwtClaimTypes.Role }
                 },
-                new ApiResource("TmsPayment", "TmsPayment")
+                new ApiResource("EumoCmsApi", "EumoCmsApi")
                 {
-                    UserClaims = { JwtClaimTypes.Role }
-                },
-                new ApiResource("TmsQuickTicket", "TmsQuickTicket")
-                {
-                    UserClaims = { JwtClaimTypes.Role }
-                },
-                new ApiResource("TicketingApi", "TicketingApi")
-                {
-                    UserClaims = { JwtClaimTypes.Role }
-                },
-                new ApiResource("ReportAndStatisticsApi", "ReportAndStatisticsApi")
-                {
-                    UserClaims = { JwtClaimTypes.Role }
+                    UserClaims = { JwtClaimTypes.Role , CustomJwtClaimTypes.StoreId }
                 }
             };
     }

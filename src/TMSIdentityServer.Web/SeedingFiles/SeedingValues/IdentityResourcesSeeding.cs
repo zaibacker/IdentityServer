@@ -37,7 +37,8 @@ namespace TMSIdentityServer.Web.SeedingFiles.SeedingValues
                 JwtClaimTypes.BirthDate,
                 JwtClaimTypes.FamilyName,
                 JwtClaimTypes.GivenName,
-                CustomJwtClaimTypes.PostalCode
+                CustomJwtClaimTypes.PostalCode,
+                CustomJwtClaimTypes.StoreId
             };
     }
 }

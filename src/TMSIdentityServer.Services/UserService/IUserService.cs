@@ -81,5 +81,15 @@ namespace TMSIdentityServer.Services.UserService
         Task<ServiceResult<GetUserConfirmationEmailTokenResponse>> GetUserConfirmationEmailToken(string userId);
         Task<ServiceResult<GetUserResetPasswordTokenResponse>> GetUserResetPasswordToken(string userId);
         Task<ServiceResultNoData> SendResetPasswordEmail(string userName, string confirmationUrl);
+        Task<ServiceResult<UserInfos>> CreateAdminUserAsync(CreateAdminUserRequest request);
+        Task<ServiceResult<UserInfos>> CreateStoreManagerAsync(CreateStoreManagerRequest request);
+        Task<ServiceResultNoData> EnableStoreManager(string userId, string storeId);
+        Task<ServiceResultNoData> DisableStoreManager(string userId, string storeId);
+        Task<ServiceResult<PagedList<UserSearchInfos>>> GetAllStoreManagerByStoreId(int pageNumber, string storeId);
+        Task<ServiceResultNoData> ChangeStoreManagerInfos(string userId, string storeId, UpdateStoreManagerRequest newInfosRequest);
+        Task<ServiceResult<PagedList<UserSearchInfos>>> GetAllStoreManager(int pageNumber);
+        Task<ServiceResult<PagedList<UserSearchInfos>>> GetAllEumoAdmin(int pageNumber);
+        Task<ServiceResult<PagedList<UserSearchInfos>>> GetAllAppUser(int pageNumber);
+        Task<ServiceResultNoData> ChangeUserInfosForAdmin(string userId, AdminUpdateUserInfosRequest newInfosRequest);
     }
 }
