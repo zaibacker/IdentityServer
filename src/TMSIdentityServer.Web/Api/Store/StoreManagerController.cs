@@ -36,7 +36,7 @@ namespace TMSIdentityServer.Web.Api.Store
         {
             _logger.LogInformation("[Admin] StoreCreateNewStoreManager started");
 
-            var createStoreManagerResult = await _userService.CreateStoreManagerAsync(request);
+            var createStoreManagerResult = await _userService.CreateStoreManagerAsync(request, StoreId);
 
             if (createStoreManagerResult.IsError)
             {

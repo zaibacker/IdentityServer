@@ -213,7 +213,7 @@ namespace TMSIdentityServer.Web.Api.Admin
         [Route("create/manager")]
         [ProducesResponseType(typeof(UserInfos), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status409Conflict)]
-        public async Task<IActionResult> AdminCreateNewStoreManager(CreateStoreManagerRequest request)
+        public async Task<IActionResult> AdminCreateNewStoreManager(AdminCreateStoreManagerRequest request)
         {
             _logger.LogInformation("[Admin] AdminCreateNewStoreManager started");
 

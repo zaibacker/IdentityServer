@@ -1160,8 +1160,93 @@ namespace TMSIdentityServer.Services.UserService
 
             return ServiceResult<UserInfos>.Ok(UserMapper.Map(createdUser.Entity));
         }
-        
-        public async Task<ServiceResult<UserInfos>> CreateStoreManagerAsync(CreateStoreManagerRequest request)
+
+        public async Task<ServiceResult<UserInfos>> CreateStoreManagerAsync(CreateStoreManagerRequest request, string storeId)
+        {
+            var user = new ApplicationUser
+            {
+                UserName = request.UserName,
+                Email = request.Email,
+                FirstName = request.FirstName,
+                LastName = request.LastName,
+                StoreId = storeId,
+                IsEnable = true
+            };
+
+            var createUserResult = await _userRepertory.CreateNewUser(user, request.Password);
+
+            if (createUserResult.IsError)
+            {
+                _logger.LogError(
+                    $"RegisterSpecificUser, an error happened in CreateNewUser : [{createUserResult.ErrorMessage}]");
+                return ServiceResult<UserInfos>.Error(createUserResult.ErrorMessage);
+            }
+            else if (createUserResult.IsConflict)
+            {
+                _logger.LogTrace(
+                    $"RegisterSpecificUser, a conflict happened in CreateNewUser : [{createUserResult.ErrorMessage}], with userName [{request.UserName}] and email [{request.Email}]");
+                return ServiceResult<UserInfos>.Conflict(createUserResult.ErrorMessage);
+            }
+
+            var roleResult = await _userRepertory.AddUserToRole(user, SystemRoles.StoreManager);
+
+            if (string.IsNullOrEmpty(request.FirstName) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user,
+                    new Claim(JwtClaimTypes.GivenName, request.FirstName));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"CreateAdminUserAsync, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResult<UserInfos>.Error(addClaimResult.ErrorMessage);
+                }
+            }
+
+            if (string.IsNullOrEmpty(request.LastName) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user,
+                    new Claim(JwtClaimTypes.FamilyName, request.LastName));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"CreateAdminUserAsync, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResult<UserInfos>.Error(addClaimResult.ErrorMessage);
+                }
+            }
+
+            if (string.IsNullOrEmpty(storeId) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user,
+                    new Claim(CustomJwtClaimTypes.StoreId, storeId));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"CreateAdminUserAsync, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResult<UserInfos>.Error(addClaimResult.ErrorMessage);
+                }
+            }
+
+            if (roleResult.IsError)
+            {
+                _logger.LogError(
+                    $"CreateAdminUserAsync, an error happened in AddUserToRole : [{roleResult.ErrorMessage}]");
+                return ServiceResult<UserInfos>.Error(roleResult.ErrorMessage);
+            }
+
+            var createdUser = await _userRepertory.GetUserByEmail(request.Email);
+
+            if (createdUser.IsError)
+            {
+                _logger.LogError(
+                    $"CreateAdminUserAsync, an error happened in GetUserByEmail : [{roleResult.ErrorMessage}]");
+                return ServiceResult<UserInfos>.Error(createdUser.ErrorMessage);
+            }
+
+            return ServiceResult<UserInfos>.Ok(UserMapper.Map(createdUser.Entity));
+        }
+
+
+        public async Task<ServiceResult<UserInfos>> CreateStoreManagerAsync(AdminCreateStoreManagerRequest request)
         {
             var user = new ApplicationUser
             {
@@ -1244,6 +1329,7 @@ namespace TMSIdentityServer.Services.UserService
 
             return ServiceResult<UserInfos>.Ok(UserMapper.Map(createdUser.Entity));
         }
+
 
         public async Task<ServiceResultNoData> DisableUser(string userId)
         {

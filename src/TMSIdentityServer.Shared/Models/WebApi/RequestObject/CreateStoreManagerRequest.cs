@@ -18,11 +18,7 @@ namespace TMSIdentityServer.Shared.Models.WebApi.RequestObject
         [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?!.*\s).{6,100}$")]
         [Required]
         public string Password { get; set; }
-
-        [JsonProperty("pokePayStoreId")]
-        [Required]
-        public string StoreId { get; set; }
-
+        
         [JsonProperty("firstName")]
         public string FirstName { get; set; }
 
