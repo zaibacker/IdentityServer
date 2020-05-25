@@ -111,6 +111,9 @@ namespace TMSIdentityServer.Web.Infra
             if (path.Contains("/User/"))
                 return new[] { "User: " + ((Microsoft.AspNetCore.Mvc.Controllers.ControllerActionDescriptor)api.ActionDescriptor).ControllerName };
 
+            if (path.Contains("/Store/"))
+                return new[] { "Store: " + ((Microsoft.AspNetCore.Mvc.Controllers.ControllerActionDescriptor)api.ActionDescriptor).ControllerName };
+            
             // Default to the 'Public' group
             return new[] { "Public: " + ((Microsoft.AspNetCore.Mvc.Controllers.ControllerActionDescriptor)api.ActionDescriptor).ControllerName };
         }

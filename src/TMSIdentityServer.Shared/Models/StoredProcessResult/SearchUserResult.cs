@@ -20,6 +20,6 @@ namespace TMSIdentityServer.Shared.Models.StoredProcessResult
             => (!string.IsNullOrEmpty(Email) && Email.Contains(valueToCheckOn)
                || !string.IsNullOrEmpty(UserName) && UserName.Contains(valueToCheckOn)
                || !string.IsNullOrEmpty(PhoneNumber) && PhoneNumber.Contains(valueToCheckOn))
-               && !string.IsNullOrEmpty(UserRoles) && UserRoles.Contains(ConstantValues.SuperAdminAccount) == false;
+               && !string.IsNullOrEmpty(UserRoles) && UserRoles.Contains(SystemRoles.SuperAdminAccount) == false;
     }
 }

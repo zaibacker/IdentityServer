@@ -222,7 +222,7 @@ namespace TMSIdentityServer.Services.UserService
                 return ServiceResultNoData.Error(userCreateResult.ErrorMessage);
             }
 
-            var roleResult = await _userRepertory.AddUserToRole(user, ConstantValues.CustomerAccount);
+            var roleResult = await _userRepertory.AddUserToRole(user, SystemRoles.CustomerAccount);
 
             if (roleResult.IsError)
             {
@@ -365,22 +365,25 @@ namespace TMSIdentityServer.Services.UserService
 
             var listUser = new List<UserSearchInfos>();
 
+            //todo update stored procedure for first and last name
             if (authorizationWeight == AuthorizationWeight.SuperAdmin)
             {
                 listUser.AddRange(from user
                         in searchUsersResult.Entity
-                                  where user.UserName.Contains(ConstantValues.SuperAdminAccount) == false
+                                  where user.UserName.Contains(SystemRoles.SuperAdminAccount) == false
                                   select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
-                                      user.PhoneNumber, user.UserRoles, user.RegistrationDate));
+                                      string.Empty, string.Empty, string.Empty, 
+                                      user.UserRoles, user.RegistrationDate));
             }
             else
             {
                 listUser.AddRange(from user
                         in searchUsersResult.Entity
-                                  where user.UserRoles.Contains(ConstantValues.AdminAccount) == false &&
-                                        user.UserRoles.Contains(ConstantValues.SuperAdminAccount) == false
+                                  where user.UserRoles.Contains(SystemRoles.AdminAccount) == false &&
+                                        user.UserRoles.Contains(SystemRoles.SuperAdminAccount) == false
                                   select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
-                                      user.PhoneNumber, user.UserRoles, user.RegistrationDate));
+                                      string.Empty, string.Empty, string.Empty,
+                                      user.UserRoles, user.RegistrationDate));
             }
 
             listUser = listUser.OrderBy(x => x.UserName).ToList();
@@ -404,10 +407,105 @@ namespace TMSIdentityServer.Services.UserService
 
             var listUser = (from user
                     in getUsersListResult.Entity
-                            where user.UserRoles != ConstantValues.AdminAccount &&
-                                  user.UserRoles != ConstantValues.SuperAdminAccount
+                            where user.UserRoles != SystemRoles.AdminAccount &&
+                                  user.UserRoles != SystemRoles.SuperAdminAccount
                             select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
-                                user.PhoneNumber, user.UserRoles, user.RegistrationDate)).ToList();
+                                string.Empty, string.Empty, string.Empty,
+                                user.UserRoles, user.RegistrationDate)).ToList();
+
+            listUser = listUser.OrderBy(x => x.UserName).ToList();
+
+            var pagedList = PagedList<UserSearchInfos>.Create(listUser, pageNumber, ConstantValues.UserPerPage,
+                ConstantValues.UserPageUrl);
+
+            return ServiceResult<PagedList<UserSearchInfos>>.Ok(pagedList);
+        }
+
+        public async Task<ServiceResult<PagedList<UserSearchInfos>>> GetAllAppUser(int pageNumber)
+        {
+            var getStoreManagerListResult = await _userRepertory.GetAllAppUser();
+
+            if (getStoreManagerListResult.IsError)
+            {
+                _logger.LogError($"GetAllAppUser, an error happened : [{getStoreManagerListResult.ErrorMessage}]");
+                return ServiceResult<PagedList<UserSearchInfos>>.Error(getStoreManagerListResult.ErrorMessage);
+            }
+
+            var listUser = (from user
+                    in getStoreManagerListResult.Entity
+                select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
+                    user.FirstName, user.LastName, user.StoreId, SystemRoles.CustomerAccount, user.RegistrationDate)).ToList();
+
+            listUser = listUser.OrderBy(x => x.UserName).ToList();
+
+            var pagedList = PagedList<UserSearchInfos>.Create(listUser, pageNumber, ConstantValues.UserPerPage,
+                ConstantValues.UserPageUrl);
+
+            return ServiceResult<PagedList<UserSearchInfos>>.Ok(pagedList);
+        }
+
+        public async Task<ServiceResult<PagedList<UserSearchInfos>>> GetAllEumoAdmin(int pageNumber)
+        {
+            var getStoreManagerListResult = await _userRepertory.GetAllEumoAdmin();
+
+            if (getStoreManagerListResult.IsError)
+            {
+                _logger.LogError($"GetAllEumoAdmin, an error happened : [{getStoreManagerListResult.ErrorMessage}]");
+                return ServiceResult<PagedList<UserSearchInfos>>.Error(getStoreManagerListResult.ErrorMessage);
+            }
+
+            var listUser = (from user
+                    in getStoreManagerListResult.Entity
+                select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
+                    user.FirstName, user.LastName, user.StoreId, SystemRoles.AdminAccount, user.RegistrationDate)).ToList();
+
+            listUser = listUser.OrderBy(x => x.UserName).ToList();
+
+            var pagedList = PagedList<UserSearchInfos>.Create(listUser, pageNumber, ConstantValues.UserPerPage,
+                ConstantValues.UserPageUrl);
+
+            return ServiceResult<PagedList<UserSearchInfos>>.Ok(pagedList);
+        }
+        
+        public async Task<ServiceResult<PagedList<UserSearchInfos>>> GetAllStoreManager(int pageNumber)
+        {
+            var getStoreManagerListResult = await _userRepertory.GetAllStoreManagers();
+
+            if (getStoreManagerListResult.IsError)
+            {
+                _logger.LogError($"GetAllStoreManager, an error happened : [{getStoreManagerListResult.ErrorMessage}]");
+                return ServiceResult<PagedList<UserSearchInfos>>.Error(getStoreManagerListResult.ErrorMessage);
+            }
+
+            var listUser = (from user
+                    in getStoreManagerListResult.Entity
+                select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
+                    user.FirstName, user.LastName, user.StoreId, SystemRoles.StoreManager, user.RegistrationDate)).ToList();
+
+            listUser = listUser.OrderBy(x => x.UserName).ToList();
+
+            var pagedList = PagedList<UserSearchInfos>.Create(listUser, pageNumber, ConstantValues.UserPerPage,
+                ConstantValues.UserPageUrl);
+
+            return ServiceResult<PagedList<UserSearchInfos>>.Ok(pagedList);
+        }
+
+        public async Task<ServiceResult<PagedList<UserSearchInfos>>> GetAllStoreManagerByStoreId(int pageNumber,
+            string storeId)
+        {
+            var getStoreManagerListResult = await _userRepertory.GetAllStoreManagers();
+
+            if (getStoreManagerListResult.IsError)
+            {
+                _logger.LogError($"GetAllStoreManagerByStoreId, an error happened : [{getStoreManagerListResult.ErrorMessage}]");
+                return ServiceResult<PagedList<UserSearchInfos>>.Error(getStoreManagerListResult.ErrorMessage);
+            }
+
+            var listUser = (from user
+                    in getStoreManagerListResult.Entity
+                where user.StoreId == storeId
+                select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
+                    user.FirstName, user.LastName, user.StoreId, SystemRoles.StoreManager, user.RegistrationDate)).ToList();
 
             listUser = listUser.OrderBy(x => x.UserName).ToList();
 
@@ -490,11 +588,110 @@ namespace TMSIdentityServer.Services.UserService
             return ServiceResultNoData.FromRepositoryActionResult(emailChangeResult);
         }
 
-        public async Task<ServiceResultNoData> ChangeUserInfos(string userId, UpdateUserInfosRequest newInfosRequest)
+        public async Task<ServiceResultNoData> ChangeUserInfosForAdmin(string userId, AdminUpdateUserInfosRequest newInfosRequest)
         {
             var getUserResult = await _userRepertory.GetUserById(userId);
 
+            if (getUserResult.IsError)
+            {
+                _logger.LogError(
+                    $"ChangeUserInfosForAdmin, an error happened in GetUserById : [{getUserResult.ErrorMessage}], for userId : [{userId}]");
+                return ServiceResultNoData.Error(getUserResult.ErrorMessage);
+            }
+
+            if (getUserResult.IsNotFound)
+            {
+                _logger.LogWarning($"ChangeUserInfosForAdmin, the user with id : [{userId}] could not be found");
+                return ServiceResultNoData.NotFound(getUserResult.ErrorMessage);
+            }
+
             var doUserNeedUpdate = false;
+
+            if (string.IsNullOrEmpty(newInfosRequest.UserName) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.UserName = newInfosRequest.UserName;
+            }
+
+            if (string.IsNullOrEmpty(newInfosRequest.Email) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.Email = newInfosRequest.Email;
+                getUserResult.Entity.EmailConfirmed = false;
+            }
+
+            if (string.IsNullOrEmpty(newInfosRequest.Password) == false)
+            {
+                var getResetPasswordTokenResult = await GetResetPasswordCode(getUserResult.Entity);
+
+                if (getResetPasswordTokenResult.IsError)
+                {
+                    _logger.LogError($"ChangeUserInfosForAdmin, an error happened for the userId : [{userId}] : error message = [{getResetPasswordTokenResult.ErrorMessage}]");
+                    return ServiceResultNoData.Error(getResetPasswordTokenResult.ErrorMessage);
+                }
+
+                var resetPasswordResult = await ResetUserPassword(getUserResult.Entity,
+                    getResetPasswordTokenResult.Data,
+                    newInfosRequest.Password);
+
+                if (resetPasswordResult.IsError)
+                {
+                    _logger.LogError($"ChangeUserInfosForAdmin, an error happened when reseting password for the userId : [{userId}] : error message = [{resetPasswordResult.ErrorMessage}]");
+                    return ServiceResultNoData.Error(resetPasswordResult.ErrorMessage);
+                }
+            }
+
+            if (string.IsNullOrEmpty(newInfosRequest.FirstName) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.FirstName = newInfosRequest.FirstName;
+
+                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity,
+                    new Claim(JwtClaimTypes.GivenName, newInfosRequest.FirstName));
+
+                if (claimUpdateResult.IsError)
+                {
+                    _logger.LogError(
+                        $"ChangeUserInfosForAdmin, an error happened in AddOrUpdateClaimToUser : [{claimUpdateResult.ErrorMessage}], for userId : [{userId}]");
+                    return ServiceResultNoData.Error(claimUpdateResult.ErrorMessage);
+                }
+            }
+
+            if (string.IsNullOrEmpty(newInfosRequest.LastName) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.LastName = newInfosRequest.LastName;
+
+                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity,
+                    new Claim(JwtClaimTypes.FamilyName, newInfosRequest.LastName));
+
+                if (claimUpdateResult.IsError)
+                {
+                    _logger.LogError(
+                        $"ChangeUserInfosForAdmin, an error happened in AddOrUpdateClaimToUser : [{claimUpdateResult.ErrorMessage}], for userId : [{userId}]");
+                    return ServiceResultNoData.Error(claimUpdateResult.ErrorMessage);
+                }
+            }
+
+            if (doUserNeedUpdate == true)
+            {
+                var updateUser = await _userRepertory.UpdateUserAsync(getUserResult.Entity);
+
+                if (updateUser.IsError)
+                {
+                    _logger.LogError(
+                        $"ChangeUserInfosForAdmin, an error happened in UpdateUserAsync : [{updateUser.ErrorMessage}], for userId : [{userId}]");
+                    return ServiceResultNoData.Error(updateUser.ErrorMessage);
+                }
+            }
+
+            return ServiceResultNoData.Ok();
+        }
+
+
+        public async Task<ServiceResultNoData> ChangeUserInfos(string userId, UpdateUserInfosRequest newInfosRequest)
+        {
+            var getUserResult = await _userRepertory.GetUserById(userId);
 
             if (getUserResult.IsError)
             {
@@ -505,31 +702,48 @@ namespace TMSIdentityServer.Services.UserService
 
             if (getUserResult.IsNotFound)
             {
-                _logger.LogWarning($"UpdateUserInfosRequest, the user with id : [{userId}] could not be found");
+                _logger.LogWarning($"ChangeUserInfos, the user with id : [{userId}] could not be found");
                 return ServiceResultNoData.NotFound(getUserResult.ErrorMessage);
             }
 
-            if (string.IsNullOrEmpty(newInfosRequest.PostalCode) == false)
+            var doUserNeedUpdate = false;
+
+            if (string.IsNullOrEmpty(newInfosRequest.UserName) == false)
             {
                 doUserNeedUpdate = true;
-                getUserResult.Entity.PostalCode = newInfosRequest.PostalCode;
+                getUserResult.Entity.UserName = newInfosRequest.UserName;
+            }
 
-                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity, new Claim(CustomJwtClaimTypes.PostalCode, newInfosRequest.PostalCode));
+            if (string.IsNullOrEmpty(newInfosRequest.Email) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.Email = newInfosRequest.Email;
+                getUserResult.Entity.EmailConfirmed = false;
+            }
+
+            if (string.IsNullOrEmpty(newInfosRequest.FirstName) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.FirstName = newInfosRequest.FirstName;
+
+                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity,
+                    new Claim(JwtClaimTypes.GivenName, newInfosRequest.FirstName));
 
                 if (claimUpdateResult.IsError)
                 {
                     _logger.LogError(
-                        $"ChangeUserInfos, an error happened in AddOrUpdateClaimToUser : [{claimUpdateResult.ErrorMessage}], for userId : [{userId}]");
+                        $"ChangeStoreManagerInfos, an error happened in AddOrUpdateClaimToUser : [{claimUpdateResult.ErrorMessage}], for userId : [{userId}]");
                     return ServiceResultNoData.Error(claimUpdateResult.ErrorMessage);
                 }
             }
 
-            if (newInfosRequest.BirthDate != null)
+            if (string.IsNullOrEmpty(newInfosRequest.LastName) == false)
             {
                 doUserNeedUpdate = true;
-                getUserResult.Entity.BirthDate = newInfosRequest.BirthDate;
+                getUserResult.Entity.LastName = newInfosRequest.LastName;
 
-                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity, new Claim(JwtClaimTypes.BirthDate, newInfosRequest.BirthDate.ToString(), ClaimValueTypes.Date));
+                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity,
+                    new Claim(JwtClaimTypes.FamilyName, newInfosRequest.LastName));
 
                 if (claimUpdateResult.IsError)
                 {
@@ -551,7 +765,112 @@ namespace TMSIdentityServer.Services.UserService
                 }
             }
 
+            return ServiceResultNoData.Ok();
+        }
 
+        public async Task<ServiceResultNoData> ChangeStoreManagerInfos(string userId, string storeId, UpdateStoreManagerRequest newInfosRequest)
+        {
+            var getUserResult = await _userRepertory.GetUserById(userId);
+
+            if (getUserResult.IsError)
+            {
+                _logger.LogError(
+                    $"ChangeStoreManagerInfos, an error happened in GetUserById : [{getUserResult.ErrorMessage}], for userId : [{userId}]");
+                return ServiceResultNoData.Error(getUserResult.ErrorMessage);
+            }
+
+            if (getUserResult.IsNotFound)
+            {
+                _logger.LogWarning($"ChangeStoreManagerInfos, the user with id : [{userId}] could not be found");
+                return ServiceResultNoData.NotFound(getUserResult.ErrorMessage);
+            }
+
+            if (getUserResult.Entity.StoreId != storeId)
+            {
+                _logger.LogWarning($"ChangeStoreManagerInfos, the user StoreID : [{getUserResult.Entity.StoreId}] does not match the called storeId [{storeId}]");
+                return ServiceResultNoData.Conflict($"ChangeStoreManagerInfos, the user StoreID : [{getUserResult.Entity.StoreId}] does not match the called storeId [{storeId}]");
+            }
+
+            var doUserNeedUpdate = false;
+
+            if (string.IsNullOrEmpty(newInfosRequest.UserName) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.UserName = newInfosRequest.UserName;
+            }
+
+            if (string.IsNullOrEmpty(newInfosRequest.Email) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.Email = newInfosRequest.Email;
+                getUserResult.Entity.EmailConfirmed = false;
+            }
+            
+            if (string.IsNullOrEmpty(newInfosRequest.Password) == false)
+            {
+                var getResetPasswordTokenResult = await GetResetPasswordCode(getUserResult.Entity);
+
+                if (getResetPasswordTokenResult.IsError)
+                {
+                    _logger.LogError($"ChangeStoreManagerInfos, an error happened for the userId : [{userId}] : error message = [{getResetPasswordTokenResult.ErrorMessage}]");
+                    return ServiceResultNoData.Error(getResetPasswordTokenResult.ErrorMessage);
+                }
+
+                var resetPasswordResult = await ResetUserPassword(getUserResult.Entity,
+                    getResetPasswordTokenResult.Data,
+                    newInfosRequest.Password);
+
+                if (resetPasswordResult.IsError)
+                {
+                    _logger.LogError($"ChangeStoreManagerInfos, an error happened when reseting password for the userId : [{userId}] : error message = [{resetPasswordResult.ErrorMessage}]");
+                    return ServiceResultNoData.Error(resetPasswordResult.ErrorMessage);
+                }
+            }
+
+            if (string.IsNullOrEmpty(newInfosRequest.FirstName) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.FirstName = newInfosRequest.FirstName;
+
+                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity,
+                    new Claim(JwtClaimTypes.GivenName, newInfosRequest.FirstName));
+
+                if (claimUpdateResult.IsError)
+                {
+                    _logger.LogError(
+                        $"ChangeStoreManagerInfos, an error happened in AddOrUpdateClaimToUser : [{claimUpdateResult.ErrorMessage}], for userId : [{userId}]");
+                    return ServiceResultNoData.Error(claimUpdateResult.ErrorMessage);
+                }
+            }
+
+            if (string.IsNullOrEmpty(newInfosRequest.LastName) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.LastName = newInfosRequest.LastName;
+
+                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity,
+                    new Claim(JwtClaimTypes.FamilyName, newInfosRequest.LastName));
+
+                if (claimUpdateResult.IsError)
+                {
+                    _logger.LogError(
+                        $"ChangeStoreManagerInfos, an error happened in AddOrUpdateClaimToUser : [{claimUpdateResult.ErrorMessage}], for userId : [{userId}]");
+                    return ServiceResultNoData.Error(claimUpdateResult.ErrorMessage);
+                }
+            }
+
+            if (doUserNeedUpdate == true)
+            {
+                var updateUser = await _userRepertory.UpdateUserAsync(getUserResult.Entity);
+
+                if (updateUser.IsError)
+                {
+                    _logger.LogError(
+                        $"ChangeStoreManagerInfos, an error happened in UpdateUserAsync : [{updateUser.ErrorMessage}], for userId : [{userId}]");
+                    return ServiceResultNoData.Error(updateUser.ErrorMessage);
+                }
+            }
+            
             return ServiceResultNoData.Ok();
         }
 
@@ -734,6 +1053,12 @@ namespace TMSIdentityServer.Services.UserService
 
         public async Task<ServiceResult<UserInfos>> RegisterSpecificUser(string userName, string email, string password, string selectedRole)
         {
+            if (string.IsNullOrEmpty(selectedRole))
+            {
+                _logger.LogError("RegisterSpecificUser, an error happened selectedRole was null or empty");
+                return ServiceResult<UserInfos>.Error("RegisterSpecificUser, an error happened selectedRole was null or empty");
+            }
+
             var user = new ApplicationUser
             {
                 UserName = userName,
@@ -770,6 +1095,241 @@ namespace TMSIdentityServer.Services.UserService
 
             return ServiceResult<UserInfos>.Ok(UserMapper.Map(createdUser.Entity));
         }
+
+        public async Task<ServiceResult<UserInfos>> CreateAdminUserAsync(CreateAdminUserRequest request)
+        {
+            var user = new ApplicationUser
+            {
+                UserName = request.UserName,
+                Email = request.Email,
+                FirstName = request.FirstName,
+                LastName = request.LastName,
+                IsEnable = true
+            };
+
+            var createUserResult = await _userRepertory.CreateNewUser(user, request.Password);
+
+            if (createUserResult.IsError)
+            {
+                _logger.LogError(
+                    $"RegisterSpecificUser, an error happened in CreateNewUser : [{createUserResult.ErrorMessage}]");
+                return ServiceResult<UserInfos>.Error(createUserResult.ErrorMessage);
+            }
+
+            var roleResult = await _userRepertory.AddUserToRole(user, SystemRoles.AdminAccount);
+
+            if (string.IsNullOrEmpty(request.FirstName) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user,
+                    new Claim(JwtClaimTypes.GivenName, request.FirstName));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"CreateAdminUserAsync, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResult<UserInfos>.Error(addClaimResult.ErrorMessage);
+                }
+            }
+
+            if (string.IsNullOrEmpty(request.LastName) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user,
+                    new Claim(JwtClaimTypes.FamilyName, request.LastName));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"CreateAdminUserAsync, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResult<UserInfos>.Error(addClaimResult.ErrorMessage);
+                }
+            }
+
+            if (roleResult.IsError)
+            {
+                _logger.LogError(
+                    $"CreateAdminUserAsync, an error happened in AddUserToRole : [{roleResult.ErrorMessage}]");
+                return ServiceResult<UserInfos>.Error(roleResult.ErrorMessage);
+            }
+
+            var createdUser = await _userRepertory.GetUserByEmail(request.Email);
+
+            if (createdUser.IsError)
+            {
+                _logger.LogError(
+                    $"CreateAdminUserAsync, an error happened in GetUserByEmail : [{roleResult.ErrorMessage}]");
+                return ServiceResult<UserInfos>.Error(createdUser.ErrorMessage);
+            }
+
+            return ServiceResult<UserInfos>.Ok(UserMapper.Map(createdUser.Entity));
+        }
+
+        public async Task<ServiceResult<UserInfos>> CreateStoreManagerAsync(CreateStoreManagerRequest request, string storeId)
+        {
+            var user = new ApplicationUser
+            {
+                UserName = request.UserName,
+                Email = request.Email,
+                FirstName = request.FirstName,
+                LastName = request.LastName,
+                StoreId = storeId,
+                IsEnable = true
+            };
+
+            var createUserResult = await _userRepertory.CreateNewUser(user, request.Password);
+
+            if (createUserResult.IsError)
+            {
+                _logger.LogError(
+                    $"RegisterSpecificUser, an error happened in CreateNewUser : [{createUserResult.ErrorMessage}]");
+                return ServiceResult<UserInfos>.Error(createUserResult.ErrorMessage);
+            }
+            else if (createUserResult.IsConflict)
+            {
+                _logger.LogTrace(
+                    $"RegisterSpecificUser, a conflict happened in CreateNewUser : [{createUserResult.ErrorMessage}], with userName [{request.UserName}] and email [{request.Email}]");
+                return ServiceResult<UserInfos>.Conflict(createUserResult.ErrorMessage);
+            }
+
+            var roleResult = await _userRepertory.AddUserToRole(user, SystemRoles.StoreManager);
+
+            if (string.IsNullOrEmpty(request.FirstName) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user,
+                    new Claim(JwtClaimTypes.GivenName, request.FirstName));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"CreateAdminUserAsync, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResult<UserInfos>.Error(addClaimResult.ErrorMessage);
+                }
+            }
+
+            if (string.IsNullOrEmpty(request.LastName) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user,
+                    new Claim(JwtClaimTypes.FamilyName, request.LastName));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"CreateAdminUserAsync, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResult<UserInfos>.Error(addClaimResult.ErrorMessage);
+                }
+            }
+
+            if (string.IsNullOrEmpty(storeId) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user,
+                    new Claim(CustomJwtClaimTypes.StoreId, storeId));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"CreateAdminUserAsync, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResult<UserInfos>.Error(addClaimResult.ErrorMessage);
+                }
+            }
+
+            if (roleResult.IsError)
+            {
+                _logger.LogError(
+                    $"CreateAdminUserAsync, an error happened in AddUserToRole : [{roleResult.ErrorMessage}]");
+                return ServiceResult<UserInfos>.Error(roleResult.ErrorMessage);
+            }
+
+            var createdUser = await _userRepertory.GetUserByEmail(request.Email);
+
+            if (createdUser.IsError)
+            {
+                _logger.LogError(
+                    $"CreateAdminUserAsync, an error happened in GetUserByEmail : [{roleResult.ErrorMessage}]");
+                return ServiceResult<UserInfos>.Error(createdUser.ErrorMessage);
+            }
+
+            return ServiceResult<UserInfos>.Ok(UserMapper.Map(createdUser.Entity));
+        }
+
+
+        public async Task<ServiceResult<UserInfos>> CreateStoreManagerAsync(AdminCreateStoreManagerRequest request)
+        {
+            var user = new ApplicationUser
+            {
+                UserName = request.UserName,
+                Email = request.Email,
+                FirstName = request.FirstName,
+                LastName = request.LastName,
+                StoreId = request.StoreId,
+                IsEnable = true
+            };
+
+            var createUserResult = await _userRepertory.CreateNewUser(user, request.Password);
+
+            if (createUserResult.IsError)
+            {
+                _logger.LogError(
+                    $"RegisterSpecificUser, an error happened in CreateNewUser : [{createUserResult.ErrorMessage}]");
+                return ServiceResult<UserInfos>.Error(createUserResult.ErrorMessage);
+            }
+            else if (createUserResult.IsConflict)
+            {
+                _logger.LogTrace(
+                    $"RegisterSpecificUser, a conflict happened in CreateNewUser : [{createUserResult.ErrorMessage}], with userName [{request.UserName}] and email [{request.Email}]");
+                return ServiceResult<UserInfos>.Conflict(createUserResult.ErrorMessage);
+            }
+
+            var roleResult = await _userRepertory.AddUserToRole(user, SystemRoles.StoreManager);
+
+            if (string.IsNullOrEmpty(request.FirstName) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user,
+                    new Claim(JwtClaimTypes.GivenName, request.FirstName));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"CreateAdminUserAsync, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResult<UserInfos>.Error(addClaimResult.ErrorMessage);
+                }
+            }
+
+            if (string.IsNullOrEmpty(request.LastName) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user,
+                    new Claim(JwtClaimTypes.FamilyName, request.LastName));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"CreateAdminUserAsync, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResult<UserInfos>.Error(addClaimResult.ErrorMessage);
+                }
+            }
+
+            if (string.IsNullOrEmpty(request.StoreId) == false)
+            {
+                var addClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user,
+                    new Claim(CustomJwtClaimTypes.StoreId, request.StoreId));
+
+                if (addClaimResult.IsError)
+                {
+                    _logger.LogError($"CreateAdminUserAsync, an error happened in AddOrUpdateClaimToUser : [{addClaimResult.ErrorMessage}]");
+                    return ServiceResult<UserInfos>.Error(addClaimResult.ErrorMessage);
+                }
+            }
+
+            if (roleResult.IsError)
+            {
+                _logger.LogError(
+                    $"CreateAdminUserAsync, an error happened in AddUserToRole : [{roleResult.ErrorMessage}]");
+                return ServiceResult<UserInfos>.Error(roleResult.ErrorMessage);
+            }
+
+            var createdUser = await _userRepertory.GetUserByEmail(request.Email);
+
+            if (createdUser.IsError)
+            {
+                _logger.LogError(
+                    $"CreateAdminUserAsync, an error happened in GetUserByEmail : [{roleResult.ErrorMessage}]");
+                return ServiceResult<UserInfos>.Error(createdUser.ErrorMessage);
+            }
+
+            return ServiceResult<UserInfos>.Ok(UserMapper.Map(createdUser.Entity));
+        }
+
 
         public async Task<ServiceResultNoData> DisableUser(string userId)
         {
@@ -810,6 +1370,86 @@ namespace TMSIdentityServer.Services.UserService
         }
 
         public async Task<ServiceResultNoData> EnableUser(string userId)
+        {
+            var getUserResult = await _userRepertory.GetUserById(userId);
+
+            if (getUserResult.IsError)
+            {
+                _logger.LogError(
+                    $"EnableUser, an error happened in GetUserById : [{getUserResult.ErrorMessage}], for userId : [{userId}]");
+                return ServiceResultNoData.Error(getUserResult.ErrorMessage);
+            }
+
+            if (getUserResult.IsNotFound)
+            {
+                _logger.LogWarning($"EnableUser, no user found for the user id : [{userId}]");
+                return ServiceResultNoData.NotFound(getUserResult.ErrorMessage);
+            }
+
+            var lockOutResult = await _userRepertory.EnableUserAsync(getUserResult.Entity);
+
+            if (lockOutResult.IsError)
+            {
+                _logger.LogError($"EnableUser, an error happened in EnableUserAsync : [{lockOutResult.ErrorMessage}]");
+                return ServiceResultNoData.Error(lockOutResult.ErrorMessage);
+            }
+
+            var enableUserResult = await _userRepertory.SetUserAsEnabledAsync(getUserResult.Entity);
+
+            if (enableUserResult.IsError)
+            {
+                _logger.LogError(
+                    $"EnableUser, an error happened in SetUserAsEnabledAsync : [{lockOutResult.ErrorMessage}]");
+                return ServiceResultNoData.Error(lockOutResult.ErrorMessage);
+            }
+
+            return ServiceResultNoData.Ok();
+        }
+
+        public async Task<ServiceResultNoData> DisableStoreManager(string userId, string storeId)
+        {
+            var getUserResult = await _userRepertory.GetUserById(userId);
+
+            if (getUserResult.IsError)
+            {
+                _logger.LogError(
+                    $"DisableStoreManager, an error happened in GetUserById : [{getUserResult.ErrorMessage}], for userId : [{userId}]");
+                return ServiceResultNoData.Error(getUserResult.ErrorMessage);
+            }
+
+            if (getUserResult.IsNotFound)
+            {
+                _logger.LogWarning($"DisableStoreManager, no user found for the user id : [{userId}]");
+                return ServiceResultNoData.NotFound(getUserResult.ErrorMessage);
+            }
+
+            if (getUserResult.Entity.StoreId != storeId)
+            {
+                _logger.LogWarning($"DisableStoreManager, the user store id is not matching : [{storeId}]");
+                return ServiceResultNoData.Conflict($"the user store id is not matching : [{storeId}]");
+            }
+
+            var lockOutResult = await _userRepertory.DisableUserAsync(getUserResult.Entity);
+
+            if (lockOutResult.IsError)
+            {
+                _logger.LogError($"DisableStoreManager, an error happened in DisableUserAsync : [{lockOutResult.ErrorMessage}]");
+                return ServiceResultNoData.Error(lockOutResult.ErrorMessage);
+            }
+
+            var disableUserResult = await _userRepertory.SetUserAsDisabledAsync(getUserResult.Entity);
+
+            if (disableUserResult.IsError)
+            {
+                _logger.LogError(
+                    $"DisableUser, an error happened in SetUserAsDisabledAsync : [{disableUserResult.ErrorMessage}]");
+                return ServiceResultNoData.Error(lockOutResult.ErrorMessage);
+            }
+
+            return ServiceResultNoData.Ok();
+        }
+
+        public async Task<ServiceResultNoData> EnableStoreManager(string userId, string storeId)
         {
             var getUserResult = await _userRepertory.GetUserById(userId);
 

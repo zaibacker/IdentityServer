@@ -21,5 +21,7 @@
         public const string IsEnabled = "is_enabled";
 
         public const string PostalCode = "postal_code";
+
+        public const string StoreId = "store_id";
     }
 }

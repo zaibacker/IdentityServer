@@ -182,11 +182,12 @@ namespace TMSIdentityServer.Web.Api.Admin
         /// <param name="userInfoRequest"></param>
         /// <returns></returns>
         [HttpPatch]
-        [Route("Infos/{userId}")]
+        [Route("{userId}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
-        public async Task<IActionResult> AdminChangeUserDetails([FromRoute]string userId, [FromBody] UpdateUserInfosRequest userInfoRequest)
+        public async Task<IActionResult> AdminChangeUserDetails([FromRoute]string userId,
+            [FromBody] AdminUpdateUserInfosRequest userInfoRequest)
         {
             _logger.LogInformation($"[Users] trying to change user info for user : [{userId}]");
 
@@ -196,7 +197,7 @@ namespace TMSIdentityServer.Web.Api.Admin
                 return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "No new infos are passed, please give at least 1 new value to update"));
             }
 
-            var updateUserResult = await _userService.ChangeUserInfos(userId, userInfoRequest);
+            var updateUserResult = await _userService.ChangeUserInfosForAdmin(userId, userInfoRequest);
 
             if (updateUserResult.IsError)
             {

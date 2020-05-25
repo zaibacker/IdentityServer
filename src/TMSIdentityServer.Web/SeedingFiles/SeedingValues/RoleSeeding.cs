@@ -8,10 +8,6 @@ namespace TMSIdentityServer.Web.SeedingFiles.SeedingValues
         public static IEnumerable<IdentityRole> SeedingList
             => new List<IdentityRole>
             {
-                new IdentityRole("AdminPg")
-                {
-                    NormalizedName = "AdminPg".ToUpper()
-                },
                 new IdentityRole("Admin")
                 {
                     NormalizedName = "Admin".ToUpper()
@@ -23,6 +19,10 @@ namespace TMSIdentityServer.Web.SeedingFiles.SeedingValues
                 new IdentityRole("SuperAdmin")
                 {
                     NormalizedName = "SuperAdmin".ToUpper()
+                },
+                new IdentityRole("StoreManager")
+                {
+                    NormalizedName = "StoreManager".ToUpper()
                 }
             };
     }

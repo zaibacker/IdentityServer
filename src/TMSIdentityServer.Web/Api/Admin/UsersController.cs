@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -13,6 +14,7 @@ using TMSIdentityServer.Shared.Models.WebApi.ResponseObject;
 
 namespace TMSIdentityServer.Web.Api.Admin
 {
+    [AllowAnonymous]
     [Route("api/v{version:apiVersion}/Admin/Users")]
     public class UsersController : AdminApiControllerBase
     {
@@ -91,31 +93,142 @@ namespace TMSIdentityServer.Web.Api.Admin
             else
                 return Ok(getAllUsersResult.Data);
         }
-
+        
         /// <summary>
-        /// Create new user
+        /// Get all App Users
         /// </summary>
-        /// <param name="createUserRequest"></param>
+        /// <param name="pageNumber"></param>
         /// <returns></returns>
-        [HttpPost]
-        [Route("create")]
-        [ProducesResponseType(typeof(PagedList<UserSearchInfos>), StatusCodes.Status201Created)]
+        [HttpGet]
+        [Route("AppUser/List")]
+        [ProducesResponseType(typeof(PagedList<UserSearchInfos>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
-        public async Task<IActionResult> AdminCreateNewUser(CreateUserRequest createUserRequest)
+        public async Task<IActionResult> GetAllAppUsers(int pageNumber = 1)
         {
-            _logger.LogInformation("[Admin] GetAllUsers started");
-            
-            var getAllUsersResult = await _userService.RegisterSpecificUser(createUserRequest.UserName,
-                createUserRequest.Email,
-                createUserRequest.Password,
-                createUserRequest.SelectedRole);
+            _logger.LogInformation("[Admin] GetAllAppUsers started");
+
+            if (pageNumber <= 0)
+            {
+                _logger.LogWarning($"GetAllAppUsers, called with an negative or 0 page number [{pageNumber}]");
+                return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "SearchUsers, called with an empty or null searchValue parameter"));
+            }
+
+            var getAllUsersResult = await _userService.GetAllAppUser(pageNumber);
 
             if (getAllUsersResult.IsError)
             {
                 throw new ApplicationException(getAllUsersResult.ErrorMessage);
             }
             else
-                return CreatedAtAction("GetUserInfosAsync", "UserInfos", new { version = "1", userId = getAllUsersResult.Data.UserId }, getAllUsersResult.Data);
+                return Ok(getAllUsersResult.Data);
+        }
+
+        /// <summary>
+        /// Get all Eumo Admin
+        /// </summary>
+        /// <param name="pageNumber"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("Eumo/List")]
+        [ProducesResponseType(typeof(PagedList<UserSearchInfos>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        public async Task<IActionResult> GetAllEumoAdmin(int pageNumber = 1)
+        {
+            _logger.LogInformation("[Admin] GetAllEumoAdmin started");
+
+            if (pageNumber <= 0)
+            {
+                _logger.LogWarning($"GetAllUsers, called with an negative or 0 page number [{pageNumber}]");
+                return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "SearchUsers, called with an empty or null searchValue parameter"));
+            }
+
+            var getAllUsersResult = await _userService.GetAllEumoAdmin(pageNumber);
+
+            if (getAllUsersResult.IsError)
+            {
+                throw new ApplicationException(getAllUsersResult.ErrorMessage);
+            }
+            else
+                return Ok(getAllUsersResult.Data);
+        }
+
+        /// <summary>
+        /// Get all Store Manager
+        /// </summary>
+        /// <param name="pageNumber"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("StoreManager/List")]
+        [ProducesResponseType(typeof(PagedList<UserSearchInfos>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        public async Task<IActionResult> GetAllStoreManager(int pageNumber = 1)
+        {
+            _logger.LogInformation("[Admin] GetAllStoreManager started");
+
+            if (pageNumber <= 0)
+            {
+                _logger.LogWarning($"GetAllStoreManager, called with an negative or 0 page number [{pageNumber}]");
+                return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "SearchUsers, called with an empty or null searchValue parameter"));
+            }
+
+            var getAllUsersResult = await _userService.GetAllStoreManager(pageNumber);
+
+            if (getAllUsersResult.IsError)
+            {
+                throw new ApplicationException(getAllUsersResult.ErrorMessage);
+            }
+            else
+                return Ok(getAllUsersResult.Data);
+        }
+
+        /// <summary>
+        /// Create new Eumo Admin Account
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("create")]
+        [ProducesResponseType(typeof(UserInfos), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        public async Task<IActionResult> AdminCreateNewAdminUser(CreateAdminUserRequest request)
+        {
+            _logger.LogInformation("[Admin] AdminCreateNewAdminUser started");
+            
+            var createAdminUserResult = await _userService.CreateAdminUserAsync(request);
+
+            if (createAdminUserResult.IsError)
+            {
+                throw new ApplicationException(createAdminUserResult.ErrorMessage);
+            }
+            else
+                return CreatedAtAction("GetUserInfosAsync", "UserInfos", new { version = "1", userId = createAdminUserResult.Data.UserId }, createAdminUserResult.Data);
+        }
+
+        /// <summary>
+        /// Create a new Store Manager Account
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("create/manager")]
+        [ProducesResponseType(typeof(UserInfos), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status409Conflict)]
+        public async Task<IActionResult> AdminCreateNewStoreManager(AdminCreateStoreManagerRequest request)
+        {
+            _logger.LogInformation("[Admin] AdminCreateNewStoreManager started");
+
+            var createStoreManagerResult = await _userService.CreateStoreManagerAsync(request);
+
+            if (createStoreManagerResult.IsError)
+            {
+                throw new ApplicationException(createStoreManagerResult.ErrorMessage);
+            }
+            else if (createStoreManagerResult.IsConflict)
+            {
+                return Conflict(new ApiCallErrorResponse(StatusCodes.Status409Conflict, createStoreManagerResult.ErrorMessage));
+            }
+            else
+                return CreatedAtAction("GetUserInfosAsync", "UserInfos", new { version = "1", userId = createStoreManagerResult.Data.UserId }, createStoreManagerResult.Data);
         }
     }
 }

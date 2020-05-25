@@ -12,6 +12,8 @@ namespace TMSIdentityServer.Shared.Models.Entities
 
         public string LastName { get; set; }
 
+        public string StoreId { get; set; }
+
         public DateTime? BirthDate { get; set; }
         
         public DateTime RegistrationDate { get; set; }
@@ -34,6 +36,7 @@ namespace TMSIdentityServer.Shared.Models.Entities
             PasswordHash = "Deleted";
             BirthDate = null;
             PostalCode = "Deleted";
+            StoreId = "Deleted";
             IsEnable = false;
         }
     }

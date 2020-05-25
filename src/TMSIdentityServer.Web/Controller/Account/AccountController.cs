@@ -27,7 +27,6 @@ namespace TMSIdentityServer.Web.Controller.Account
     public class AccountController : WebControllerBase<AccountController>
     {
         private readonly IAccountModelBuilderService _accountModelBuilderService;
-        private readonly IIdentityServerInteractionService _interaction;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly string _resetPasswordTemplateId;
         private readonly string _confirmEmailTemplateId;
@@ -54,7 +53,6 @@ namespace TMSIdentityServer.Web.Controller.Account
             _detection = detection;
             _localizer = localizer;
             _accountModelBuilderService = accountModelBuilderService;
-            _interaction = interaction;
             _userService = userService;
             _emailService = emailService;
             _resetPasswordTemplateId = config.ResetPasswordTemplateId;
@@ -200,6 +198,7 @@ namespace TMSIdentityServer.Web.Controller.Account
             return View(registerViewModel);
         }
 
+        //todo remove birthday and add phone number
         /// <summary>
         /// Registering a new user
         /// </summary>

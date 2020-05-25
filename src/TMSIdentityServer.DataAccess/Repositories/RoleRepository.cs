@@ -30,7 +30,7 @@ namespace TMSIdentityServer.DataAccess.Repositories
             {
                 var roleList = await _roleManager.Roles.ToListAsync(ct);
 
-                return RepertoryResult<IEnumerable<IdentityRole>>.Ok(roleList.Where(r => r.Name != ConstantValues.SuperAdminAccount));
+                return RepertoryResult<IEnumerable<IdentityRole>>.Ok(roleList.Where(r => r.Name != SystemRoles.SuperAdminAccount));
             }
             catch (Exception e)
             {

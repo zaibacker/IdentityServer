@@ -68,6 +68,8 @@ namespace TMSIdentityServer.DataAccess.ResultModel
 
         public bool IsNotFound => Status == RepertoryActionResult.NotFound;
 
+        public bool IsConflict => Status == RepertoryActionResult.Conflict;
+
         private Exception Exception { get; }
 
         private string _errorMessage;
@@ -98,7 +100,9 @@ namespace TMSIdentityServer.DataAccess.ResultModel
             ErrorMessage = errorMessage;
             Status = status;
         }
-        
+        internal static RepertoryResultNoData Conflict(string errorMessage)
+            => new RepertoryResultNoData(errorMessage, RepertoryActionResult.Conflict);
+
         internal static RepertoryResultNoData NotFound(string errorMessage)
             => new RepertoryResultNoData(errorMessage, RepertoryActionResult.NotFound);
         

@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 
 namespace TMSIdentityServer.Shared.Models.WebApi.RequestObject
 {
-    public class CreateUserRequest
+    public class CreateAdminUserRequest
     {
         [JsonProperty("userName")]
         [Required]
@@ -15,11 +15,14 @@ namespace TMSIdentityServer.Shared.Models.WebApi.RequestObject
         public string Email { get; set; }
         
         [JsonProperty("password")]
+        [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?!.*\s).{6,100}$")]
         [Required]
         public string Password { get; set; }
 
-        [JsonProperty("selectedRole")]
-        [Required]
-        public string SelectedRole { get; set; }
+        [JsonProperty("firstName")]
+        public string FirstName { get; set; }
+
+        [JsonProperty("lastName")]
+        public string LastName { get; set; }
     }
 }

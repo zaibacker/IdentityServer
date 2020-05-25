@@ -4,6 +4,7 @@
     {
         Ok,
         NotFound,
-        Error
+        Error,
+        Conflict
     }
 }
