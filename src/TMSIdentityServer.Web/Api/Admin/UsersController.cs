@@ -14,7 +14,6 @@ using TMSIdentityServer.Shared.Models.WebApi.ResponseObject;
 
 namespace TMSIdentityServer.Web.Api.Admin
 {
-    [AllowAnonymous]
     [Route("api/v{version:apiVersion}/Admin/Users")]
     public class UsersController : AdminApiControllerBase
     {
