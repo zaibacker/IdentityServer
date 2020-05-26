@@ -34,10 +34,8 @@
     </div>
     <br />
     <div class="text-center">
-        <div class="input-group date">
-            <input id="birthday" type="text" asp-for="Birthday" class="input-TextBox" />
-        </div><br />
-        <span asp-validation-for="Birthday" class="text-danger"></span>
+        <input asp-for="PhoneNumber" class="input-TextBox" /><br />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
     </div>
     <br />
     <div class="text-center">
@@ -71,13 +69,4 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
-    <script asp-add-nonce="true">
-        var startBirthday = '@Model.Birthday.ToString("r")';
-    </script>
-    <environment include="Development">
-        <script asp-add-nonce="true" src="~/js/registration.js"></script>
-    </environment>
-    <environment exclude="Development">
-        <script asp-add-nonce="true" src="~/js/registration.min.js"></script>
-    </environment>
 }

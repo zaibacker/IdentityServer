@@ -191,8 +191,7 @@ namespace TMSIdentityServer.Web.Controller.Account
             var registerViewModel = new RegisterViewModel
             {
                 ReturnUrl = returnUrl,
-                BaseReturnUrl = await GetBaseReturnUrl(returnUrl),
-                Birthday = new DateTime(1901, 01, 01)
+                BaseReturnUrl = await GetBaseReturnUrl(returnUrl)
             };
 
             return View(registerViewModel);
@@ -212,9 +211,9 @@ namespace TMSIdentityServer.Web.Controller.Account
             if (ModelState.IsValid)
             {
                 var newUserResult = await _userService.RegisterNewUser(model.Username, model.Email,
-                                                                       model.Password, model.Birthday,
+                                                                       model.Password,
                                                                        model.FirstName, model.LastName,
-                                                                       model.PostalCode);
+                                                                       model.PostalCode, model.PhoneNumber);
                 if (newUserResult.IsOk)
                 {
                     var userLogin = await _userService.GetUserByName(model.Username);

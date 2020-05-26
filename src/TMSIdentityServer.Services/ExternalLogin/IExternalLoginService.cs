@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authentication;
@@ -11,7 +10,8 @@ namespace TMSIdentityServer.Services.ExternalLogin
     public interface IExternalLoginService
     {
         Task<ServiceResultNoData> AddNewUserFromExternalProvider(string userName, string email, string firstName,
-            string lastName, DateTime birthDate,
+            string lastName,
+            string phoneNumber,
             string postalCode, string provider, string providerUserId);
 
         Task<ServiceResult<ExternalLoginResultModel>> FindUserFromExternalProvider(AuthenticateResult result);

@@ -153,14 +153,12 @@ namespace TMSIdentityServer.Web.Controller.External
 
         private async Task<IActionResult> RegisterNewUserFromExternal(ApplicationUser user, IList<Claim> claims, string provider, string providerUserId, string returnUrl)
         {
-            var birthdayString = claims.SingleOrDefault(c => c.Type == ClaimTypes.DateOfBirth)?.Value;
-
             var newUserResult = await _externalLoginService.AddNewUserFromExternalProvider(
                  user.UserName,
                  user.Email,
                  claims.SingleOrDefault(c => c.Type == ClaimTypes.GivenName)?.Value,
                  claims.SingleOrDefault(c => c.Type == ClaimTypes.Surname)?.Value,
-                 string.IsNullOrEmpty(birthdayString) == true ? new DateTime() : DateTime.Parse(birthdayString),
+                 claims.SingleOrDefault(c => c.Type == ClaimTypes.HomePhone)?.Value ?? claims.SingleOrDefault(c => c.Type == ClaimTypes.MobilePhone)?.Value,
                  claims.SingleOrDefault(c => c.Type == ClaimTypes.PostalCode)?.Value,
                  provider,
                  providerUserId);

@@ -37,6 +37,8 @@ namespace TMSIdentityServer.Web.SeedingFiles.SeedingValues
                 JwtClaimTypes.PhoneNumber,
                 JwtClaimTypes.FamilyName,
                 JwtClaimTypes.GivenName,
+                JwtClaimTypes.Email,
+                JwtClaimTypes.EmailVerified,
                 CustomJwtClaimTypes.PostalCode,
                 CustomJwtClaimTypes.StoreId
             };

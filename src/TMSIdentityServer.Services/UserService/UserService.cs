@@ -180,10 +180,10 @@ namespace TMSIdentityServer.Services.UserService
 
         public async Task<ServiceResultNoData> RegisterNewUser(string userName, string email,
             string password,
-            DateTime birthDate,
             string firstName,
             string lastName,
-            string postalCode)
+            string postalCode,
+            string phoneNumber)
         {
             var isEmailAvailable = await _userRepertory.GetUserByEmail(email);
 
@@ -205,10 +205,10 @@ namespace TMSIdentityServer.Services.UserService
                 NormalizedUserName = userName.ToUpper(),
                 Email = email,
                 NormalizedEmail = email.ToUpper(),
-                BirthDate = birthDate,
                 PostalCode = postalCode,
                 FirstName = firstName,
                 LastName = lastName,
+                PhoneNumber = phoneNumber,
                 AcceptedTerms = true,
                 IsEnable = true
             };
@@ -228,14 +228,6 @@ namespace TMSIdentityServer.Services.UserService
             {
                 _logger.LogError($"RegisterNewUser, an error happened in AddUserToRole : [{roleResult.ErrorMessage}]");
                 return ServiceResultNoData.Error(roleResult.ErrorMessage);
-            }
-
-            var addBirthDateClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.BirthDate, birthDate.ToString(CultureInfo.InvariantCulture), ClaimValueTypes.Date));
-
-            if (addBirthDateClaimResult.IsError)
-            {
-                _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addBirthDateClaimResult.ErrorMessage}]");
-                return ServiceResultNoData.Error(addBirthDateClaimResult.ErrorMessage);
             }
 
             if (string.IsNullOrEmpty(firstName) == false)
@@ -620,6 +612,12 @@ namespace TMSIdentityServer.Services.UserService
                 getUserResult.Entity.EmailConfirmed = false;
             }
 
+            if (string.IsNullOrEmpty(newInfosRequest.PhoneNumber) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.PhoneNumber = newInfosRequest.PhoneNumber;
+            }
+
             if (string.IsNullOrEmpty(newInfosRequest.Password) == false)
             {
                 var getResetPasswordTokenResult = await GetResetPasswordCode(getUserResult.Entity);
@@ -714,11 +712,10 @@ namespace TMSIdentityServer.Services.UserService
                 getUserResult.Entity.UserName = newInfosRequest.UserName;
             }
 
-            if (string.IsNullOrEmpty(newInfosRequest.Email) == false)
+            if (string.IsNullOrEmpty(newInfosRequest.PhoneNumber) == false)
             {
                 doUserNeedUpdate = true;
-                getUserResult.Entity.Email = newInfosRequest.Email;
-                getUserResult.Entity.EmailConfirmed = false;
+                getUserResult.Entity.PhoneNumber = newInfosRequest.PhoneNumber;
             }
 
             if (string.IsNullOrEmpty(newInfosRequest.FirstName) == false)
