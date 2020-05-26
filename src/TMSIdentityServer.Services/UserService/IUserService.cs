@@ -31,8 +31,8 @@ namespace TMSIdentityServer.Services.UserService
 
         Task<ServiceResult<string>> GetResetPasswordCode(ApplicationUser user);
 
-        Task<ServiceResultNoData> RegisterNewUser(string userName, string email, string password, DateTime birthDate,
-            string firstName, string lastName, string gender);
+        Task<ServiceResultNoData> RegisterNewUser(string userName, string email, string password,
+            string firstName, string lastName, string postalCode, string phoneNumber);
 
         Task<ServiceResult<EmailQueryResponse>> GetUserEmailListByUserIds(GetUserEmailListRequest getUserList);
 

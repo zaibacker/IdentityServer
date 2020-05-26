@@ -229,13 +229,13 @@ namespace TMSIdentityServer.Services.Test.UserService
 
             //Act
             var validResult = await userService.RegisterNewUser(validUser.UserName, validUser.Email, 
-                "bewPas12", validUser.BirthDate.Value, null, null, validUser.PostalCode);
+                "bewPas12", null, null, validUser.PostalCode, "000000000");
 
             var alreadyExisting = await userService.RegisterNewUser(alreadyExistingUser.UserName, alreadyExistingUser.Email,
-                "bewPas12", new DateTime(), null, null, string.Empty);
+                "bewPas12", null, null, string.Empty, "000000000");
 
             var nullUserResult = await userService.RegisterNewUser(null, null,
-                null, new DateTime(), null, null, null);
+                null, null, null, null, "000000000");
 
             // Assert
             validResult.IsOk.ShouldBe(true);

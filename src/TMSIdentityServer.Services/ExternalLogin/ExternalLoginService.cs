@@ -89,12 +89,12 @@ namespace TMSIdentityServer.Services.ExternalLogin
             string email,
             string firstName,
             string lastName,
-            DateTime birthDate,
+            string phoneNumber,
             string postalCode,
             string provider,
             string providerUserId)
         {
-            var newUserResult = await RegisterNewUser(userName, email, firstName, lastName, birthDate, postalCode);
+            var newUserResult = await RegisterNewUser(userName, email, firstName, lastName, postalCode, phoneNumber);
 
             if (newUserResult.IsError)
                 return ServiceResultNoData.Error(newUserResult.ErrorMessage);
@@ -141,8 +141,8 @@ namespace TMSIdentityServer.Services.ExternalLogin
             string email,
             string firstName,
             string lastName,
-            DateTime birthDate,
-            string postalCode)
+            string postalCode,
+            string phoneNumber)
         {
             var user = new ApplicationUser
             {
@@ -150,10 +150,10 @@ namespace TMSIdentityServer.Services.ExternalLogin
                 NormalizedUserName = userName.ToUpper(),
                 Email = email,
                 NormalizedEmail = email.ToUpper(),
-                BirthDate = birthDate,
                 PostalCode = postalCode,
                 FirstName = firstName,
                 LastName = lastName,
+                PhoneNumber = phoneNumber,
                 AcceptedTerms = true,
                 IsEnable = true
             };
@@ -173,14 +173,6 @@ namespace TMSIdentityServer.Services.ExternalLogin
             {
                 _logger.LogError($"RegisterNewUser, an error happened in AddUserToRole : [{roleResult.ErrorMessage}]");
                 return ServiceResultNoData.Error(roleResult.ErrorMessage);
-            }
-
-            var addBirthDateClaimResult = await _userRepertory.AddOrUpdateClaimToUser(user, new Claim(JwtClaimTypes.BirthDate, birthDate.ToString(CultureInfo.InvariantCulture), ClaimValueTypes.Date));
-
-            if (addBirthDateClaimResult.IsError)
-            {
-                _logger.LogError($"RegisterNewUser, an error happened in AddOrUpdateClaimToUser : [{addBirthDateClaimResult.ErrorMessage}]");
-                return ServiceResultNoData.Error(addBirthDateClaimResult.ErrorMessage);
             }
 
             if (string.IsNullOrEmpty(firstName) == false)

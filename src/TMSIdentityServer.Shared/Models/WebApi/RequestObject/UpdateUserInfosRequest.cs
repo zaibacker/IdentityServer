@@ -1,5 +1,4 @@
-﻿using System;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Reflection;
 using Newtonsoft.Json;
@@ -10,16 +9,15 @@ namespace TMSIdentityServer.Shared.Models.WebApi.RequestObject
     {
         [JsonProperty("userName")]
         public string UserName { get; set; }
-
-        [JsonProperty("email")]
-        [EmailAddress]
-        public string Email { get; set; }
         
         [JsonProperty("firstName")]
         public string FirstName { get; set; }
 
         [JsonProperty("lastName")]
         public string LastName { get; set; }
+
+        [JsonProperty("phoneNumber")]
+        public string PhoneNumber { get; set; }
 
         public bool HasAllPropertiesEmpty()
         {
