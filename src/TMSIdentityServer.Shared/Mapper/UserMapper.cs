@@ -18,5 +18,14 @@ namespace TMSIdentityServer.Shared.Mapper
                 StoreId = user.StoreId
             };
         }
+
+        public static UserNameAndIdResponse MapLookUp(ApplicationUser user)
+        {
+            return new UserNameAndIdResponse
+            {
+                UserId = user.Id,
+                UserName = user.UserName
+            };
+        }
     }
 }

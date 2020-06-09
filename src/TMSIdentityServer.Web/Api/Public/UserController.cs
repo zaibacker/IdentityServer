@@ -1,5 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
+using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -204,6 +209,41 @@ namespace TMSIdentityServer.Web.Api.Public
             }
             else
                 return NoContent();
+        }
+
+        /// <summary>
+        /// Get userName by user Id list
+        /// </summary>
+        /// <param name="userIds"></param>
+        /// <param name="ct"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("UserNames")]
+        [ProducesResponseType(typeof(List<UserNameAndIdResponse>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        public async Task<IActionResult> GetUsersForUserIdListAsync([FromBody][Required][NotNull] List<string> userIds,
+            CancellationToken ct)
+        {
+            _logger.LogInformation("[Users] getting list of users by user id list");
+
+            if (userIds == null || userIds.Count < 1)
+            {
+                _logger.LogWarning("GetUsersForUserIdListAsync, the list userId was null or empty");
+                return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "Cannot send an empty list"));
+            }
+
+            var getUserListResult = await _userService.GetUsersForUserIdList(userIds, ct);
+
+            if (getUserListResult.IsError)
+            {
+                throw new ApplicationException(getUserListResult.ErrorMessage);
+            }
+            else if (getUserListResult.IsNotFound)
+            {
+                return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, "No Users Found for the provided list of ids"));
+            }
+            else
+                return Ok(getUserListResult.Data);
         }
 
 #if DEBUG
