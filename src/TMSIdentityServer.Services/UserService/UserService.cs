@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Security.Claims;
+using System.Security.Policy;
 using System.Threading;
 using System.Threading.Tasks;
 using IdentityModel;
@@ -1703,6 +1704,31 @@ namespace TMSIdentityServer.Services.UserService
             return ServiceResult<GetUserResetPasswordTokenResponse>.Ok(
                 GetUserResetPasswordTokenResponse.GetObject(getUserResult.Data.UserName,
                     getResetPasswordTokenResult.Data));
+        }
+
+        public async Task<ServiceResult<IReadOnlyList<UserNameAndIdResponse>>> GetUsersForUserIdList(List<string> userIds, CancellationToken ct)
+        {
+            if (userIds == null || userIds.Count == 0)
+            {
+                _logger.LogWarning("GetUsersForUserIdList tried to start with an empty or null list");
+                return ServiceResult<IReadOnlyList<UserNameAndIdResponse>>.Conflict("GetUsersForUserIdList tried to start with an empty or null list");
+            }
+
+            var userForListResult = await _userRepertory.GetUsersForUserIdList(userIds, ct);
+
+            if (userForListResult.IsError)
+            {
+                _logger.LogError(
+                    $"GetUsersForUserIdList, an error happened error message = [{userForListResult.ErrorMessage}]");
+                return ServiceResult<IReadOnlyList<UserNameAndIdResponse>>.Error(userForListResult.ErrorMessage);
+            }
+            else if (userForListResult.IsNotFound)
+            {
+                _logger.LogWarning($"GetUsersForUserIdList, a not found happened with message : [{userForListResult.ErrorMessage}]");
+                return ServiceResult<IReadOnlyList<UserNameAndIdResponse>>.NotFound($"GetUsersForUserIdList, a not found happened with message : [{userForListResult.ErrorMessage}]");
+            }
+
+            return ServiceResult<IReadOnlyList<UserNameAndIdResponse>>.Ok(userForListResult.Entity.Select(UserMapper.MapLookUp).ToList());
         }
     }
 }

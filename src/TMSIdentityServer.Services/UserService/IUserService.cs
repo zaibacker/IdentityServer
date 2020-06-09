@@ -92,5 +92,6 @@ namespace TMSIdentityServer.Services.UserService
         Task<ServiceResultNoData> ChangeUserInfosForAdmin(string userId, AdminUpdateUserInfosRequest newInfosRequest);
         Task<ServiceResult<UserInfos>> CreateStoreManagerAsync(AdminCreateStoreManagerRequest request);
         Task<ServiceResult<UserInfos>> CreateStoreManagerAsync(CreateStoreManagerRequest request, string storeId);
+        Task<ServiceResult<IReadOnlyList<UserNameAndIdResponse>>> GetUsersForUserIdList(List<string> userIds, CancellationToken ct);
     }
 }

@@ -726,5 +726,25 @@ namespace TMSIdentityServer.DataAccess.Repositories
                 return RepertoryResultNoData.Error(e, e.Message);
             }
         }
+
+        public async Task<RepertoryResult<IList<ApplicationUser>>> GetUsersForUserIdList(List<string> userIds,
+            CancellationToken ct)
+        {
+            try
+            {
+                var getUserListByIds = await _context.Users
+                    .Where(u => userIds.Contains(u.Id))
+                    .ToListAsync(ct);
+
+                if(getUserListByIds.Count == 0)
+                    return RepertoryResult<IList<ApplicationUser>>.NotFound("GetUsersForUserIdList, no user found for ids");
+
+                return RepertoryResult<IList<ApplicationUser>>.Ok(getUserListByIds);
+            }
+            catch (Exception e)
+            {
+                return RepertoryResult<IList<ApplicationUser>>.Error(e, e.Message);
+            }
+        }
     }
 }
