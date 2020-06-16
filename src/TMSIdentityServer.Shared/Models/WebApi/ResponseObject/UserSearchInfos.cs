@@ -36,6 +36,9 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
         [JsonProperty("StoreId")]
         public string StoreId { get; protected set; }
 
+        [JsonProperty("PhoneNumber")]
+        public string PhoneNumber { get; protected set; }
+
         public static UserSearchInfos Create(string internalUserId,
             string userName,
             string email,
@@ -45,6 +48,7 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
             string role,
             string postalCode,
             bool   isEnable,
+            string phoneNumber,
             DateTime? registrationDate)
         {
             return new UserSearchInfos
@@ -58,7 +62,8 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
                 UserRoles = role.Split(';'),
                 RegistrationDate = registrationDate,
                 PostalCode = postalCode,
-                IsEnable = isEnable
+                IsEnable = isEnable,
+                PhoneNumber = phoneNumber
             };
         }
 
