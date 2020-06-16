@@ -34,8 +34,8 @@ namespace TMSIdentityServer.Services.EmailService
             var emailInfo = new EmailInfo
             {
                 // Response mail address this is fixed.
-                FromEmail = "support@sun-a.com",
-                FromName = "株式会社三栄",
+                FromEmail = "currency@eumo.co.jp",
+                FromName = "共感コミュニティ通貨eumo (ë)",
 
                 // End user's mail
                 ToEmail = userEmail,
@@ -47,8 +47,7 @@ namespace TMSIdentityServer.Services.EmailService
                 TemplateData = new Dictionary<string, string>
                 {
                     { "userName", userName },
-                    { "passwordResetUrl", callBackUrl },
-                    { "appPhone", "TEL：045-227-8855（10：00～18：00）" }
+                    { "passwordResetUrl", callBackUrl }
                 }
             };
 

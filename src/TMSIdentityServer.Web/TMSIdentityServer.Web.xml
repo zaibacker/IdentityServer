@@ -160,6 +160,41 @@
             <param name="pageNumber"></param>
             <returns></returns>
         </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UsersController.GetAllAppUsers(System.Int32)">
+            <summary>
+            Get all App Users
+            </summary>
+            <param name="pageNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UsersController.GetAllEumoAdmin(System.Int32)">
+            <summary>
+            Get all Eumo Admin
+            </summary>
+            <param name="pageNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UsersController.GetAllStoreManager(System.Int32)">
+            <summary>
+            Get all Store Manager
+            </summary>
+            <param name="pageNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UsersController.AdminCreateNewAdminUser(TMSIdentityServer.Shared.Models.WebApi.RequestObject.CreateAdminUserRequest)">
+            <summary>
+            Create new Eumo Admin Account
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UsersController.AdminCreateNewStoreManager(TMSIdentityServer.Shared.Models.WebApi.RequestObject.AdminCreateStoreManagerRequest)">
+            <summary>
+            Create a new Store Manager Account
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
         <member name="M:TMSIdentityServer.Web.Api.Admin.UserUpdateController.CleanUserInfos(System.String)">
             <summary>
             Remove all user info in Db except userId
@@ -197,7 +232,7 @@
             <param name="rolesToRemoveUserFrom">Roles to remove the user from</param>
             <returns></returns>
         </member>
-        <member name="M:TMSIdentityServer.Web.Api.Admin.UserUpdateController.AdminChangeUserDetails(System.String,TMSIdentityServer.Shared.Models.WebApi.RequestObject.UpdateUserInfosRequest)">
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UserUpdateController.AdminChangeUserDetails(System.String,TMSIdentityServer.Shared.Models.WebApi.RequestObject.AdminUpdateUserInfosRequest)">
             <summary>
             Update User info from Admin Portal
             </summary>
@@ -253,10 +288,61 @@
             <param name="userInfoRequest"></param>
             <returns></returns>
         </member>
+        <member name="M:TMSIdentityServer.Web.Api.Public.UserController.GetUsersForUserIdListAsync(System.Collections.Generic.List{System.String},System.Threading.CancellationToken)">
+            <summary>
+            Get userName by user Id list
+            </summary>
+            <param name="userIds"></param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
         <member name="M:TMSIdentityServer.Web.Api.Public.UserController.BrewCoffee">
             <summary>
             test if you can brew coffee with a tea pot
             </summary>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Store.StoreManagerController.StoreCreateNewStoreManager(TMSIdentityServer.Shared.Models.WebApi.RequestObject.CreateStoreManagerRequest)">
+            <summary>
+            Create a new Store Manager Account
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Store.StoreManagerController.GetAllStoreManagers(System.Int32)">
+            <summary>
+            Get list of store managers
+            </summary>
+            <param name="pageNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Store.StoreManagerController.StoreChangeStoreManagerDetails(System.String,TMSIdentityServer.Shared.Models.WebApi.RequestObject.UpdateStoreManagerRequest)">
+            <summary>
+            Update StoreManager Infos
+            </summary>
+            <param name="userId"></param>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Store.StoreManagerController.StoreDisableUser(System.String)">
+            <summary>
+             Disable Store manager user
+            </summary>
+            <param name="userId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Store.StoreManagerController.StoreEnableUser(System.String)">
+            <summary>
+            Enable Store manager user
+            </summary>
+            <param name="userId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Store.StoreManagerController.GetUserInfosAsync(System.String)">
+            <summary>
+            Get user info by userId
+            </summary>
+            <param name="userId"></param>
             <returns></returns>
         </member>
         <member name="M:TMSIdentityServer.Web.Controller.Account.AccountController.Login(System.String)">
@@ -297,11 +383,6 @@
         <member name="M:TMSIdentityServer.Web.Controller.External.ExternalController.Callback">
             <summary>
             Post processing of external authentication
-            </summary>
-        </member>
-        <member name="M:TMSIdentityServer.Web.Controller.External.ExternalController.RegisterAdditionalInfos(TMSIdentityServer.Shared.Models.Entities.ApplicationUser,System.Collections.Generic.IList{System.Security.Claims.Claim},System.String,System.String,System.String)">
-            <summary>
-             display the register view
             </summary>
         </member>
         <member name="T:TMSIdentityServer.Web.Controller.Grants.GrantsController">

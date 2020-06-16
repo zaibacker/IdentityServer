@@ -222,6 +222,8 @@ namespace TMSIdentityServer.DataAccess.Migrations
 					                              ,customer.UserName
 					                              ,customer.PhoneNumber
 					                              ,customer.Email
+                                                  ,customer.PostalCode
+                                                  ,customer.IsEnable
 					                             ,STUFF((SELECT ';' + Name 
 							                              FROM [dbo].[AspNetRoles]
 							                              left join(select RoleId, UserId

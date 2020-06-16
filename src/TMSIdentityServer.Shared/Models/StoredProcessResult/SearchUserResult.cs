@@ -14,11 +14,16 @@ namespace TMSIdentityServer.Shared.Models.StoredProcessResult
 
         public string UserRoles { get; set; }
 
+        public string PostalCode { get; set; }
+
+        public bool IsEnable { get; set; }
+
         public DateTime? RegistrationDate { get; set; }
 
         public bool DoContains(string valueToCheckOn)
             => (!string.IsNullOrEmpty(Email) && Email.Contains(valueToCheckOn)
                || !string.IsNullOrEmpty(UserName) && UserName.Contains(valueToCheckOn)
+               || !string.IsNullOrEmpty(PostalCode) && PostalCode.Contains(valueToCheckOn)
                || !string.IsNullOrEmpty(PhoneNumber) && PhoneNumber.Contains(valueToCheckOn))
                && !string.IsNullOrEmpty(UserRoles) && UserRoles.Contains(SystemRoles.SuperAdminAccount) == false;
     }

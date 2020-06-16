@@ -336,7 +336,11 @@ namespace TMSIdentityServer.Services.UserService
                 UserId = getUserResult.Entity.Id,
                 UserName = getUserResult.Entity.UserName,
                 Email = getUserResult.Entity.Email,
-                ConfirmedEmail = getUserResult.Entity.EmailConfirmed
+                ConfirmedEmail = getUserResult.Entity.EmailConfirmed,
+                RegistrationDate = getUserResult.Entity.RegistrationDate,
+                IsEnable = getUserResult.Entity.IsEnable,
+                PostalCode = getUserResult.Entity.PostalCode,
+                PhoneNumber = getUserResult.Entity.PhoneNumber
             };
             
             return ServiceResult<UserInfos>.Ok(userInfos);
@@ -366,7 +370,7 @@ namespace TMSIdentityServer.Services.UserService
                                   where user.UserName.Contains(SystemRoles.SuperAdminAccount) == false
                                   select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
                                       string.Empty, string.Empty, string.Empty, 
-                                      user.UserRoles, user.RegistrationDate));
+                                      user.UserRoles, user.PostalCode, user.IsEnable, user.RegistrationDate));
             }
             else
             {
@@ -376,7 +380,7 @@ namespace TMSIdentityServer.Services.UserService
                                         user.UserRoles.Contains(SystemRoles.SuperAdminAccount) == false
                                   select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
                                       string.Empty, string.Empty, string.Empty,
-                                      user.UserRoles, user.RegistrationDate));
+                                      user.UserRoles, user.PostalCode, user.IsEnable, user.RegistrationDate));
             }
 
             listUser = listUser.OrderBy(x => x.UserName).ToList();
@@ -404,7 +408,7 @@ namespace TMSIdentityServer.Services.UserService
                                   user.UserRoles != SystemRoles.SuperAdminAccount
                             select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
                                 string.Empty, string.Empty, string.Empty,
-                                user.UserRoles, user.RegistrationDate)).ToList();
+                                user.UserRoles, user.PostalCode, user.IsEnable, user.RegistrationDate)).ToList();
 
             listUser = listUser.OrderBy(x => x.UserName).ToList();
 
@@ -427,7 +431,7 @@ namespace TMSIdentityServer.Services.UserService
             var listUser = (from user
                     in getStoreManagerListResult.Entity
                 select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
-                    user.FirstName, user.LastName, user.StoreId, SystemRoles.CustomerAccount, user.RegistrationDate)).ToList();
+                    user.FirstName, user.LastName, user.StoreId, SystemRoles.CustomerAccount, user.PostalCode, user.IsEnable, user.RegistrationDate)).ToList();
 
             listUser = listUser.OrderBy(x => x.UserName).ToList();
 
@@ -450,7 +454,7 @@ namespace TMSIdentityServer.Services.UserService
             var listUser = (from user
                     in getStoreManagerListResult.Entity
                 select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
-                    user.FirstName, user.LastName, user.StoreId, SystemRoles.AdminAccount, user.RegistrationDate)).ToList();
+                    user.FirstName, user.LastName, user.StoreId, SystemRoles.AdminAccount, user.PostalCode, user.IsEnable, user.RegistrationDate)).ToList();
 
             listUser = listUser.OrderBy(x => x.UserName).ToList();
 
@@ -473,7 +477,7 @@ namespace TMSIdentityServer.Services.UserService
             var listUser = (from user
                     in getStoreManagerListResult.Entity
                 select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
-                    user.FirstName, user.LastName, user.StoreId, SystemRoles.StoreManager, user.RegistrationDate)).ToList();
+                    user.FirstName, user.LastName, user.StoreId, SystemRoles.StoreManager, user.PostalCode, user.IsEnable, user.RegistrationDate)).ToList();
 
             listUser = listUser.OrderBy(x => x.UserName).ToList();
 
@@ -498,7 +502,7 @@ namespace TMSIdentityServer.Services.UserService
                     in getStoreManagerListResult.Entity
                 where user.StoreId == storeId
                 select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
-                    user.FirstName, user.LastName, user.StoreId, SystemRoles.StoreManager, user.RegistrationDate)).ToList();
+                    user.FirstName, user.LastName, user.StoreId, SystemRoles.StoreManager, user.PostalCode, user.IsEnable, user.RegistrationDate)).ToList();
 
             listUser = listUser.OrderBy(x => x.UserName).ToList();
 
