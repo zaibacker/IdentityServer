@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using System;
 
 namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
 {
@@ -24,5 +25,17 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
 
         [JsonProperty("pokePayStoreId")]
         public string StoreId { get; set; }
+
+        [JsonProperty("postalCode")]
+        public string PostalCode { get; set; }
+
+        [JsonProperty("phoneNumber")]
+        public string PhoneNumber { get; set; }
+
+        [JsonProperty("registrationDate")]
+        public DateTime RegistrationDate { get; set; }
+
+        [JsonProperty("isEnable")]
+        public bool IsEnable { get; set; }
     }
 }

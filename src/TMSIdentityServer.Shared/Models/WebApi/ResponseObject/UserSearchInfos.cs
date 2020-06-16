@@ -21,6 +21,12 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
         [JsonProperty("Email")]
         public string Email { get; protected set; }
 
+        [JsonProperty("PostalCode")]
+        public string PostalCode { get; protected set; }
+
+        [JsonProperty("IsEnable")]
+        public bool IsEnable { get; protected set; }
+
         [JsonProperty("Role")]
         public IEnumerable<string> UserRoles { get; protected set; }
 
@@ -37,6 +43,8 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
             string lastName,
             string storeId,
             string role,
+            string postalCode,
+            bool   isEnable,
             DateTime? registrationDate)
         {
             return new UserSearchInfos
@@ -48,7 +56,9 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
                 LastName = lastName,
                 StoreId = storeId,
                 UserRoles = role.Split(';'),
-                RegistrationDate = registrationDate
+                RegistrationDate = registrationDate,
+                PostalCode = postalCode,
+                IsEnable = isEnable
             };
         }
 
