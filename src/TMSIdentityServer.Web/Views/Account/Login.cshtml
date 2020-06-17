@@ -8,21 +8,23 @@
     ViewBag.redirect = Model.BaseReturnUrl;
     await Html.RenderPartialAsync("_ValidationSummary");
 }
-    <div class="col-10 marginAuto">
+    <div class="col-10 mr-auto ml-auto">
 
-        <h2 class="text-center">@Localizer["Title"]</h2>
-        <br />
-        <div class="text-center">
+        <div class="col-sm-12 col-md-6 mr-auto ml-auto mb-4 mt-5">
+            <img src="/eumo_logo.svg" class="img-fluid" alt="Responsive image">
+        </div>
+        <h5 class="text-center">共感コミュニティ通貨eumo</h5>
+        <h2 class="text-center mt-5 mb-3">@Localizer["Title"]</h2>
+        <div class="text-center d-none">
             <a class="btn btn-social btn-facebook"
                asp-controller="External"
                asp-action="Challenge"
                asp-route-provider="Facebook"
                asp-route-returnUrl="@Model.ReturnUrl">
-                <span class="fa fa-facebook "></span> Sign in with FaceBook
+                <span class="fa fa-facebook"></span>Login with Facebook
             </a>
         </div>
-        
-        <br />
+
         <form asp-route="Login" asp-antiforgery="true">
             <input type="hidden" asp-for="ReturnUrl" />
 

@@ -6,22 +6,18 @@
     resize: none;
 }
 
-body {
-}
+.return-login
+{
+    margin-top:2rem;
+    margin-left:2rem;
 
-.backGroundedBody {
-    background-image: url(/BackGroundImage.jpg);
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
 }
-
-.backGroundedRegisterBody {
-    background-image: url(/BackGroundImage.jpg);
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-color: white;
-    background-position-y: bottom;
+.logo-size {
+    max-width: 300px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top:4rem;
 }
 
 .backGroundedContainer {
