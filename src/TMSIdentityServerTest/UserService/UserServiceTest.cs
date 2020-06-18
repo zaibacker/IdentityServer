@@ -572,7 +572,6 @@ namespace TMSIdentityServer.Services.Test.UserService
 
             // Assert
             validResult.IsOk.ShouldBe(true);
-            validResult.Data.UserName.ShouldBe(newEmail);
             validResult.Data.Code.ShouldNotBeNull();
 
             alreadyInUserEmailResult.IsOk.ShouldBe(false);
