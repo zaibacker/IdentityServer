@@ -236,7 +236,6 @@ namespace TMSIdentityServer.DataAccess.Repositories
                 var updateUser = await _userManager.FindByEmailAsync(newEmail);
 
                 updateUser.EmailConfirmed = false;
-                updateUser.UserName = newEmail;
 
                 var emailNotConfirmedResult = await _userManager.UpdateAsync(updateUser);
 
