@@ -44,7 +44,7 @@ namespace TMSIdentityServer.Web.ViewModels.Account
         public string PhoneNumber { get; set; }
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
-        [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?!.*\s).{6,100}$", ErrorMessage = "より複雑なパスワードを入力してください。")]
+        [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?!.*\s).{6,100}$", ErrorMessage = "より複雑なパスワードを入力してください。")]
         [StringLength(100, ErrorMessage = "{0}の文字数は{2}以上で{1}以下に設定してください。", MinimumLength = 6)]
         [DataType(DataType.Password)]
         [Display(Name = "パスワード", Prompt = "パスワード*")]
