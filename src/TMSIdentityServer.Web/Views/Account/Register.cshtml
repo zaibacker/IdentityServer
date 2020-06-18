@@ -9,10 +9,18 @@
     ViewData["Title"] = Localizer["Title"];
     ViewBag.redirect = Model.BaseReturnUrl;
 }
-<h2 class="text-center">@Localizer["Title"]</h2>
+<div class="mt-2">
+    <a href="Login">ログイン画面へ戻る</a>
+</div>
+<div class="col-10 mr-auto ml-auto">
+    <div class="col-sm-12 col-md-6 mr-auto ml-auto mb-4 mt-3">
+        <img src="/eumo_logo.svg" class="img-fluid" alt="Responsive image">
+    </div>
+</div>
+<h2 class="text-center mb-2">@Localizer["Title"]</h2>
 
-<br />
 <form asp-controller="Account" asp-action="Register" asp-route-returnurl="@Model.ReturnUrl" method="post" class="form-horizontal" asp-antiforgery="true">
+    <br />
     <div class="text-center">
         <input asp-for="Email" class="input-TextBox" /><br />
         <span asp-validation-for="Email" class="text-danger"></span>
@@ -39,13 +47,13 @@
     </div>
     <br />
     <div class="text-center">
-        <input asp-for="FirstName" class="input-TextBox" /><br />
-        <span asp-validation-for="FirstName" class="text-danger"></span>
+        <input asp-for="LastName" class="input-TextBox" /><br />
+        <span asp-validation-for="LastName" class="text-danger"></span>
     </div>
     <br />
     <div class="text-center">
-        <input asp-for="LastName" class="input-TextBox" /><br />
-        <span asp-validation-for="LastName" class="text-danger"></span>
+        <input asp-for="FirstName" class="input-TextBox" /><br />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
     </div>
     <br />
     <div class="text-center">
@@ -61,9 +69,8 @@
     </div>
     <br />
     <div class="text-center">
-        <button type="submit" class="btn btn-primary">@Localizer["RegisterBtn"]</button>
+        <button type="submit" class="btn btn-primary pr-4 pl-4">@Localizer["RegisterBtn"]</button>
     </div>
-    <br />
 </form>
 @section Scripts {
     @{
