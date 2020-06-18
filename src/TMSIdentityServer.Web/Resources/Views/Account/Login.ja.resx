@@ -127,7 +127,7 @@
     <value>パスワードを忘れてしまった方はこちら</value>
   </data>
   <data name="NewAccountBtn" xml:space="preserve">
-    <value>アカウントの新規作成</value>
+    <value>アカウントの新規登録</value>
   </data>
   <data name="RememberPasswordBox" xml:space="preserve">
     <value>パスワードを保存します</value>

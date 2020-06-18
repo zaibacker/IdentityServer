@@ -14,7 +14,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ticket Users Server</title>
+    <title>共感コミュニティ通貨eumo</title>
     <environment include="Development">
         <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.css">
         <link rel="stylesheet" href="~/lib/Select2/Css/select2.css" />
@@ -33,7 +33,7 @@
     }
 </head>
 <body>
-    <div class="navbar">
+    <div class="navbar hidden-xs hidden-sm">
         <div class="container-fluid">
             @*todo do something for the icon*@
             <div class="navbar-header">
@@ -41,8 +41,8 @@
                     var redirectUrl = ViewBag.redirect != null ? ViewBag.redirect : "/";
                 }
                 @if (ViewContext.RouteData.Values["action"].ToString() == "ResetPassword"
-           || ViewContext.RouteData.Values["action"].ToString() == "ResetPasswordConfirmation"
-           || ViewContext.RouteData.Values["action"].ToString() == "ConfirmEmail")
+         || ViewContext.RouteData.Values["action"].ToString() == "ResetPasswordConfirmation"
+         || ViewContext.RouteData.Values["action"].ToString() == "ConfirmEmail")
                 {
                     <a class="navbar-brand" style="font-family: 'Open Sans', sans-serif;">
                         <img src="~/logo.png" height="60" alt="" />
@@ -85,6 +85,12 @@
         </div>
     </div>
 
+    <div class="return-login">
+        <a href="Login">ログイン画面へ戻る</a>
+    </div>
+    <div>
+        <img src="/eumo_logo.svg" class="img-fluid logo-size">
+    </div>
     <div class="container">
         @RenderBody()
     </div>
@@ -99,17 +105,17 @@
                 </footer>
             }
         </environment>*@
-<environment include="Development">
-    <script asp-add-nonce="true" type="text/javascript" src="~/lib/jquery/jquery.js"></script>
-    <script asp-add-nonce="true" type="text/javascript" src="~/lib/bootstrap/js/bootstrap.js"></script>
-    <script asp-add-nonce="true" type="text/javascript" src="~/lib/Select2/select2.js"></script>
-</environment>
-<environment exclude="Development">
-    <script asp-add-nonce="true" type="text/javascript" src="~/lib/jquery/jquery.min.js"></script>
-    <script asp-add-nonce="true" type="text/javascript" src="~/js/blockDevTools/blockModification.min.js"></script>
-    <script asp-add-nonce="true" type="text/javascript" src="~/lib/bootstrap/js/bootstrap.min.js"></script>
-    <script asp-add-nonce="true" type="text/javascript" src="~/lib/Select2/select2.min.js"></script>
-</environment>
+    <environment include="Development">
+        <script asp-add-nonce="true" type="text/javascript" src="~/lib/jquery/jquery.js"></script>
+        <script asp-add-nonce="true" type="text/javascript" src="~/lib/bootstrap/js/bootstrap.js"></script>
+        <script asp-add-nonce="true" type="text/javascript" src="~/lib/Select2/select2.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script asp-add-nonce="true" type="text/javascript" src="~/lib/jquery/jquery.min.js"></script>
+        <script asp-add-nonce="true" type="text/javascript" src="~/js/blockDevTools/blockModification.min.js"></script>
+        <script asp-add-nonce="true" type="text/javascript" src="~/lib/bootstrap/js/bootstrap.min.js"></script>
+        <script asp-add-nonce="true" type="text/javascript" src="~/lib/Select2/select2.min.js"></script>
+    </environment>
     <script asp-add-nonce="true" type="text/javascript" src="~/lib/moment/moment.min.js"></script>
     <script asp-add-nonce="true" type="text/javascript" src="~/lib/daterangepicker/js/daterangepicker.min.js"></script>
 
