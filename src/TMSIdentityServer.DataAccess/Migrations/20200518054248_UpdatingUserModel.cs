@@ -23,6 +23,8 @@ namespace TMSIdentityServer.DataAccess.Migrations
 					                              ,customer.PhoneNumber
 					                              ,customer.Email
                                                   ,customer.PostalCode
+					                              ,customer.FirstName
+                                                  ,customer.LastName
                                                   ,customer.IsEnable
 					                             ,STUFF((SELECT ';' + Name 
 							                              FROM [dbo].[AspNetRoles]

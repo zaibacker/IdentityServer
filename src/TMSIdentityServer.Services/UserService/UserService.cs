@@ -369,7 +369,7 @@ namespace TMSIdentityServer.Services.UserService
                         in searchUsersResult.Entity
                                   where user.UserName.Contains(SystemRoles.SuperAdminAccount) == false
                                   select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
-                                      string.Empty, string.Empty, string.Empty, 
+                                      user.FirstName, user.LastName, string.Empty, 
                                       user.UserRoles, user.PostalCode, user.IsEnable, user.PhoneNumber, user.RegistrationDate));
             }
             else
@@ -379,7 +379,7 @@ namespace TMSIdentityServer.Services.UserService
                                   where user.UserRoles.Contains(SystemRoles.AdminAccount) == false &&
                                         user.UserRoles.Contains(SystemRoles.SuperAdminAccount) == false
                                   select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
-                                      string.Empty, string.Empty, string.Empty,
+                                      user.FirstName, user.LastName, string.Empty,
                                       user.UserRoles, user.PostalCode, user.IsEnable, user.PhoneNumber, user.RegistrationDate));
             }
 
@@ -407,7 +407,7 @@ namespace TMSIdentityServer.Services.UserService
                             where user.UserRoles != SystemRoles.AdminAccount &&
                                   user.UserRoles != SystemRoles.SuperAdminAccount
                             select UserSearchInfos.Create(user.Id, user.UserName, user.Email,
-                                string.Empty, string.Empty, string.Empty,
+                                user.FirstName, user.LastName, string.Empty,
                                 user.UserRoles, user.PostalCode, user.IsEnable, user.PhoneNumber, user.RegistrationDate)).ToList();
 
             listUser = listUser.OrderBy(x => x.UserName).ToList();
