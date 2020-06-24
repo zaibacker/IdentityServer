@@ -64,14 +64,14 @@ namespace TMSIdentityServer.Web.Infra
         private static IIdentityServerBuilder GetCertificate(this IIdentityServerBuilder builder, IConfiguration configuration,
             string wwwRoot, bool isProduction)
         {
-            if (isProduction)
-            {
-                builder.AddSigningCredential(GetCertificateByThumbprint(configuration));
-            }
-            else
-            {
-                builder.AddDeveloperSigningCredential(filename: Path.Combine(wwwRoot, "tempkey.rsa"));
-            }
+            //if (isProduction)
+            //{
+            //    builder.AddSigningCredential(GetCertificateByThumbprint(configuration));
+            //}
+            //else
+            //{ }
+            builder.AddDeveloperSigningCredential(filename: Path.Combine(wwwRoot, "tempkey.rsa"));
+
 
             return builder;
         }
