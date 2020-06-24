@@ -8,6 +8,10 @@ namespace TMSIdentityServer.Shared.Models.StoredProcessResult
 
         public string UserName { get; set; }
 
+        public string FirstName { get; set; }
+
+        public string LastName { get; set; }
+
         public string PhoneNumber { get; set; }
 
         public string Email { get; set; }
@@ -23,6 +27,8 @@ namespace TMSIdentityServer.Shared.Models.StoredProcessResult
         public bool DoContains(string valueToCheckOn)
             => (!string.IsNullOrEmpty(Email) && Email.Contains(valueToCheckOn)
                || !string.IsNullOrEmpty(UserName) && UserName.Contains(valueToCheckOn)
+               || !string.IsNullOrEmpty(FirstName) && FirstName.Contains(valueToCheckOn)
+               || !string.IsNullOrEmpty(LastName) && LastName.Contains(valueToCheckOn)
                || !string.IsNullOrEmpty(PostalCode) && PostalCode.Contains(valueToCheckOn)
                || !string.IsNullOrEmpty(PhoneNumber) && PhoneNumber.Contains(valueToCheckOn))
                && !string.IsNullOrEmpty(UserRoles) && UserRoles.Contains(SystemRoles.SuperAdminAccount) == false;
