@@ -15,7 +15,7 @@ namespace TMSIdentityServer.Shared.Models.WebApi.RequestObject
         public string Email { get; set; }
 
         [JsonProperty("password")]
-        [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?!.*\s).{6,100}$")]
+        [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?!.*\s).{6,100}$")]
         public string Password { get; set; }
 
         [JsonProperty("firstName")]

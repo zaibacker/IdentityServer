@@ -13,7 +13,7 @@ namespace TMSIdentityServer.Web.ViewModels.Account
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
         [StringLength(20, ErrorMessage = "{0}の文字数は{2}以上で{1}以下に設定してください。", MinimumLength = 6)]
-        [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?!.*\s).{6,100}$", ErrorMessage = "より複雑なパスワードを入力してください。")]
+        [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?!.*\s).{6,100}$", ErrorMessage = "より複雑なパスワードを入力してください。")]
         [DataType(DataType.Password)]
         [Display(Name = "新しいパスワード")]
         public string Password { get; set; }
