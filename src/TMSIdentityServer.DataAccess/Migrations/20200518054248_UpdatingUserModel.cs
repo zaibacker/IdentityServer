@@ -10,11 +10,18 @@ namespace TMSIdentityServer.DataAccess.Migrations
                 name: "Gender",
                 table: "AspNetUsers");
 
+            migrationBuilder.AddColumn<string>(
+                name: "PostalCode",
+                table: "AspNetUsers",
+                nullable: true);
+
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-
+            migrationBuilder.DropColumn(
+                name: "PostalCode",
+                table: "AspNetUsers");
 
             migrationBuilder.AddColumn<string>(
                 name: "Gender",
