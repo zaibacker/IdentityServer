@@ -623,6 +623,21 @@ namespace TMSIdentityServer.Services.UserService
                 getUserResult.Entity.PhoneNumber = newInfosRequest.PhoneNumber;
             }
 
+            if (string.IsNullOrEmpty(newInfosRequest.StoreId) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.StoreId = newInfosRequest.StoreId;
+
+                var claimUpdateResult = await _userRepertory.AddOrUpdateClaimToUser(getUserResult.Entity,
+                    new Claim(CustomJwtClaimTypes.StoreId, newInfosRequest.StoreId));
+                if (claimUpdateResult.IsError)
+                {
+                    _logger.LogError(
+                        $"ChangeUserInfosForAdmin, an error happened in AddOrUpdateClaimToUser : [{claimUpdateResult.ErrorMessage}], for userId : [{userId}]");
+                    return ServiceResultNoData.Error(claimUpdateResult.ErrorMessage);
+                }
+            }
+
             if (string.IsNullOrEmpty(newInfosRequest.Password) == false)
             {
                 var getResetPasswordTokenResult = await GetResetPasswordCode(getUserResult.Entity);
