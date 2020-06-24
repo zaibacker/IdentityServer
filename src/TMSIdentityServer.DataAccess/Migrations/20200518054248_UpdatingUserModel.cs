@@ -15,6 +15,27 @@ namespace TMSIdentityServer.DataAccess.Migrations
                 table: "AspNetUsers",
                 nullable: true);
 
+            migrationBuilder.Sql(@"CREATE PROCEDURE [dbo].[GetAllUsers]
+                            AS
+                            BEGIN
+                                SELECT DISTINCT customer.Id
+					                              ,customer.UserName
+					                              ,customer.PhoneNumber
+					                              ,customer.Email
+                                                  ,customer.PostalCode
+                                                  ,customer.IsEnable
+					                             ,STUFF((SELECT ';' + Name 
+							                              FROM [dbo].[AspNetRoles]
+							                              left join(select RoleId, UserId
+									                            from [dbo].AspNetUserRoles 
+							                              ) as roleId on roleId.UserId = customer.Id
+							                              WHERE Id = roleId
+							                              FOR XML PATH('')), 1, 1, '') as UserRoles
+					                              ,customer.RegistrationDate
+			                                FROM [dbo].[AspNetUsers] as customer
+						                            where customer.UserName not like 'Deleted%'
+
+                            END");
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
