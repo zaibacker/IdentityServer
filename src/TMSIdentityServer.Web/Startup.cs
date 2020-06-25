@@ -55,18 +55,11 @@ namespace TMSIdentityServer.Web
                 .AddCultureProvider(Configuration)
                 .AddHttpClient()
                 .AddDeviceDetector()
-                .AddCsp();
+                .AddCsp()
+                .ConfigureSwagger();
 
             _logger.LogInformation($"TMSIdentity [START] finish Adding Services at [{DateTime.UtcNow}]");
 
-            if (_isSwaggerEnabled)
-            {
-                _logger.LogInformation($"TMSIdentity [START] started Adding Swagger at [{DateTime.UtcNow}]");
-
-                services.ConfigureSwagger();
-
-                _logger.LogInformation($"TMSIdentity [START] finished Adding Swagger at [{DateTime.UtcNow}]");
-            }
         }
 
         public void Configure(IApplicationBuilder app,
