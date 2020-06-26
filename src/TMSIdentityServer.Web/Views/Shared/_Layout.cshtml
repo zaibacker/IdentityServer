@@ -1,4 +1,6 @@
-﻿@inject Microsoft.ApplicationInsights.AspNetCore.JavaScriptSnippet JavaScriptSnippet
+﻿@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration
+@inject Microsoft.ApplicationInsights.AspNetCore.JavaScriptSnippet JavaScriptSnippet
 @addTagHelper *, Joonasw.AspNetCore.SecurityHeaders
 
 @using IdentityModel
@@ -86,7 +88,7 @@
     </div>
 
     <div class="return-login">
-        <a asp-action="LayoutRedirect" asp-controller="Home" asp-route-url="@redirectUrl">
+        <a asp-action="LayoutRedirect" asp-controller="Home" asp-route-url="@Configuration.GetSection("DashboardURL").Value">
             ログイン画面へ戻る
         </a>
     </div>
