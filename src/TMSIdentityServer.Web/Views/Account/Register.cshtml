@@ -1,4 +1,6 @@
-﻿@using Microsoft.AspNetCore.Mvc.Localization
+﻿@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration
+@using Microsoft.AspNetCore.Mvc.Localization
 
 @inject IViewLocalizer Localizer
 @addTagHelper *, Joonasw.AspNetCore.SecurityHeaders
@@ -8,13 +10,14 @@
     Layout = "_LayoutCustomers";
     ViewData["Title"] = Localizer["Title"];
     ViewBag.redirect = Model.BaseReturnUrl;
-    var redirectUrl = ViewBag.redirect != null ? ViewBag.redirect : "/";
+    //var redirectUrl = ViewBag.redirect != null ? ViewBag.redirect : "/";
+    var redirectUrl = Configuration.GetSection("DashboardURL").Value;
 }
-    <div class="mt-2">
-        <a asp-action="LayoutRedirect" asp-controller="Home" asp-route-url="@redirectUrl">
-            ログイン画面へ戻る
-        </a>
-    </div>
+<div class="mt-2">
+    <a asp-action="LayoutRedirect" asp-controller="Home" asp-route-url="@redirectUrl">
+        ログイン画面へ戻る
+    </a>
+</div>
 <div class="col-10 mr-auto ml-auto">
     <div class="col-sm-12 col-md-6 mr-auto ml-auto mb-4 mt-3">
         <img src="/eumo_logo.svg" class="img-fluid" alt="Responsive image">
