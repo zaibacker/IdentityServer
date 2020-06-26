@@ -41,8 +41,8 @@
                     var redirectUrl = ViewBag.redirect != null ? ViewBag.redirect : "/";
                 }
                 @if (ViewContext.RouteData.Values["action"].ToString() == "ResetPassword"
-         || ViewContext.RouteData.Values["action"].ToString() == "ResetPasswordConfirmation"
-         || ViewContext.RouteData.Values["action"].ToString() == "ConfirmEmail")
+|| ViewContext.RouteData.Values["action"].ToString() == "ResetPasswordConfirmation"
+|| ViewContext.RouteData.Values["action"].ToString() == "ConfirmEmail")
                 {
                     <a class="navbar-brand" style="font-family: 'Open Sans', sans-serif;">
                         <img src="~/logo.png" height="60" alt="" />
@@ -86,7 +86,9 @@
     </div>
 
     <div class="return-login">
-        <a href="Login">ログイン画面へ戻る</a>
+        <a asp-action="LayoutRedirect" asp-controller="Home" asp-route-url="@redirectUrl">
+            ログイン画面へ戻る
+        </a>
     </div>
     <div>
         <img src="/eumo_logo.svg" class="img-fluid logo-size">

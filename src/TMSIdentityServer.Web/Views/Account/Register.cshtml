@@ -9,9 +9,11 @@
     ViewData["Title"] = Localizer["Title"];
     ViewBag.redirect = Model.BaseReturnUrl;
 }
-<div class="mt-2">
-    <a href="Login">ログイン画面へ戻る</a>
-</div>
+    <div class="mt-2">
+        <a asp-action="LayoutRedirect" asp-controller="Home" asp-route-url="@redirectUrl">
+            ログイン画面へ戻る
+        </a>
+    </div>
 <div class="col-10 mr-auto ml-auto">
     <div class="col-sm-12 col-md-6 mr-auto ml-auto mb-4 mt-3">
         <img src="/eumo_logo.svg" class="img-fluid" alt="Responsive image">
