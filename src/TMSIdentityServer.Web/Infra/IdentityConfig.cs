@@ -7,6 +7,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using TMSIdentityServer.DataAccess;
 using TMSIdentityServer.Services.ProfileService;
+using TMSIdentityServer.Shared;
 using TMSIdentityServer.Shared.Models.Entities;
 
 namespace TMSIdentityServer.Web.Infra
@@ -23,9 +24,8 @@ namespace TMSIdentityServer.Web.Infra
                     options.Password.RequireUppercase = false;
                     options.Password.RequireLowercase = false;
                     options.User.RequireUniqueEmail = true; 
-                    options.User.AllowedUserNameCharacters ="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+" 
-                                                                                    + "/[一-龠]+|[ぁ-ゔ]+|[ァ-ヴー]+|[々〆〤]+/u";
-
+                    options.User.AllowedUserNameCharacters ="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+"
+                                                                                    + SpecialCharacters.Kanji;
                 })
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
