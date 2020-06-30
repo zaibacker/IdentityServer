@@ -1142,8 +1142,14 @@ namespace TMSIdentityServer.Services.UserService
             if (createUserResult.IsError)
             {
                 _logger.LogError(
-                    $"RegisterSpecificUser, an error happened in CreateNewUser : [{createUserResult.ErrorMessage}]");
+                    $"RegisterSpecificUser, an error happened in CreateAdminUserAsync : [{createUserResult.ErrorMessage}]");
                 return ServiceResult<UserInfos>.Error(createUserResult.ErrorMessage);
+            }
+            else if (createUserResult.IsConflict)
+            {
+                _logger.LogTrace(
+                    $"RegisterSpecificUser, a conflict happened in CreateAdminUserAsync : [{createUserResult.ErrorMessage}], with userName [{request.UserName}] and email [{request.Email}]");
+                return ServiceResult<UserInfos>.Conflict(createUserResult.ErrorMessage);
             }
 
             var roleResult = await _userRepertory.AddUserToRole(user, SystemRoles.AdminAccount);
