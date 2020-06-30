@@ -22,7 +22,10 @@ namespace TMSIdentityServer.Web.Infra
                     options.Password.RequireNonAlphanumeric = false;
                     options.Password.RequireUppercase = false;
                     options.Password.RequireLowercase = false;
-                    options.User.RequireUniqueEmail = true;
+                    options.User.RequireUniqueEmail = true; 
+                    options.User.AllowedUserNameCharacters ="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+" 
+                                                                                    + "/[一-龠]+|[ぁ-ゔ]+|[ァ-ヴー]+|[々〆〤]+/u";
+
                 })
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
