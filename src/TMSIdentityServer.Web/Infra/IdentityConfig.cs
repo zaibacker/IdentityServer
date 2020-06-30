@@ -24,8 +24,9 @@ namespace TMSIdentityServer.Web.Infra
                     options.Password.RequireUppercase = false;
                     options.Password.RequireLowercase = false;
                     options.User.RequireUniqueEmail = true; 
-                    options.User.AllowedUserNameCharacters ="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+"
-                                                                                    + SpecialCharacters.Kanji;
+                    options.User.AllowedUserNameCharacters = SpecialCharacters.Alphabet + SpecialCharacters.SpecialAlphabet+ SpecialCharacters.SpecialNumbers
+                                                                                    + SpecialCharacters.SpecialNumbers + SpecialCharacters.Kanji + SpecialCharacters.OtherCharacters
+                                                                                    + SpecialCharacters.HiraganaKatakana;
                 })
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
