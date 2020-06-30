@@ -199,6 +199,12 @@ namespace TMSIdentityServer.Web.Api.Admin
             {
                 throw new ApplicationException(createAdminUserResult.ErrorMessage);
             }
+            else if (createAdminUserResult.IsConflict)
+            {
+                _logger.LogTrace(
+                 $"AdminCreateNewAdminUser, a conflict happened in AdminCreateNewAdminUser : [{createAdminUserResult.ErrorMessage}], with userName [{request.UserName}] and email [{request.Email}]");
+                return Conflict(new ApiCallErrorResponse(StatusCodes.Status409Conflict, createAdminUserResult.ErrorMessage));
+            }
             else
                 return CreatedAtAction("GetUserInfosAsync", "UserInfos", new { version = "1", userId = createAdminUserResult.Data.UserId }, createAdminUserResult.Data);
         }
@@ -224,6 +230,8 @@ namespace TMSIdentityServer.Web.Api.Admin
             }
             else if (createStoreManagerResult.IsConflict)
             {
+                _logger.LogTrace(
+                $"AdminCreateNewStoreManager, a conflict happened in AdminCreateNewStoreManager : [{createStoreManagerResult.ErrorMessage}], with userName [{request.UserName}] and email [{request.Email}]");
                 return Conflict(new ApiCallErrorResponse(StatusCodes.Status409Conflict, createStoreManagerResult.ErrorMessage));
             }
             else
