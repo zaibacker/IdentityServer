@@ -106,6 +106,10 @@ namespace TMSIdentityServer.Web.Controller.External
                 //redirect to missing infos page
                 var newUser = _externalLoginService.GatherExternalProviderUserInfos(serviceResult.Data.Claims);
 
+                
+                if(string.IsNullOrEmpty(newUser.Email))
+                    return await GoToErrorPage("User has no email", "メールがありません。");
+
                 return await RegisterNewUserFromExternal(newUser, serviceResult.Data.Claims,
                                    serviceResult.Data.Provider, serviceResult.Data.ProviderUserId, result.Properties.Items["returnUrl"]);
             }

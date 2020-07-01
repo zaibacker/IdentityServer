@@ -8,6 +8,7 @@ namespace TMSIdentityServer.Shared.Models.WebApi.RequestObject
     public class UpdateUserInfosRequest
     {
         [JsonProperty("userName")]
+        [RegularExpression(@"[^\s]+",ErrorMessage = "Spaces not allowed.")]
         public string UserName { get; set; }
         
         [JsonProperty("firstName")]
