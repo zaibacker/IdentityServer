@@ -33,7 +33,7 @@ namespace TMSIdentityServer.Web.ViewModels.Account
         public string LastName { get; set; }
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
-        [RegularExpression("^[0-9]{7}$", ErrorMessage = "郵便番号が無効です。 ")]
+        [RegularExpression("^[0-9]{7}$", ErrorMessage = "ハイフンなしの郵便番号を入力してください。 ")]
         [Display(Name = "郵便番号​", Prompt = "郵便番号*")]
         public string PostalCode { get; set; }
 
@@ -44,7 +44,8 @@ namespace TMSIdentityServer.Web.ViewModels.Account
         public string PhoneNumber { get; set; }
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
-        [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?!.*\s).{6,100}$", ErrorMessage = "より複雑なパスワードを入力してください。")]
+
+        [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?!.*\s).{6,100}$", ErrorMessage = "6文字以上の半角英数字・少なくとも1つの数字。")]
         [StringLength(100, ErrorMessage = "{0}の文字数は{2}以上で{1}以下に設定してください。", MinimumLength = 6)]
         [DataType(DataType.Password)]
         [Display(Name = "パスワード", Prompt = "パスワード*")]
