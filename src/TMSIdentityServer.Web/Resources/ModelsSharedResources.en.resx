@@ -135,7 +135,7 @@
   <data name="この項目は必須です" xml:space="preserve">
     <value>This field is required</value>
   </data>
-  <data name="より複雑なパスワードを入力してください。" xml:space="preserve">
+  <data name="6文字以上の半角英数字・少なくとも1つの数字。" xml:space="preserve">
     <value>Please enter a more complex password.</value>
   </data>
   <data name="チェックをお願いします。" xml:space="preserve">

@@ -10,21 +10,21 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ticket Users Server</title>
+    <title>共感コミュニティ通貨eumo</title>
     <environment include="Development">
         <link rel="stylesheet" href="~/lib/boostrap4/css/bootstrap.css">
         <link rel="stylesheet" href="~/lib/Select2/Css/select2.css" />
         <link rel="stylesheet" href="~/css/site.css" />
         <link rel="stylesheet" href="~/lib/daterangepicker/css/daterangepicker.css" />
         <link rel="stylesheet" href="~/lib/boostrap4/css/boostrap-social.css" />
-        <link rel="stylesheet" href="~/lib/font-awesome/css/font-awesome.css" />
+        <link href="~/css/all.css" rel="stylesheet"> <!--load all styles -->
     </environment>
     <environment exclude="Development">
         <link rel="stylesheet" href="~/lib/boostrap4/css/bootstrap.min.css">
         <link rel="stylesheet" href="~/lib/Select2/Css/select2.min.css" />
         <link rel="stylesheet" href="~/css/bundle.min.css" />
         <link rel="stylesheet" href="~/lib/boostrap4/css/boostrap-social.css" />
-        <link rel="stylesheet" href="~/lib/font-awesome/css/font-awesome.min.css" />
+        <link href="~/css/all.min.css" rel="stylesheet"> <!--load all styles -->
     </environment>
     @if (ViewContext.RouteData.Values["controller"].ToString() != "Home"
     && ViewContext.RouteData.Values["controller"].ToString() != "Account")
@@ -35,7 +35,7 @@
 <body class="backGroundedBody">
     <div class="container backGroundedContainer">
         <div class="d-flex">
-            <div class="mr-auto d-none d-lg-block">
+            <div class="mr-auto d-none">
                 @if (ViewContext.RouteData.Values["action"].ToString() == "ResetPassword"
               || ViewContext.RouteData.Values["action"].ToString() == "ResetPasswordConfirmation"
               || ViewContext.RouteData.Values["action"].ToString() == "ConfirmEmail")
@@ -60,12 +60,14 @@
         <script asp-add-nonce="true" type="text/javascript" src="~/lib/jquery/jquery.js"></script>
         <script asp-add-nonce="true" type="text/javascript" src="~/lib/boostrap4/js/bootstrap.js"></script>
         <script asp-add-nonce="true" type="text/javascript" src="~/lib/Select2/select2.js"></script>
+        <script asp-add-nonce="true" type="text/javascript" src="~/js/site.js"></script>
     </environment>
     <environment exclude="Development">
         <script asp-add-nonce="true" type="text/javascript" src="~/lib/jquery/jquery.min.js"></script>
         <script asp-add-nonce="true" type="text/javascript" src="~/js/blockDevTools/blockModification.min.js"></script>
         <script asp-add-nonce="true" type="text/javascript" src="~/lib/boostrap4/js/bootstrap.min.js"></script>
         <script asp-add-nonce="true" type="text/javascript" src="~/lib/Select2/select2.min.js"></script>
+        <script asp-add-nonce="true" type="text/javascript" src="~/js/site.js"></script>
     </environment>
     <script asp-add-nonce="true" type="text/javascript" src="~/lib/moment/moment.min.js"></script>
     <script asp-add-nonce="true" type="text/javascript" src="~/lib/daterangepicker/js/daterangepicker.min.js"></script>
