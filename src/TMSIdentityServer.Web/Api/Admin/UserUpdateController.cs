@@ -186,7 +186,6 @@ namespace TMSIdentityServer.Web.Api.Admin
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status409Conflict)]
         public async Task<IActionResult> AdminChangeUserDetails([FromRoute]string userId,
             [FromBody] AdminUpdateUserInfosRequest userInfoRequest)
         {
@@ -210,7 +209,7 @@ namespace TMSIdentityServer.Web.Api.Admin
             }
             else if (updateUserResult.IsConflict)
             {
-                return Conflict(new ApiCallErrorResponse(StatusCodes.Status404NotFound, updateUserResult.ErrorMessage));
+                return Conflict(new ApiCallErrorResponse(StatusCodes.Status409Conflict, updateUserResult.ErrorMessage));
             }
             else
                 return NoContent();
