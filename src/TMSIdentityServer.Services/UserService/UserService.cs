@@ -606,6 +606,19 @@ namespace TMSIdentityServer.Services.UserService
 
             if (string.IsNullOrEmpty(newInfosRequest.UserName) == false)
             {
+
+                var isUserNameFree = await _userRepertory.GetUserByName(newInfosRequest.UserName);
+                if (isUserNameFree.IsError)
+                {
+                    _logger.LogError($"ChangeUserInfos, an error happened in GetUserByName : [{getUserResult.ErrorMessage}], for GetUserByName : [{newInfosRequest.UserName}]");
+                    return ServiceResultNoData.NotFound(getUserResult.ErrorMessage);
+                }
+                else if (isUserNameFree.IsOk)
+                {
+                    _logger.LogWarning($"ChangeUserInfos, userName [{newInfosRequest.UserName}] is not available");
+                    return ServiceResultNoData.Conflict($"UserName [{newInfosRequest.UserName}] is not available");
+                }
+
                 doUserNeedUpdate = true;
                 getUserResult.Entity.UserName = newInfosRequest.UserName;
             }
