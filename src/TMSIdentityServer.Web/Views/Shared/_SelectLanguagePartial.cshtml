@@ -20,6 +20,6 @@
           method="post" class="form-horizontal" role="form">
         @* ReSharper disable once PossibleNullReferenceException *@
         @Localizer["Language"]: <select id="culture" name="culture" asp-for="@requestCulture.RequestCulture.UICulture.Name" asp-items="cultureItems"></select>
-        <button id='submit' type="submit" class="btn btn-default btn-xs">@Localizer["ChangeBtn"]</button>
+        <button id='submit' type="submit" class="btn btn-secondary btn-xs">@Localizer["ChangeBtn"]</button>
     </form>
 </div>
