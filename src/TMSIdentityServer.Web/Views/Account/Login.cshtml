@@ -15,15 +15,6 @@
         </div>
         <h5 class="text-center">共感コミュニティ通貨eumo</h5>
         <h2 class="text-center mt-5 mb-3">@Localizer["Title"]</h2>
-        <div class="text-center d-none">
-            <a class="btn btn-social btn-facebook"
-               asp-controller="External"
-               asp-action="Challenge"
-               asp-route-provider="Facebook"
-               asp-route-returnUrl="@Model.ReturnUrl">
-                <span class="fa fa-facebook"></span>Login with Facebook
-            </a>
-        </div>
 
         <form asp-route="Login" asp-antiforgery="true">
             <input type="hidden" asp-for="ReturnUrl" />
@@ -47,10 +38,21 @@
             <div class="text-center">
                 <label class="small label-after-login text-muted">@Localizer["AfterLoginMsg"]</label>
             </div>
+
+            <div class="text-center d-sm-none mt-2">
+                    <a asp-action="Register" class="btn btn-primary" asp-route-returnurl="@Model.ReturnUrl">@Localizer["NewAccountBtn"]</a>
+            </div>
+            <div class="text-center d-sm-none mt-4">
+                <a class="btn btn-social btn-facebook"
+                   asp-controller="External"
+                   asp-action="Challenge"
+                   asp-route-provider="Facebook"
+                   asp-route-returnUrl="@Model.ReturnUrl">
+                    <i class="fab fa-facebook-square"></i>Login with Facebook
+                </a>
+            </div>
+
         </form>
-        <div class="text-center d-sm-none">
-            <p class="py-3">
-                <a asp-action="Register" class="btn btn-primary" asp-route-returnurl="@Model.ReturnUrl">@Localizer["NewAccountBtn"]</a>
-            </p>
-        </div>
+
+
     </div>
