@@ -24,6 +24,8 @@ namespace TMSIdentityServer.Shared.Models.Entities
 
         public bool IsEnable { get; set; }
 
+        public string Url { get; set; }
+
         public bool AcceptedTerms { get; set; }
 
         public void SetAsDeleted()
@@ -38,6 +40,7 @@ namespace TMSIdentityServer.Shared.Models.Entities
             PostalCode = "Deleted";
             StoreId = "Deleted";
             IsEnable = false;
+            Url = "Deleted";
         }
     }
 }

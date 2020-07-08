@@ -20,6 +20,9 @@ namespace TMSIdentityServer.Shared.Models.WebApi.RequestObject
         [JsonProperty("phoneNumber")]
         public string PhoneNumber { get; set; }
 
+        [JsonProperty("urlProfile")]
+        public string UrlProfile { get; set; }
+
         public bool HasAllPropertiesEmpty()
         {
             var type = GetType();
