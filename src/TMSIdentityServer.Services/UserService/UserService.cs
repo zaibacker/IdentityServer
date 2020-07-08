@@ -767,6 +767,12 @@ namespace TMSIdentityServer.Services.UserService
                 getUserResult.Entity.PhoneNumber = newInfosRequest.PhoneNumber;
             }
 
+            if (string.IsNullOrEmpty(newInfosRequest.UrlProfile) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.Url = newInfosRequest.UrlProfile;
+            }
+
             if (string.IsNullOrEmpty(newInfosRequest.FirstName) == false)
             {
                 doUserNeedUpdate = true;
