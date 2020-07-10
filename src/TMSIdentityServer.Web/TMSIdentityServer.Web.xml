@@ -296,6 +296,13 @@
             <param name="ct"></param>
             <returns></returns>
         </member>
+        <member name="M:TMSIdentityServer.Web.Api.Public.UserController.GetUserUrlProfileAsync(System.Threading.CancellationToken)">
+            <summary>
+            Get url picture profile from user token
+            </summary>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
         <member name="M:TMSIdentityServer.Web.Api.Public.UserController.BrewCoffee">
             <summary>
             test if you can brew coffee with a tea pot

@@ -251,6 +251,40 @@ namespace TMSIdentityServer.Web.Api.Public
                 return Ok(getUserListResult.Data);
         }
 
+
+        /// <summary>
+        /// Get url picture profile from user token
+        /// </summary>
+        /// <param name="ct"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("UserProfile")]
+        [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        public async Task<IActionResult> GetUserUrlProfileAsync( CancellationToken ct)
+        {
+            _logger.LogInformation("[GetUserUrlProfileAsync] getting url of user by user id");
+
+            if (UserId == null)
+            {
+                _logger.LogWarning("GetUserUrlProfileAsync, userId was null or empty");
+                return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "UserId is null"));
+            }
+
+            var getUserUrlResult = await _userService.GetUserUrlProfile(UserId, ct);
+
+            if (getUserUrlResult.IsError)
+            {
+                throw new ApplicationException(getUserUrlResult.ErrorMessage);
+            }
+            else if (getUserUrlResult.IsNotFound)
+            {
+                return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, $"{getUserUrlResult.ErrorMessage}"));
+            }
+            else
+                return Ok(getUserUrlResult.Data);
+        }
+
 #if DEBUG
         /// <summary>
         /// test if you can brew coffee with a tea pot

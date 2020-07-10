@@ -745,5 +745,33 @@ namespace TMSIdentityServer.DataAccess.Repositories
                 return RepertoryResult<IList<ApplicationUser>>.Error(e, e.Message);
             }
         }
+
+
+        public async Task<RepertoryResult<string>> GetUserUrlProfile(string userId ,CancellationToken ct)
+        {
+            try
+            {
+                var getUserById = await _context.Users
+                    .Where(u => userId == u.Id)
+                    .FirstOrDefaultAsync(ct);
+
+                if (getUserById == null)
+                {
+                    return RepertoryResult<string>.NotFound($"GetUserUrlProfile, no user found with id {userId}");
+                }
+                else if (getUserById.Url == null)
+                {
+                    return RepertoryResult<string>.NotFound($"GetUserUrlProfile, no url found for the user {userId}");
+
+                }
+
+                return RepertoryResult<string>.Ok(getUserById.Url);
+            }
+            catch (Exception e)
+            {
+                return RepertoryResult<string>.Error(e, e.Message);
+            }
+        }
+
     }
 }

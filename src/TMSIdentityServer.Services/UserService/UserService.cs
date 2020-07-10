@@ -1790,5 +1790,27 @@ namespace TMSIdentityServer.Services.UserService
 
             return ServiceResult<IReadOnlyList<UserNameAndIdResponse>>.Ok(userForListResult.Entity.Select(UserMapper.MapLookUp).ToList());
         }
+
+
+        public async Task<ServiceResult<string>> GetUserUrlProfile(string userId, CancellationToken ct)
+        {
+
+            var userUrlResult = await _userRepertory.GetUserUrlProfile(userId, ct);
+
+            if (userUrlResult.IsError)
+            {
+                _logger.LogError(
+                    $"GetUsersForUserIdList, an error happened error message = [{userUrlResult.ErrorMessage}]");
+                return ServiceResult<string>.Error(userUrlResult.ErrorMessage);
+            }
+            else if (userUrlResult.IsNotFound)
+            {
+                _logger.LogWarning($"GetUserUrlProfile, a not found happened with message : [{userUrlResult.ErrorMessage}]");
+                return ServiceResult<string>.NotFound($"[{userUrlResult.ErrorMessage}]");
+            }
+
+            return ServiceResult<string>.Ok(userUrlResult.Entity);
+        }
+
     }
 }
