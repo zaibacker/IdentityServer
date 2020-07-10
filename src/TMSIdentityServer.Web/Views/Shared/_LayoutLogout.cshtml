@@ -1,0 +1,125 @@
+﻿@inject Microsoft.ApplicationInsights.AspNetCore.JavaScriptSnippet JavaScriptSnippet
+@addTagHelper *, Joonasw.AspNetCore.SecurityHeaders
+
+@using IdentityModel
+@{
+    string name = null;
+    if (!true.Equals(ViewData["signed-out"]))
+    {
+        name = Context.User?.Claims.SingleOrDefault(x => x.Type == JwtClaimTypes.PreferredUserName)?.Value;
+    }
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>共感コミュニティ通貨eumo</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link href="~/css/all.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap_4.3.1/css/bootstrap.css">
+    <link rel="stylesheet" href="~/lib/bootstrap_4.3.1/css/boostrap-social.css" />
+    <environment include="Development">
+        <link rel="stylesheet" href="~/lib/Select2/Css/select2.css" />
+        <link rel="stylesheet" href="~/lib/daterangepicker/css/daterangepicker.css" />
+        <link href="~/css/all.css" rel="stylesheet"> <!--load all styles -->
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/lib/Select2/Css/select2.min.css" />
+        <link rel="stylesheet" href="~/css/bundle.min.css" />
+    </environment>
+    @if (ViewContext.RouteData.Values["controller"].ToString() != "Home"
+&& ViewContext.RouteData.Values["controller"].ToString() != "Account")
+    {
+        @Html.Raw(JavaScriptSnippet.FullScript)
+    }
+</head>
+<body>
+    <div class="navbar d-none">
+        <div class="container-fluid">
+            @*todo do something for the icon*@
+            <div class="navbar-header">
+                @{
+                    var redirectUrl = ViewBag.redirect != null ? ViewBag.redirect : "/";
+                }
+                @if (ViewContext.RouteData.Values["action"].ToString() == "ResetPassword"
+|| ViewContext.RouteData.Values["action"].ToString() == "ResetPasswordConfirmation"
+|| ViewContext.RouteData.Values["action"].ToString() == "ConfirmEmail")
+                {
+                    <a class="navbar-brand" style="font-family: 'Open Sans', sans-serif;">
+                        <img src="~/logo.png" height="60" alt="" />
+                    </a>
+                }
+                else
+                {
+                    <a asp-action="LayoutRedirect" asp-controller="Home" asp-route-url="@redirectUrl" class="navbar-brand">
+                        <img src="~/logo.png" height="60" alt="" />
+                    </a>
+                }
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(name) && ViewContext.RouteData.Values["controller"].ToString() != "Account")
+            {
+                <ul class="nav navbar-nav">
+                    <li>
+                        <a>@name </a>
+                    </li>
+                    @if (User.IsInRole("SuperAdmin"))
+                    {
+                        <li>
+                            <a asp-action="RolesManagement" asp-controller="Roles">Role Management</a>
+                        </li>
+                        <li>
+                            <a asp-action="ApiManagement" asp-controller="Api">Api Management</a>
+                        </li>
+                        <li>
+                            <a asp-action="ClientManagement" asp-controller="Client">Client Management</a>
+                        </li>
+                        <li>
+                            <a asp-action="CreateSpecificUser" asp-controller="SpecificUser">Create Specific User</a>
+                        </li>
+                    }
+                    <li>
+                        <a asp-action="Logout" asp-controller="Account">Logout</a>
+                    </li>
+                </ul>
+            }
+        </div>
+    </div>
+
+    <div class="col-sm-12 col-md-10 mr-auto ml-auto">
+        <div class="col-sm-12 col-md-6 mr-auto ml-auto mb-4 mt-3">
+            <img src="/eumo_logo.svg" class="img-fluid" alt="Responsive image">
+        </div>
+    </div>
+    <div class="container">
+        @RenderBody()
+    </div>
+    @* todo only if multi languages suported *@
+    @*<environment names="Development">
+            @if (ViewContext.RouteData.Values["action"].ToString() != "Register")
+            {
+                <footer id="footer" class="border-top footer text-muted">
+                    <div class="container text-right">
+                        @await Html.PartialAsync("_SelectLanguagePartial")
+                    </div>
+                </footer>
+            }
+        </environment>*@
+    <script asp-add-nonce="true" type="text/javascript" src="~/lib/jquery/jquery.js"></script>
+    <script asp-add-nonce="true" type="text/javascript" src="~/js/site.js"></script>
+    <script asp-add-nonce="true" type="text/javascript" src="~/lib/bootstrap_4.3.1/js/bootstrap.js"></script>
+    <environment include="Development">
+        <script asp-add-nonce="true" type="text/javascript" src="~/lib/Select2/select2.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script asp-add-nonce="true" type="text/javascript" src="~/js/blockDevTools/blockModification.min.js"></script>
+        <script asp-add-nonce="true" type="text/javascript" src="~/lib/Select2/select2.min.js"></script>
+    </environment>
+    <script asp-add-nonce="true" type="text/javascript" src="~/lib/moment/moment.min.js"></script>
+    <script asp-add-nonce="true" type="text/javascript" src="~/lib/daterangepicker/js/daterangepicker.min.js"></script>
+
+    @RenderSection("scripts", required: false)
+</body>
+
+</html>
