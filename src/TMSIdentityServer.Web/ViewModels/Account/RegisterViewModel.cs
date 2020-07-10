@@ -13,6 +13,7 @@ namespace TMSIdentityServer.Web.ViewModels.Account
         [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
         [Remote("IsUserNameAvailable", "CustomValidation", HttpMethod = "POST", ErrorMessage = "このユーザー名は既に使用されています。")]
         [Display(Name = "ユーザー名", Prompt = "ユーザー名*")]
+        [RegularExpression("\\S*", ErrorMessage = "{0}にスペースを使用できません")]
         public string Username { get; set; }
         
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
