@@ -156,7 +156,8 @@ namespace TMSIdentityServer.Web.Controller.External
         }
 
         private async Task<IActionResult> RegisterNewUserFromExternal(ApplicationUser user, IList<Claim> claims, string provider, string providerUserId, string returnUrl)
-        {
+        {          
+            string suffixbase64Guid = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
             var newUserResult = await _externalLoginService.AddNewUserFromExternalProvider(
                  user.UserName,
                  user.Email,
@@ -167,13 +168,37 @@ namespace TMSIdentityServer.Web.Controller.External
                  provider,
                  providerUserId);
 
+            /********************* WARNING*******************************/
+
+            var suffix = "";
+            //TODO,  it's not a real TODO it's more a WARNING, to prevent 2 users to have the same UserName provided
+            //by facebook, a code extension will be added as suffix when creation ONLY if first time failed
+
+            if (newUserResult.IsOk == false)
+            {
+                suffix = new Random().Next(0, 9999).ToString();
+
+                newUserResult = await _externalLoginService.AddNewUserFromExternalProvider(
+                     user.UserName + suffix,
+                     user.Email,
+                     claims.SingleOrDefault(c => c.Type == ClaimTypes.GivenName)?.Value,
+                     claims.SingleOrDefault(c => c.Type == ClaimTypes.Surname)?.Value,
+                     claims.SingleOrDefault(c => c.Type == ClaimTypes.HomePhone)?.Value ?? claims.SingleOrDefault(c => c.Type == ClaimTypes.MobilePhone)?.Value,
+                     claims.SingleOrDefault(c => c.Type == ClaimTypes.PostalCode)?.Value,
+                     provider,
+                     providerUserId);
+
+            }
+
+                                    /****************************************************/
+
             if (newUserResult.IsOk == false)
             {
                 _logger.LogError($"External Login Error: {newUserResult.ErrorMessage}");
                 return RedirectToAction("ErrorWithCustomMessage", "Home", new { message = _localizer["DefaultError"], baseRedirectUrl = await GetBaseReturnUrl(returnUrl) });
             }
 
-            var getRegisteredUserResult = await _userService.GetUserByName(user.UserName);
+            var getRegisteredUserResult = await _userService.GetUserByName(user.UserName + suffix);
 
             if (getRegisteredUserResult.IsOk == false)
             {
