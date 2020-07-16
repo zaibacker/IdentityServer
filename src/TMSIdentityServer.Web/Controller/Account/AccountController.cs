@@ -221,18 +221,19 @@ namespace TMSIdentityServer.Web.Controller.Account
                     if (userLogin.IsError)
                         return await GoToErrorPage(userLogin.ErrorMessage, _localizer["DefaultError"], returnUrl);
 
-                    var emailToken = await _userService.GetEmailVerificationToken(userLogin.Data);
+                    //Removing the email sending to new user registering
+                    //var emailToken = await _userService.GetEmailVerificationToken(userLogin.Data);
 
-                    if (emailToken.IsError)
-                        return await GoToErrorPage(emailToken.ErrorMessage, _localizer["DefaultError"], returnUrl);
+                    //if (emailToken.IsError)
+                    //    return await GoToErrorPage(emailToken.ErrorMessage, _localizer["DefaultError"], returnUrl);
 
-                    var callbackUrl = Url.Action("ConfirmEmail", "Account", new { userId = userLogin.Data.Id, token = emailToken.Data }, HttpContext.Request.Scheme);
+                    //var callbackUrl = Url.Action("ConfirmEmail", "Account", new { userId = userLogin.Data.Id, token = emailToken.Data }, HttpContext.Request.Scheme);
 
-                    var emailResult = await _emailService.SendEmailAsync(userLogin.Data.Email,
-                        userLogin.Data.UserName, _confirmEmailTemplateId, callbackUrl);
+                    //var emailResult = await _emailService.SendEmailAsync(userLogin.Data.Email,
+                    //    userLogin.Data.UserName, _confirmEmailTemplateId, callbackUrl);
 
-                    if (emailResult.IsError)
-                        return await GoToErrorPage(emailResult.ErrorMessage, _localizer["DefaultError"], returnUrl);
+                    //if (emailResult.IsError)
+                    //    return await GoToErrorPage(emailResult.ErrorMessage, _localizer["DefaultError"], returnUrl);
 
                     if (_interaction.IsValidReturnUrl(model.ReturnUrl) || Url.IsLocalUrl(model.ReturnUrl))
                     {
