@@ -1,7 +1,5 @@
 ﻿using System.Linq;
-using System.Security.Claims;
 using System.Threading.Tasks;
-using IdentityServer4;
 using IdentityServer4.Extensions;
 using IdentityServer4.Models;
 using IdentityServer4.Services;
@@ -42,10 +40,9 @@ namespace TMSIdentityServer.Services.ProfileService
             //todo here is were you can add specific claims or format your token if needed
 
             //todo add specific claims on userEndpoint call
-            if (context.Caller == IdentityServerConstants.ProfileDataCallers.UserInfoEndpoint)
-            {
-                claims.Add(new Claim("profile_picture", user.Data.Url));
-            }
+            //if (context.Caller == IdentityServerConstants.ProfileDataCallers.UserInfoEndpoint)
+            //{
+            //}
 
             context.IssuedClaims = claims;
         }
