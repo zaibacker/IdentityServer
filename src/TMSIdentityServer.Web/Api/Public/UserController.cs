@@ -217,7 +217,7 @@ namespace TMSIdentityServer.Web.Api.Public
         }
 
         /// <summary>
-        /// Get userName by user Id list
+        /// Get userName and Url Profile by user Id list
         /// </summary>
         /// <param name="userIds"></param>
         /// <param name="ct"></param>
