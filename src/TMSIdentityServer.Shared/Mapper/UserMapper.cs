@@ -24,7 +24,8 @@ namespace TMSIdentityServer.Shared.Mapper
             return new UserNameAndIdResponse
             {
                 UserId = user.Id,
-                UserName = user.UserName
+                UserName = user.UserName,
+                UserUrlProfile = user.Url
             };
         }
     }

@@ -9,5 +9,8 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
 
         [JsonProperty("userName")]
         public string UserName { get; set; }
+
+        [JsonProperty("userUrlProfile")]
+        public string UserUrlProfile { get; set; }
     }
 }
