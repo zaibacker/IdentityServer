@@ -93,6 +93,7 @@ namespace TMSIdentityServer.Services.UserService
         Task<ServiceResult<UserInfos>> CreateStoreManagerAsync(AdminCreateStoreManagerRequest request);
         Task<ServiceResult<UserInfos>> CreateStoreManagerAsync(CreateStoreManagerRequest request, string storeId);
         Task<ServiceResult<IReadOnlyList<UserNameAndIdResponse>>> GetUsersForUserIdList(List<string> userIds, CancellationToken ct);
+        Task<ServiceResult<IReadOnlyList<UserUrlProfileResponse>>> GetUsersProfileForUserEmailList(List<string> emailList, CancellationToken ct);
         Task<ServiceResult<string>> GetUserUrlProfile(string userId, CancellationToken ct);
 
     }
