@@ -746,6 +746,26 @@ namespace TMSIdentityServer.DataAccess.Repositories
             }
         }
 
+        public async Task<RepertoryResult<IList<ApplicationUser>>> GetUsersUrlProfileForUserEmailList(List<string> emailList,
+    CancellationToken ct)
+        {
+            try
+            {
+                var getUserListByEmail = await _context.Users
+                    .Where(u => emailList.Contains(u.Email))
+                    .ToListAsync(ct);
+
+                if (getUserListByEmail.Count == 0)
+                    return RepertoryResult<IList<ApplicationUser>>.NotFound("GetUsersUrlProfileForUserEmailList, no user found in email List");
+
+                return RepertoryResult<IList<ApplicationUser>>.Ok(getUserListByEmail);
+            }
+            catch (Exception e)
+            {
+                return RepertoryResult<IList<ApplicationUser>>.Error(e, e.Message);
+            }
+        }
+
 
         public async Task<RepertoryResult<string>> GetUserUrlProfile(string userId ,CancellationToken ct)
         {

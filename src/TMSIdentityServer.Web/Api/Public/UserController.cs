@@ -251,6 +251,41 @@ namespace TMSIdentityServer.Web.Api.Public
                 return Ok(getUserListResult.Data);
         }
 
+        /// <summary>
+        /// Get  Url Profile List by Email List
+        /// </summary>
+        /// <param name="userEmails"></param>
+        /// <param name="ct"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("UserProfileList")]
+        [ProducesResponseType(typeof(List<UserUrlProfileResponse>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        public async Task<IActionResult> GetUsersUrlProfileForEmailListAsync([FromBody][Required][NotNull] List<string> userEmails,
+            CancellationToken ct)
+        {
+            _logger.LogInformation("[Users] getting list of users Url Profile by user email  list");
+
+            if (userEmails == null || userEmails.Count < 1)
+            {
+                _logger.LogWarning("GetUsersForUserIdListAsync, the list userId was null or empty");
+                return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "Cannot send an empty list"));
+            }
+
+            var getUserListResult = await _userService.GetUsersProfileForUserEmailList(userEmails, ct);
+
+            if (getUserListResult.IsError)
+            {
+                throw new ApplicationException(getUserListResult.ErrorMessage);
+            }
+            else if (getUserListResult.IsNotFound)
+            {
+                return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, "No Users Found for the provided list of ids"));
+            }
+            else
+                return Ok(getUserListResult.Data);
+        }
+
 
         /// <summary>
         /// Get url picture profile from user token

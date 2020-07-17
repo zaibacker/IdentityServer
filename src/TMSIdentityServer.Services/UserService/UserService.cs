@@ -1791,6 +1791,31 @@ namespace TMSIdentityServer.Services.UserService
             return ServiceResult<IReadOnlyList<UserNameAndIdResponse>>.Ok(userForListResult.Entity.Select(UserMapper.MapLookUp).ToList());
         }
 
+        public async Task<ServiceResult<IReadOnlyList<UserUrlProfileResponse>>> GetUsersProfileForUserEmailList(List<string> emailList, CancellationToken ct)
+        {
+            if (emailList == null || emailList.Count == 0)
+            {
+                _logger.LogWarning("GetUsersForUserIdList tried to start with an empty or null list");
+                return ServiceResult<IReadOnlyList<UserUrlProfileResponse>>.Conflict("GetUsersProfileForUserEmailList tried to start with an empty or null list");
+            }
+
+            var userForListResult = await _userRepertory.GetUsersUrlProfileForUserEmailList(emailList, ct);
+
+            if (userForListResult.IsError)
+            {
+                _logger.LogError(
+                    $"GetUsersProfileForUserEmailList, an error happened error message = [{userForListResult.ErrorMessage}]");
+                return ServiceResult<IReadOnlyList<UserUrlProfileResponse>>.Error(userForListResult.ErrorMessage);
+            }
+            else if (userForListResult.IsNotFound)
+            {
+                _logger.LogWarning($"GetUsersForUserIdList, a not found happened with message : [{userForListResult.ErrorMessage}]");
+                return ServiceResult<IReadOnlyList<UserUrlProfileResponse>>.NotFound($"GetUsersProfileForUserEmailList, a not found happened with message : [{userForListResult.ErrorMessage}]");
+            }
+
+            return ServiceResult<IReadOnlyList<UserUrlProfileResponse>>.Ok(userForListResult.Entity.Select(UserMapper.MapUrlProfile).ToList());
+        }
+
 
         public async Task<ServiceResult<string>> GetUserUrlProfile(string userId, CancellationToken ct)
         {

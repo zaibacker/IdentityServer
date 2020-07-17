@@ -290,9 +290,17 @@
         </member>
         <member name="M:TMSIdentityServer.Web.Api.Public.UserController.GetUsersForUserIdListAsync(System.Collections.Generic.List{System.String},System.Threading.CancellationToken)">
             <summary>
-            Get userName by user Id list
+            Get userName and Url Profile by user Id list
             </summary>
             <param name="userIds"></param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="M:TMSIdentityServer.Web.Api.Public.UserController.GetUsersUrlProfileForEmailListAsync(System.Collections.Generic.List{System.String},System.Threading.CancellationToken)">
+            <summary>
+            Get  Url Profile List by Email List
+            </summary>
+            <param name="userEmails"></param>
             <param name="ct"></param>
             <returns></returns>
         </member>

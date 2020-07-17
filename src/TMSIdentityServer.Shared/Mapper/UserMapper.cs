@@ -28,5 +28,15 @@ namespace TMSIdentityServer.Shared.Mapper
                 UserUrlProfile = user.Url
             };
         }
+
+        public static UserUrlProfileResponse MapUrlProfile(ApplicationUser user)
+        {
+            return new UserUrlProfileResponse
+            {
+                Email = user.Email,
+                UserUrlProfile = user.Url
+            };
+        }
+
     }
 }

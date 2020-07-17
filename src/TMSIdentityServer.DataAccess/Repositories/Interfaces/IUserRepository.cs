@@ -86,6 +86,7 @@ namespace TMSIdentityServer.DataAccess.Repositories.Interfaces
         Task<RepertoryResult<IEnumerable<ApplicationUser>>> GetAllEumoAdmin();
         Task<RepertoryResult<IEnumerable<ApplicationUser>>> GetAllAppUser();
         Task<RepertoryResult<IList<ApplicationUser>>> GetUsersForUserIdList(List<string> userIds, CancellationToken ct);
+        Task<RepertoryResult<IList<ApplicationUser>>> GetUsersUrlProfileForUserEmailList(List<string> emailList, CancellationToken ct);
         Task<RepertoryResult<string>> GetUserUrlProfile(string userId, CancellationToken ct);
 
     }
