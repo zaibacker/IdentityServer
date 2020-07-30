@@ -639,6 +639,18 @@ namespace TMSIdentityServer.Services.UserService
                 getUserResult.Entity.PhoneNumber = newInfosRequest.PhoneNumber;
             }
 
+            if (string.IsNullOrEmpty(newInfosRequest.UrlProfile) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.Url = newInfosRequest.UrlProfile;
+            }
+
+            if (string.IsNullOrEmpty(newInfosRequest.PostalCode) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.PostalCode = newInfosRequest.PostalCode;
+            }
+
             if (string.IsNullOrEmpty(newInfosRequest.StoreId) == false)
             {
                 doUserNeedUpdate = true;

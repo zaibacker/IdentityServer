@@ -30,6 +30,12 @@ namespace TMSIdentityServer.Shared.Models.WebApi.RequestObject
         [JsonProperty("storeId")]
         public string StoreId { get; set; }
 
+        [JsonProperty("urlProfile")]
+        public string UrlProfile { get; set; }
+
+        [JsonProperty("postalCode")]
+        public string PostalCode { get; set; }
+
         public bool HasAllPropertiesEmpty()
         {
             var type = GetType();
