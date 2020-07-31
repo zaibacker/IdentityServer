@@ -869,7 +869,13 @@ namespace TMSIdentityServer.Services.UserService
                 getUserResult.Entity.Email = newInfosRequest.Email;
                 getUserResult.Entity.EmailConfirmed = false;
             }
-            
+
+            if (string.IsNullOrEmpty(newInfosRequest.UrlProfile) == false)
+            {
+                doUserNeedUpdate = true;
+                getUserResult.Entity.Url = newInfosRequest.UrlProfile;
+            }
+
             if (string.IsNullOrEmpty(newInfosRequest.Password) == false)
             {
                 var getResetPasswordTokenResult = await GetResetPasswordCode(getUserResult.Entity);
@@ -1240,7 +1246,8 @@ namespace TMSIdentityServer.Services.UserService
                 FirstName = request.FirstName,
                 LastName = request.LastName,
                 StoreId = storeId,
-                IsEnable = true
+                IsEnable = true,
+                Url = request.UrlProfile
             };
 
             var createUserResult = await _userRepertory.CreateNewUser(user, request.Password);
