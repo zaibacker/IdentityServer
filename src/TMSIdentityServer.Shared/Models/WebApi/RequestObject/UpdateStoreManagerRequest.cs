@@ -24,6 +24,9 @@ namespace TMSIdentityServer.Shared.Models.WebApi.RequestObject
         [JsonProperty("lastName")]
         public string LastName { get; set; }
 
+        [JsonProperty("urlProfile")]
+        public string UrlProfile { get; set; }
+
         public bool HasAllPropertiesEmpty()
         {
             var type = GetType();
