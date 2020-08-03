@@ -98,7 +98,7 @@ namespace TMSIdentityServer.Web.Api.Store
             if (request.HasAllPropertiesEmpty())
             {
                 _logger.LogWarning($"StoreChangeStoreManagerDetails, no new values been passed to update the user with id : [{userId}]");
-                return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "No new infos are passed, please give at least 1 new value to update"));
+                return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "少なくとも1つの項目を変更して、再試行してください。"));
             }
 
             var updateStoreManagerResult = await _userService.ChangeStoreManagerInfos(userId, StoreId, request);
