@@ -12,8 +12,8 @@ namespace TMSIdentityServer.Web.ViewModels.Account
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
         [StringLength(20, ErrorMessage = "{0}の文字数は{2}以上で{1}以下に設定してください。", MinimumLength = 2)]
         [Remote("IsUserNameAvailable", "CustomValidation", HttpMethod = "POST", ErrorMessage = "このユーザー名は既に使用されています。")]
-        [Display(Name = "ユーザー名", Prompt = "ユーザー名*")]
-        [RegularExpression("\\S*", ErrorMessage = "{0}にスペースを使用できません")]
+        [Display(Name = "ユーザー名", Prompt = "ユーザー名*")] 
+        [RegularExpression("^[^~`!@#$%&() ='´{}<>^%\\[\\]\\:;,\\.\\/<>\\\\*\\+\\?$]*$", ErrorMessage = "特殊文字とスペースは不可です。")]
         public string Username { get; set; }
         
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
@@ -34,7 +34,7 @@ namespace TMSIdentityServer.Web.ViewModels.Account
         public string LastName { get; set; }
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
-        [StringLength(8, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
+        [StringLength(7, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
         [RegularExpression("^[0-9]{7}$", ErrorMessage = "ハイフンなしの郵便番号を入力してください。 ")]
         [Display(Name = "郵便番号​", Prompt = "郵便番号*")]
         public string PostalCode { get; set; }
@@ -47,7 +47,7 @@ namespace TMSIdentityServer.Web.ViewModels.Account
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
 
-        [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?!.*\s).{6,100}$", ErrorMessage = "6文字以上の半角英数字・少なくとも1つの数字。")]
+        [RegularExpression(@"^(?=.*\d)(?=.*[a-z])(?!.*\s).{6,100}$", ErrorMessage = "6文字以上の半角英数字・少なくとも1つの数字と小文字。")]
         [StringLength(100, ErrorMessage = "{0}の文字数は{2}以上で{1}以下に設定してください。", MinimumLength = 6)]
         [DataType(DataType.Password)]
         [Display(Name = "パスワード", Prompt = "パスワード*")]
