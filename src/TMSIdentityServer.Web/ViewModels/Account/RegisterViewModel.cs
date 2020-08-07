@@ -10,30 +10,31 @@ namespace TMSIdentityServer.Web.ViewModels.Account
     public class RegisterViewModel
     {
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
-        [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
+        [StringLength(20, ErrorMessage = "{0}の文字数は{2}以上で{1}以下に設定してください。", MinimumLength = 2)]
         [Remote("IsUserNameAvailable", "CustomValidation", HttpMethod = "POST", ErrorMessage = "このユーザー名は既に使用されています。")]
         [Display(Name = "ユーザー名", Prompt = "ユーザー名*")]
         [RegularExpression("\\S*", ErrorMessage = "{0}にスペースを使用できません")]
         public string Username { get; set; }
         
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
-        [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
+        [StringLength(50, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
         [EmailAddress(ErrorMessage = "{0}の入力形式が正しくありません。〇〇@△△の形式で入力してください。")]
         [Remote("IsEmailAvailable", "CustomValidation", HttpMethod = "POST", ErrorMessage = "このメールアドレスは既に使用されています。")]
         [Display(Name = "メールアドレス", Prompt = "メールアドレス*")]
         public string Email { get; set; }
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
-        [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
+        [StringLength(25, ErrorMessage = "{0}の文字数は{2}以上で{1}以下に設定してください。", MinimumLength = 1)]
         [Display(Name = "名", Prompt = "名*")]
         public string FirstName { get; set; }
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
-        [StringLength(100, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
+        [StringLength(25, ErrorMessage = "{0}の文字数は{2}以上で{1}以下に設定してください。", MinimumLength = 1)]
         [Display(Name = "姓", Prompt = "姓*")]
         public string LastName { get; set; }
 
         [Required(ErrorMessage = ConstantValues.IsRequiredField)]
+        [StringLength(8, ErrorMessage = "{0}の文字数は{1}以下に設定してください。")]
         [RegularExpression("^[0-9]{7}$", ErrorMessage = "ハイフンなしの郵便番号を入力してください。 ")]
         [Display(Name = "郵便番号​", Prompt = "郵便番号*")]
         public string PostalCode { get; set; }
