@@ -343,7 +343,8 @@ namespace TMSIdentityServer.Services.UserService
                 RegistrationDate = getUserResult.Entity.RegistrationDate,
                 IsEnable = getUserResult.Entity.IsEnable,
                 PostalCode = getUserResult.Entity.PostalCode,
-                PhoneNumber = getUserResult.Entity.PhoneNumber
+                PhoneNumber = getUserResult.Entity.PhoneNumber,
+                UrlProfile = getUserResult.Entity.Url
             };
             
             return ServiceResult<UserInfos>.Ok(userInfos);
@@ -1332,7 +1333,8 @@ namespace TMSIdentityServer.Services.UserService
                 FirstName = request.FirstName,
                 LastName = request.LastName,
                 StoreId = request.StoreId,
-                IsEnable = true
+                IsEnable = true,
+                Url = request.UrlProfile
             };
 
             var createUserResult = await _userRepertory.CreateNewUser(user, request.Password);
