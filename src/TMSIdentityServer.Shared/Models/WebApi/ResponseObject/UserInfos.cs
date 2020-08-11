@@ -37,5 +37,8 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
 
         [JsonProperty("isEnable")]
         public bool IsEnable { get; set; }
+
+        [JsonProperty("urlProfile")]
+        public string UrlProfile { get; set; }
     }
 }

@@ -54,7 +54,7 @@ namespace TMSIdentityServer.Web.ViewModels.Account
         public string Password { get; set; }
 
         [DataType(DataType.Password)]
-        [StringLength(100, ErrorMessage = "{0}の文字数は{2}以上で{1}以下に設定してください。", MinimumLength = 6)]
+        [StringLength(100, ErrorMessage = "6文字以上の半角英数字・少なくとも1つの数字と小文字。", MinimumLength = 6)]
         [Compare("Password", ErrorMessage = "入力されたパスワードが一致しません。")]
         [Display(Name = "パスワードの再入力", Prompt = "パスワードの再入力*")]
         public string ConfirmPassword { get; set; }
