@@ -793,5 +793,43 @@ namespace TMSIdentityServer.DataAccess.Repositories
             }
         }
 
+        public async Task<RepertoryResultNoData> SetPokePayUserId(string userId, string pokePayUserId, CancellationToken ct)
+        {
+            try
+            {
+                var getUserById = await _context.Users
+                    .Where(u => userId == u.Id)
+                    .FirstOrDefaultAsync(ct);
+
+                if (getUserById == null)
+                {
+                    return RepertoryResultNoData.NotFound($"SetPokePayUserId, no user found with id {userId}");
+                }
+                else if (getUserById.PokePayUserId == null) //update user only if value is null
+                {
+                    try
+                    {
+                        getUserById.PokePayUserId = pokePayUserId;
+
+                        var result = await _userManager.UpdateAsync(getUserById);
+
+                        if (result.Succeeded)
+                            return RepertoryResultNoData.Ok();
+                        else
+                            return RepertoryResultNoData.Error(result.Errors.FirstOrDefault()?.Description);
+                    }
+                    catch (Exception e)
+                    {
+                        return RepertoryResultNoData.Error(e, e.Message);
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                RepertoryResultNoData.Error(e, e.Message);
+            }
+            return RepertoryResultNoData.Ok();
+        }
+
     }
 }

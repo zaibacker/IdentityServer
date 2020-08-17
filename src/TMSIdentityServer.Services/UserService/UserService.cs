@@ -590,6 +590,26 @@ namespace TMSIdentityServer.Services.UserService
             return ServiceResultNoData.FromRepositoryActionResult(emailChangeResult);
         }
 
+        public async Task<ServiceResultNoData> SetPokePayUserId(string userId, string pokePayUserId, CancellationToken ct)
+        {
+            var result = await _userRepertory.SetPokePayUserId(userId, pokePayUserId, ct);
+
+            if (result.IsError)
+            {
+                _logger.LogError(
+                    $"GetUsersForUserIdList, an error happened error message = [{result.ErrorMessage}]");
+                return ServiceResultNoData.Error(result.ErrorMessage);
+            }
+            else if (result.IsNotFound)
+            {
+                _logger.LogWarning($"SetPokePayUserId, a not found happened with message : [{result.ErrorMessage}]");
+                return ServiceResultNoData.NotFound($"SetPokePayUserId, a not found happened with message : [{result.ErrorMessage}]");
+            }
+
+            return ServiceResultNoData.Ok();
+        }
+
+
         public async Task<ServiceResultNoData> ChangeUserInfosForAdmin(string userId, AdminUpdateUserInfosRequest newInfosRequest)
         {
             var getUserResult = await _userRepertory.GetUserById(userId);
