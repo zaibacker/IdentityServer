@@ -344,7 +344,8 @@ namespace TMSIdentityServer.Services.UserService
                 IsEnable = getUserResult.Entity.IsEnable,
                 PostalCode = getUserResult.Entity.PostalCode,
                 PhoneNumber = getUserResult.Entity.PhoneNumber,
-                UrlProfile = getUserResult.Entity.Url
+                UrlProfile = getUserResult.Entity.Url,
+                PokePayUserId = getUserResult.Entity.PokePayUserId
             };
             
             return ServiceResult<UserInfos>.Ok(userInfos);
