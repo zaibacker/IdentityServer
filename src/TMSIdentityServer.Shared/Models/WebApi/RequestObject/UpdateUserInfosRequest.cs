@@ -23,6 +23,9 @@ namespace TMSIdentityServer.Shared.Models.WebApi.RequestObject
         [JsonProperty("urlProfile")]
         public string UrlProfile { get; set; }
 
+        [JsonProperty("pokePayUserId")]
+        public string PokePayUserId { get; set; }
+
         public bool HasAllPropertiesEmpty()
         {
             var type = GetType();

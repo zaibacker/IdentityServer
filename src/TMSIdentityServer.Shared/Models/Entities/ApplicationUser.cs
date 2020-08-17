@@ -26,6 +26,8 @@ namespace TMSIdentityServer.Shared.Models.Entities
 
         public string Url { get; set; }
 
+        public string PokePayUserId { get; set; }
+
         public bool AcceptedTerms { get; set; }
 
         public void SetAsDeleted()
@@ -41,6 +43,7 @@ namespace TMSIdentityServer.Shared.Models.Entities
             StoreId = "Deleted";
             IsEnable = false;
             Url = "Deleted";
+            PokePayUserId = "Deleted";
         }
     }
 }

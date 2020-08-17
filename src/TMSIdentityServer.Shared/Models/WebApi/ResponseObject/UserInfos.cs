@@ -40,5 +40,8 @@ namespace TMSIdentityServer.Shared.Models.WebApi.ResponseObject
 
         [JsonProperty("urlProfile")]
         public string UrlProfile { get; set; }
+
+        [JsonProperty("pokePayUserId")]
+        public string PokePayUserId { get; set; }
     }
 }
