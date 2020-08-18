@@ -274,18 +274,52 @@ namespace TMSIdentityServer.Web.Api.Public
                 return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "Cannot send empty parameters"));
             }
 
-            var getUserListResult = await _userService.SetPokePayUserId(userId, pokePayUserId, ct);
+            var getUserResult = await _userService.SetPokePayUserId(userId, pokePayUserId, ct);
 
-            if (getUserListResult.IsError)
+            if (getUserResult.IsError)
             {
-                throw new ApplicationException(getUserListResult.ErrorMessage);
+                throw new ApplicationException(getUserResult.ErrorMessage);
             }
-            else if (getUserListResult.IsNotFound)
+            else if (getUserResult.IsNotFound)
             {
                 return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, "No User Found for the provided id"));
             }
             else
                 return Ok();
+        }
+
+        /// <summary>
+        /// Get PokePayUserId By email address
+        /// </summary>
+        /// <param name="email"></param>
+        /// <param name="ct"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("GetPokePayUserIdByEmail")]
+        [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        public async Task<IActionResult> GetPokePayUserIdByEmailAsync([Required][NotNull] string email, CancellationToken ct)
+        {
+            _logger.LogInformation("[Users] Setting PokePayUserIdc");
+
+            if (email == null)
+            {
+                _logger.LogWarning("SetPokePayUserIdAsync, userId or pokePayUserId was null");
+                return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "Cannot send empty parameters"));
+            }
+
+            var getUserResult = await _userService.GetPokePayUserIdByEmail(email, ct);
+
+            if (getUserResult.IsError)
+            {
+                throw new ApplicationException(getUserResult.ErrorMessage);
+            }
+            else if (getUserResult.IsNotFound)
+            {
+                return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, "No PokePay Id Found for the provided email"));
+            }
+            else
+                return Ok(getUserResult.Data);
         }
 
         /// <summary>
