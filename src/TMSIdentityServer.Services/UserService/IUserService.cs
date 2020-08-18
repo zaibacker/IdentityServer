@@ -97,6 +97,7 @@ namespace TMSIdentityServer.Services.UserService
         Task<ServiceResult<IReadOnlyList<UserNameAndIdResponse>>> GetUsersForUserIdList(List<string> userIds, CancellationToken ct);
         Task<ServiceResult<IReadOnlyList<UserUrlProfileResponse>>> GetUsersProfileForUserEmailList(List<string> emailList, CancellationToken ct);
         Task<ServiceResult<string>> GetUserUrlProfile(string userId, CancellationToken ct);
+        Task<ServiceResult<string>> GetPokePayUserIdByEmail(string email, CancellationToken ct);
 
     }
 }

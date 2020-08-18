@@ -609,6 +609,25 @@ namespace TMSIdentityServer.Services.UserService
             return ServiceResultNoData.Ok();
         }
 
+        public async Task<ServiceResult<string>> GetPokePayUserIdByEmail(string email, CancellationToken ct)
+        {
+            var result = await _userRepertory.GetPokePayUserIdByEmail(email , ct);
+
+            if (result.IsError)
+            {
+                _logger.LogError(
+                    $"GetUsersForUserIdList, an error happened error message = [{result.ErrorMessage}]");
+                return ServiceResult<string>.Error(result.ErrorMessage);
+            }
+            else if (result.IsNotFound)
+            {
+                _logger.LogWarning($"GetPokePayUserIdByEmail, a not found happened with message : [{result.ErrorMessage}]");
+                return ServiceResult<string>.NotFound($"GetPokePayUserIdByEmail, a not found happened with message : [{result.ErrorMessage}]");
+            }
+
+            return ServiceResult<string>.Ok(result.Entity);
+        }
+
 
         public async Task<ServiceResultNoData> ChangeUserInfosForAdmin(string userId, AdminUpdateUserInfosRequest newInfosRequest)
         {
