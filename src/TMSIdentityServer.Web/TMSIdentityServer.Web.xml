@@ -296,11 +296,10 @@
             <param name="ct"></param>
             <returns></returns>
         </member>
-        <member name="M:TMSIdentityServer.Web.Api.Public.UserController.SetPokePayUserIdAsync(System.String,System.String,System.Threading.CancellationToken)">
+        <member name="M:TMSIdentityServer.Web.Api.Public.UserController.SetPokePayUserIdAsync(System.String,System.Threading.CancellationToken)">
             <summary>
             Set PokePayUserId only once
             </summary>
-            <param name="userId"></param>
             <param name="pokePayUserId"></param>
             <param name="ct"></param>
             <returns></returns>

@@ -255,7 +255,6 @@ namespace TMSIdentityServer.Web.Api.Public
         /// <summary>
         /// Set PokePayUserId only once
         /// </summary>
-        /// <param name="userId"></param>
         /// <param name="pokePayUserId"></param>
         /// <param name="ct"></param>
         /// <returns></returns>
@@ -263,18 +262,23 @@ namespace TMSIdentityServer.Web.Api.Public
         [Route("SetPokePayUserId")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
-        public async Task<IActionResult> SetPokePayUserIdAsync([Required][NotNull] string userId,
-            [Required][NotNull] string pokePayUserId, CancellationToken ct)
+        public async Task<IActionResult> SetPokePayUserIdAsync([Required][NotNull] string pokePayUserId, 
+            CancellationToken ct)
         {
             _logger.LogInformation("[Users] Setting PokePayUserIdc");
 
-            if (userId == null || pokePayUserId == null)
+            if (pokePayUserId == null)
             {
-                _logger.LogWarning("SetPokePayUserIdAsync, userId or pokePayUserId was null");
+                _logger.LogWarning("SetPokePayUserIdAsync, pokePayUserId was null");
                 return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "Cannot send empty parameters"));
             }
+            if (UserId == null)
+            {
+                _logger.LogWarning("SetPokePayUserIdAsync, UserId == null");
+                return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "User not found"));
+            }
 
-            var getUserResult = await _userService.SetPokePayUserId(userId, pokePayUserId, ct);
+            var getUserResult = await _userService.SetPokePayUserId(UserId, pokePayUserId, ct);
 
             if (getUserResult.IsError)
             {
