@@ -304,6 +304,14 @@
             <param name="ct"></param>
             <returns></returns>
         </member>
+        <member name="M:TMSIdentityServer.Web.Api.Public.UserController.UpdatePokePayUserIdAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Patch PokePayUserId
+            </summary>
+            <param name="pokePayUserId"></param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
         <member name="M:TMSIdentityServer.Web.Api.Public.UserController.GetPokePayUserIdByEmailAsync(System.String,System.Threading.CancellationToken)">
             <summary>
             Get PokePayUserId By email address

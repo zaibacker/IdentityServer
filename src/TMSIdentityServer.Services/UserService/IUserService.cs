@@ -55,7 +55,7 @@ namespace TMSIdentityServer.Services.UserService
 
         Task<ServiceResultNoData> ChangeUserInfos(string userId, UpdateUserInfosRequest newUserInfoRequest);
         
-        Task<ServiceResultNoData> SetPokePayUserId(string userId, string pokePayUserId,CancellationToken ct);
+        Task<ServiceResultNoData> SetPokePayUserId(string userId, string pokePayUserId,CancellationToken ct, bool isUpdate = false);
 
         Task<ServiceResultNoData> SendConfirmationEmail(string userName, string confirmationUrl);
 

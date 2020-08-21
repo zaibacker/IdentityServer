@@ -88,7 +88,7 @@ namespace TMSIdentityServer.DataAccess.Repositories.Interfaces
         Task<RepertoryResult<IList<ApplicationUser>>> GetUsersForUserIdList(List<string> userIds, CancellationToken ct);
         Task<RepertoryResult<IList<ApplicationUser>>> GetUsersUrlProfileForUserEmailList(List<string> emailList, CancellationToken ct);
         Task<RepertoryResult<string>> GetUserUrlProfile(string userId, CancellationToken ct);
-        Task<RepertoryResultNoData> SetPokePayUserId(string userId, string pokePayUserId, CancellationToken ct);
+        Task<RepertoryResultNoData> SetPokePayUserId(string userId, string pokePayUserId, CancellationToken ct, bool isUpdate = false);
         Task<RepertoryResult<string>> GetPokePayUserIdByEmail(string email, CancellationToken ct);
     }
 }
