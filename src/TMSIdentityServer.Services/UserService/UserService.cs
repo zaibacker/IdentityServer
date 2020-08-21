@@ -590,9 +590,9 @@ namespace TMSIdentityServer.Services.UserService
             return ServiceResultNoData.FromRepositoryActionResult(emailChangeResult);
         }
 
-        public async Task<ServiceResultNoData> SetPokePayUserId(string userId, string pokePayUserId, CancellationToken ct)
+        public async Task<ServiceResultNoData> SetPokePayUserId(string userId, string pokePayUserId, CancellationToken ct, bool isUpdate = false)
         {
-            var result = await _userRepertory.SetPokePayUserId(userId, pokePayUserId, ct);
+            var result = await _userRepertory.SetPokePayUserId(userId, pokePayUserId, ct , isUpdate);
 
             if (result.IsError)
             {

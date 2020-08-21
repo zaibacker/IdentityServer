@@ -793,7 +793,7 @@ namespace TMSIdentityServer.DataAccess.Repositories
             }
         }
 
-        public async Task<RepertoryResultNoData> SetPokePayUserId(string userId, string pokePayUserId, CancellationToken ct)
+        public async Task<RepertoryResultNoData> SetPokePayUserId(string userId, string pokePayUserId, CancellationToken ct, bool isUpdate = false )
         {
             try
             {
@@ -805,7 +805,7 @@ namespace TMSIdentityServer.DataAccess.Repositories
                 {
                     return RepertoryResultNoData.NotFound($"SetPokePayUserId, no user found with id {userId}");
                 }
-                else if (getUserById.PokePayUserId == null) //update user only if value is null
+                else if (getUserById.PokePayUserId == null || isUpdate == true) //update user only if value is null or need to be updated
                 {
                     try
                     {
