@@ -393,7 +393,7 @@ namespace TMSIdentityServer.Web.Api.Public
             }
             else if (getUserResult.IsNotFound)
             {
-                return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, "No PokePay Id Found for the provided email"));
+                return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, "No PokePay Id Found"));
             }
             else
                 return Ok(getUserResult.Data);
