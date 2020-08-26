@@ -856,5 +856,30 @@ namespace TMSIdentityServer.DataAccess.Repositories
             }
         }
 
+        public async Task<RepertoryResult<string>> GetPokePayUserIdByUserId(string userId, CancellationToken ct)
+        {
+            try
+            {
+                var getUserById = await _context.Users
+                    .Where(u => userId == u.Id)
+                    .FirstOrDefaultAsync(ct);
+
+                if (getUserById == null)
+                {
+                    return RepertoryResult<string>.NotFound($"GetPokePayUserIdByUserId, no user found with id {userId}");
+                }
+                else if (getUserById.Url == null)
+                {
+                    return RepertoryResult<string>.NotFound($"GetPokePayUserIdByUserId, no user found with id {userId}");
+                }
+
+                return RepertoryResult<string>.Ok(getUserById.PokePayUserId);
+            }
+            catch (Exception e)
+            {
+                return RepertoryResult<string>.Error(e, e.Message);
+            }
+        }
+
     }
 }

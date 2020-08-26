@@ -320,6 +320,13 @@
             <param name="ct"></param>
             <returns></returns>
         </member>
+        <member name="M:TMSIdentityServer.Web.Api.Public.UserController.GetPokePayUserIdAsync(System.Threading.CancellationToken)">
+            <summary>
+            Get PokePayUserId by token
+            </summary>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
         <member name="M:TMSIdentityServer.Web.Api.Public.UserController.GetUsersUrlProfileForEmailListAsync(System.Collections.Generic.List{System.String},System.Threading.CancellationToken)">
             <summary>
             Get  Url Profile List by Email List
