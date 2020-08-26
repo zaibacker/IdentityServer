@@ -843,10 +843,6 @@ namespace TMSIdentityServer.DataAccess.Repositories
                 {
                     return RepertoryResult<string>.NotFound($"GetPokePayUserIdByEmail, no user found with email {email}");
                 }
-                else if (getUserById.Url == null)
-                {
-                    return RepertoryResult<string>.NotFound($"GetPokePayUserIdByEmail, no user found with email {email}");
-                }
 
                 return RepertoryResult<string>.Ok(getUserById.PokePayUserId);
             }
@@ -865,10 +861,6 @@ namespace TMSIdentityServer.DataAccess.Repositories
                     .FirstOrDefaultAsync(ct);
 
                 if (getUserById == null)
-                {
-                    return RepertoryResult<string>.NotFound($"GetPokePayUserIdByUserId, no user found with id {userId}");
-                }
-                else if (getUserById.Url == null)
                 {
                     return RepertoryResult<string>.NotFound($"GetPokePayUserIdByUserId, no user found with id {userId}");
                 }
