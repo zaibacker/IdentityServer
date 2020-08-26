@@ -367,6 +367,39 @@ namespace TMSIdentityServer.Web.Api.Public
         }
 
         /// <summary>
+        /// Get PokePayUserId by token
+        /// </summary>
+        /// <param name="ct"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("GetPokePayUserId")]
+        [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        public async Task<IActionResult> GetPokePayUserIdAsync(CancellationToken ct)
+        {
+            _logger.LogInformation("[Users] Setting PokePayUserIdc");
+
+            if (UserId == null)
+            {
+                _logger.LogWarning("GetPokePayUserIdAsync, userId  was null");
+                return UnprocessableEntity(new ApiCallErrorResponse(StatusCodes.Status422UnprocessableEntity, "Cannot send empty parameters"));
+            }
+
+            var getUserResult = await _userService.GetPokePayUserId(UserId, ct);
+
+            if (getUserResult.IsError)
+            {
+                throw new ApplicationException(getUserResult.ErrorMessage);
+            }
+            else if (getUserResult.IsNotFound)
+            {
+                return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, "No PokePay Id Found for the provided email"));
+            }
+            else
+                return Ok(getUserResult.Data);
+        }
+
+        /// <summary>
         /// Get  Url Profile List by Email List
         /// </summary>
         /// <param name="userEmails"></param>
