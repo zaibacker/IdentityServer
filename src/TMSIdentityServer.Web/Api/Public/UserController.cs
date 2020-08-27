@@ -338,7 +338,7 @@ namespace TMSIdentityServer.Web.Api.Public
         /// <param name="email"></param>
         /// <param name="ct"></param>
         /// <returns></returns>
-        [HttpPost]
+        [HttpGet]
         [Route("GetPokePayUserIdByEmail")]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
@@ -371,7 +371,7 @@ namespace TMSIdentityServer.Web.Api.Public
         /// </summary>
         /// <param name="ct"></param>
         /// <returns></returns>
-        [HttpPost]
+        [HttpGet]
         [Route("GetPokePayUserId")]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status422UnprocessableEntity)]
