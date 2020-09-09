@@ -51,7 +51,10 @@ namespace TMSIdentityServer.Services.ProfileService
                     else
                         claims.Add(new Claim("profile_picture", "null"));
 
+                    if (string.IsNullOrEmpty(user.Data.PokePayUserId) == false)
                         claims.Add(new Claim("pokePayUserId", user.Data.PokePayUserId));
+                    else
+                        claims.Add(new Claim("pokePayUserId", "null"));
                 }
             }
 
