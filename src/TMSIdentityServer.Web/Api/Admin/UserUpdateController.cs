@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -297,5 +298,34 @@ namespace TMSIdentityServer.Web.Api.Admin
                     return NoContent();
             }
         }
+
+        /// <summary>
+        /// Reset pokepay user id using the bearer user id
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="ct"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("ResetPokePayId/{userId}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(typeof(ApiCallErrorResponse), StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> AdminResetPokePayIdAsync([FromRoute] string userId, CancellationToken ct)
+        {
+            _logger.LogInformation($"[Users] trying to reset the user pokepay user id for user : [{userId}]");
+
+            var getUserResetPokepayIdResult = await _userService.ResetPokepayId(userId,ct);
+
+            if (getUserResetPokepayIdResult.IsNotFound)
+            {
+                return NotFound(new ApiCallErrorResponse(StatusCodes.Status404NotFound, getUserResetPokepayIdResult.ErrorMessage));
+            }
+            else if (getUserResetPokepayIdResult.IsError)
+            {
+                throw new ApplicationException(getUserResetPokepayIdResult.ErrorMessage);
+            }
+             else
+                 return NoContent();
+        }
+
     }
 }

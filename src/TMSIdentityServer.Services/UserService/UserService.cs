@@ -1034,6 +1034,24 @@ namespace TMSIdentityServer.Services.UserService
                 $"SendConfirmationEmail, an error happened in GetUserByName : [{getUserResult.ErrorMessage}], for userName : [{userName}]");
             return ServiceResultNoData.Error(getUserResult.ErrorMessage);
         }
+        
+        public async Task<ServiceResultNoData> ResetPokepayId(string userId, CancellationToken ct)
+        {
+            var result = await _userRepertory.ResetPokePayUserId(userId, ct);
+            if (result.IsError)
+            {
+                _logger.LogError(
+                    $"ResetPokepayId, an error happened error message = [{result.ErrorMessage}]");
+                return ServiceResultNoData.Error(result.ErrorMessage);
+            }
+            else if (result.IsNotFound)
+            {
+                _logger.LogWarning($"ResetPokepayId, a not found happened with message : [{result.ErrorMessage}]");
+                return ServiceResultNoData.NotFound($"ResetPokepayId, a not found happened with message : [{result.ErrorMessage}]");
+            }
+
+            return ServiceResultNoData.Ok();
+        }   
 
         public async Task<ServiceResultNoData> SendResetPasswordEmail(string userName, string confirmationUrl)
         {

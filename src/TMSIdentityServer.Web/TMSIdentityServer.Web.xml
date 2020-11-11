@@ -255,6 +255,14 @@
             <param name="userId"></param>
             <returns></returns>
         </member>
+        <member name="M:TMSIdentityServer.Web.Api.Admin.UserUpdateController.AdminResetPokePayIdAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Reset pokepay user id using the bearer user id
+            </summary>
+            <param name="userId"></param>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
         <member name="M:TMSIdentityServer.Web.Api.Public.UserController.ResetPasswordAsync">
             <summary>
             Send a password reset email using the bearer user id

@@ -91,6 +91,6 @@ namespace TMSIdentityServer.DataAccess.Repositories.Interfaces
         Task<RepertoryResultNoData> SetPokePayUserId(string userId, string pokePayUserId, CancellationToken ct, bool isUpdate = false);
         Task<RepertoryResult<string>> GetPokePayUserIdByEmail(string email, CancellationToken ct);
         Task<RepertoryResult<string>> GetPokePayUserIdByUserId(string userId, CancellationToken ct);
-
+        Task<RepertoryResultNoData> ResetPokePayUserId(string userId, CancellationToken ct);
     }
 }
