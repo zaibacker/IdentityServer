@@ -82,6 +82,7 @@ namespace TMSIdentityServer.Services.UserService
         
         Task<ServiceResult<GetUserConfirmationEmailTokenResponse>> GetUserConfirmationEmailToken(string userId);
         Task<ServiceResult<GetUserResetPasswordTokenResponse>> GetUserResetPasswordToken(string userId);
+        Task<ServiceResultNoData> ResetPokepayId(string userId, CancellationToken ct);
         Task<ServiceResultNoData> SendResetPasswordEmail(string userName, string confirmationUrl);
         Task<ServiceResult<UserInfos>> CreateAdminUserAsync(CreateAdminUserRequest request);
         Task<ServiceResultNoData> EnableStoreManager(string userId, string storeId);
