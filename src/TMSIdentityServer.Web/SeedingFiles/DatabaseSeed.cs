@@ -105,7 +105,7 @@ namespace TMSIdentityServer.Web.SeedingFiles
                 foreach (var user in UserSeeding.UserToSeed)
                 {
                     var password = new PasswordHasher<ApplicationUser>();
-                    var hashed = password.HashPassword(user.Key, "D2S7EHs:");
+                    var hashed = password.HashPassword(user.Key, "SECRET");
                     user.Key.PasswordHash = hashed;
 
                     var userStore = new UserStore<ApplicationUser>(userContext);
