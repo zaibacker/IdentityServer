@@ -1,5 +1,4 @@
-to open the documentation please click
+This is a central authentication and identity management system .
+Think of it as the authentication centre used by several applications.
 
-HtmlDocumentation/index.html
-
-DevDocumentationBuilder contain the raw documentation for dev to update / build it.
+Instead of every application implementing its own login system, applications communicate with this server to authenticate users and obtain tokens.
